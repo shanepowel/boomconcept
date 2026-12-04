@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { DM_Sans } from 'next/font/google'
 import { draftMode } from 'next/headers'
 import { VisualEditing } from 'next-sanity/visual-editing'
+import { Analytics } from '@vercel/analytics/next'
 import { SiteFooter } from '@/components/site/site-footer'
 import { CookieBanner } from '@/components/site/cookie-consent'
 import { SiteHeader } from '@/components/site/site-header'
@@ -54,6 +55,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {!isDraft && <CookieBanner />}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
         {isSanityConfigured ? <SanityLive /> : null}
+        {!isDraft && <Analytics />}
         {isSanityConfigured && isDraft ? <VisualEditing /> : null}
       </body>
     </html>

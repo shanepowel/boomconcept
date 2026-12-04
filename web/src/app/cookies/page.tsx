@@ -10,7 +10,7 @@ export default function CookiesPage() {
       title="Cookies"
       intro={
         <p>
-          A plain-English summary of how this site uses cookies. This concept site doesn&apos;t set analytics cookies yet; the final list will be confirmed when analytics and
+          A plain-English summary of how this site uses cookies. This concept site counts visits with Vercel Web Analytics, which sets no cookies and doesn&apos;t identify you; the final list will be confirmed when analytics and
           consent are set up for launch.
         </p>
       }

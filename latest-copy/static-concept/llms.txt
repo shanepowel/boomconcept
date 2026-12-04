@@ -1,0 +1,19 @@
+# BOOM! Healthcare Communications
+
+> BOOM! is a European healthcare communications agency that partners with pharmaceutical companies to build brands, educate audiences and drive advocacy.
+
+## Site pages
+
+- [Home](https://www.boom-cc.com/)
+- [What we do](https://www.boom-cc.com/what-we-do.html)
+- [Work](https://www.boom-cc.com/work.html)
+- [Expertise](https://www.boom-cc.com/expertise.html)
+- [How we work](https://www.boom-cc.com/how-we-work.html)
+- [Our Values](https://www.boom-cc.com/about.html)
+- [Our team](https://www.boom-cc.com/team.html)
+- [Careers](https://www.boom-cc.com/careers.html)
+- [Contact](https://www.boom-cc.com/contact.html)
+
+## Source
+
+This site concept is based on information published on [boom-cc.com](https://www.boom-cc.com/). Confirm all claims, assets and URLs with BOOM! before launch. The Work page presents the proposed case-study structure. Client stories and testimonials need BOOM-approved content because none were found on the live site.
