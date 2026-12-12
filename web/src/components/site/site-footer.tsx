@@ -6,7 +6,7 @@ import type { SiteSettings } from '@/content/types'
 import { footerNav } from './nav'
 import { CookieSettingsButton } from './cookie-consent'
 
-export function SiteFooter({ settings }: { settings: SiteSettings }) {
+export function SiteFooter({ settings, showAnalyticsSettings }: { settings: SiteSettings; showAnalyticsSettings: boolean }) {
   return (
     <footer className="bg-night text-[15px] text-[#b9b5bf]">
       <div className="wrap grid gap-10 pt-14 pb-12 md:grid-cols-[4fr_8fr]">
@@ -64,7 +64,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
               {settings.legal.map((item) => (
                 <li key={item.href}><a href={item.href} className="whitespace-nowrap hover:text-white hover:underline hover:decoration-magenta">{item.label}</a></li>
               ))}
-              <li><CookieSettingsButton className="whitespace-nowrap hover:text-white hover:underline hover:decoration-magenta" /></li>
+              {showAnalyticsSettings && <li><CookieSettingsButton className="whitespace-nowrap hover:text-white hover:underline hover:decoration-magenta" /></li>}
             </ul>
           </nav>
         </div>

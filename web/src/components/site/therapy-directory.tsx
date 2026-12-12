@@ -1,8 +1,9 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowRight, SearchIcon, X } from 'lucide-react'
+import { ArrowRight, ChevronDown, SearchIcon, X } from 'lucide-react'
 import Link from 'next/link'
+import { stegaClean } from '@sanity/client/stega'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import type { TherapyArea } from '@/content/types'
@@ -10,7 +11,7 @@ import type { TherapyArea } from '@/content/types'
 /**
  * The therapy-area burst: every specialism is a ray out of the BOOM! spark, as long as the
  * number of conditions we've worked in, with a dot for each condition. Searching lights up the
- * matching rays and dots; hovering, focusing or tapping a ray opens its detail.
+ * matching rays and dots. The labelled selector controls the detail.
  */
 
 const COLOURS = ['#ff5fae', '#b36bff', '#5fd0f5', '#ff8a3d', '#e5007d', '#7f8bff']
@@ -68,9 +69,9 @@ export function TherapyDirectory({ areas }: { areas: TherapyArea[] }) {
   const matchingNames = new Set(matchingRays.map((ray) => ray.name))
   const conditionCount = rays.reduce((sum, ray) => sum + ray.conditionList.length, 0)
 
-  // The detail panel follows the ray in focus, else the first search match, else the biggest specialism.
+  // Keep a matching selection, then prefer the first result or the largest specialism.
   const biggest = rays.reduce((a, b) => (b.conditionList.length > a.conditionList.length ? b : a), rays[0])
-  const selected = rays.find((ray) => ray.name === active && matchingNames.has(ray.name)) ?? (searching ? matchingRays[0] : undefined) ?? rays.find((ray) => ray.name === active) ?? biggest
+  const selected = rays.find((ray) => ray.name === active && matchingNames.has(ray.name)) ?? (searching ? matchingRays[0] : undefined) ?? (searching ? undefined : biggest)
 
   useEffect(() => {
     const node = figure.current
@@ -87,33 +88,49 @@ export function TherapyDirectory({ areas }: { areas: TherapyArea[] }) {
 
   return (
     <div className="therapy-burst">
-      <div className="mt-7 mb-8 flex flex-wrap items-center justify-between gap-4">
-        <div className="relative w-full max-w-[520px]">
-          <label htmlFor="therapy-search" className="sr-only">Search therapy areas</label>
-          <SearchIcon className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-white/60" aria-hidden />
+      <div className="mt-7 mb-6 grid gap-4 sm:grid-cols-2 sm:items-start">
+        <div className="relative min-w-0">
+          <label htmlFor="therapy-search" className="mb-2 block text-sm font-bold">Search therapy areas</label>
+          <SearchIcon className="pointer-events-none absolute bottom-4 left-4 size-4 text-white/60" aria-hidden />
           <Input
             id="therapy-search"
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search a condition, treatment or abbreviation"
-            className="h-12 rounded-full border-white/20 bg-white/5 pr-12 pl-11 text-base text-white placeholder:text-white/50 focus-visible:border-magenta-soft"
+            placeholder="Try oncology, migraine or AML"
+            className="h-12 rounded-full border-white/20 bg-white/5 pr-12 pl-11 text-base text-white placeholder:text-white/70 focus-visible:border-magenta-soft"
           />
           {query && <Button type="button" variant="ghost" size="icon" aria-label="Clear therapy search" onClick={() => {
             setQuery('')
             document.getElementById('therapy-search')?.focus()
-          }} className="absolute top-1/2 right-2 -translate-y-1/2 rounded-full text-white hover:bg-white/10 hover:text-white"><X aria-hidden /></Button>}
+          }} className="absolute right-0 bottom-0 size-12 rounded-full text-white hover:bg-white/10 hover:text-white"><X aria-hidden /></Button>}
         </div>
-        <p className="text-[15px] text-white/70" aria-live="polite">
+        <div className="min-w-0">
+          <label htmlFor="therapy-specialism" className="mb-2 block text-sm font-bold">Specialism</label>
+          <div className="relative">
+            <select
+              id="therapy-specialism"
+              value={selected?.name ?? ''}
+              disabled={matchingRays.length === 0}
+              onChange={(event) => setActive(event.target.value)}
+              className="h-12 w-full appearance-none rounded-xl border border-white/40 bg-night-2 px-4 pr-11 text-base text-white focus-visible:outline-magenta-soft disabled:text-white/70"
+            >
+              {matchingRays.length === 0 && <option value="">No matching specialisms</option>}
+              {matchingRays.map((ray) => <option key={ray.name} value={ray.name}>{ray.name}</option>)}
+            </select>
+            <ChevronDown className="pointer-events-none absolute top-4 right-4 size-4" aria-hidden />
+          </div>
+        </div>
+        <p role="status" className="text-[15px] text-white/80 sm:col-span-2">
           {searching
             ? `${matchingRays.length} ${matchingRays.length === 1 ? 'specialism' : 'specialisms'} found`
             : `${rays.length} specialisms · ${conditionCount} conditions and counting`}
         </p>
       </div>
 
-      <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)]">
-        <div ref={figure} className={`therapy-burst__figure ${live ? 'is-live' : ''} ${searching ? 'is-searching' : ''}`}>
-          <svg viewBox="-770 -585 1540 1170" role="group" aria-label="Therapy areas as a burst. Each ray is a specialism; its length shows how many conditions we have worked in.">
+      <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:gap-8">
+        <div ref={figure} aria-hidden="true" className={`therapy-burst__figure order-last lg:order-none ${live ? 'is-live' : ''}`}>
+          <svg viewBox="-770 -585 1540 1170" focusable="false">
             <defs>
               <radialGradient id="tb-core">
                 <stop offset="0%" stopColor="#fff" />
@@ -138,29 +155,14 @@ export function TherapyDirectory({ areas }: { areas: TherapyArea[] }) {
               return (
                 <g
                   key={ray.name}
-                  role="button"
-                  tabIndex={on ? 0 : -1}
-                  aria-pressed={isSelected}
-                  aria-label={`${ray.name}: ${ray.conditionList.length} conditions`}
                   className={`therapy-burst__ray ${on ? '' : 'is-dim'} ${isSelected ? 'is-selected' : ''}`}
-                  style={{ '--ray-colour': ray.colour, '--ray-delay': `${i * 45}ms` } as React.CSSProperties}
-                  onMouseEnter={() => setActive(ray.name)}
-                  onFocus={() => setActive(ray.name)}
-                  onClick={() => setActive(ray.name)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault()
-                      setActive(ray.name)
-                    }
-                  }}
+                  style={{ '--ray-colour': ray.colour, '--ray-delay': `${Math.min(i, 12) * 22}ms` } as React.CSSProperties}
                 >
-                  {/* Generous invisible hit area so thin rays are easy to hover and tap. */}
-                  <line x1={cos * INNER} y1={sin * INNER} x2={cos * labelR} y2={sin * labelR} className="therapy-burst__hit" />
                   <line x1={cos * INNER} y1={sin * INNER} x2={cos * ray.length} y2={sin * ray.length} className="therapy-burst__line" pathLength={1} filter={isSelected ? 'url(#tb-glow)' : undefined} />
                   {ray.conditionList.map((condition, j) => {
                     const r = INNER + 60 + j * STEP
                     const hit = searching && matches(condition)
-                    return <circle key={condition} cx={cos * r} cy={sin * r} r={hit ? 11 : isSelected ? 7 : 5.5} className={`therapy-burst__dot ${hit ? 'is-hit' : ''}`} style={{ '--dot-delay': `${i * 45 + 250 + j * 40}ms` } as React.CSSProperties} />
+                    return <circle key={condition} cx={cos * r} cy={sin * r} r={hit ? 11 : isSelected ? 7 : 5.5} className={`therapy-burst__dot ${hit ? 'is-hit' : ''}`} style={{ '--dot-delay': `${Math.min(i, 12) * 22 + 120 + Math.min(j, 12) * 12}ms` } as React.CSSProperties} />
                   })}
                   <line x1={cos * (ray.length + 14)} y1={sin * (ray.length + 14)} x2={cos * (labelR - 14)} y2={sin * (labelR - 14)} className="therapy-burst__leader" />
                   <text x={cos * labelR} y={labelY} textAnchor={anchor} className="therapy-burst__label">{ray.name}</text>
@@ -171,7 +173,7 @@ export function TherapyDirectory({ areas }: { areas: TherapyArea[] }) {
           </svg>
         </div>
 
-        <div className="therapy-burst__panel" aria-live="polite">
+        <div className="therapy-burst__panel min-w-0 wrap-anywhere">
           {selected && matchingRays.length > 0 ? (
             <>
               <span aria-hidden className="therapy-burst__swatch" style={{ background: selected.colour }} />
@@ -182,7 +184,7 @@ export function TherapyDirectory({ areas }: { areas: TherapyArea[] }) {
                   <li key={condition} className={`rounded-full border px-3 py-1.5 text-[14px] ${searching && matches(condition) ? 'border-transparent bg-white text-ink' : 'border-white/20 text-white/85'}`}>{condition}</li>
                 ))}
               </ul>
-              <Link href="/contact?topic=credentials#form" className="mt-6 inline-flex items-center gap-2 font-bold text-white link-underline">
+              <Link href={`/contact?topic=credentials&specialism=${encodeURIComponent(stegaClean(selected.name))}#form`} className="mt-6 inline-flex items-center gap-2 font-bold text-white link-underline">
                 Request {selected.name.toLocaleLowerCase('en-GB')} credentials <ArrowRight className="size-4" aria-hidden />
               </Link>
             </>
@@ -191,32 +193,7 @@ export function TherapyDirectory({ areas }: { areas: TherapyArea[] }) {
               Nothing matches that yet. Try a condition, an abbreviation or a broader term, or <Link href="/contact?topic=credentials#form" className="font-bold text-white link-underline">ask for relevant credentials</Link>.
             </p>
           )}
-          <p className="mt-8 hidden text-sm text-white/55 lg:block">Hover or tab through the rays. Each dot is a condition.</p>
         </div>
-      </div>
-
-      <div className="mt-8">
-        <h3 className="sr-only">All specialisms</h3>
-        <ul className="flex flex-wrap gap-2">
-          {rays.map((ray) => {
-            const on = matchingNames.has(ray.name)
-            return (
-              <li key={ray.name}>
-                <button
-                  type="button"
-                  disabled={!on}
-                  aria-pressed={selected?.name === ray.name}
-                  onClick={() => setActive(ray.name)}
-                  className={`therapy-chip ${selected?.name === ray.name ? 'is-selected' : ''}`}
-                  style={{ '--ray-colour': ray.colour } as React.CSSProperties}
-                >
-                  <span aria-hidden className="therapy-chip__dot" />
-                  {ray.name}
-                </button>
-              </li>
-            )
-          })}
-        </ul>
       </div>
     </div>
   )

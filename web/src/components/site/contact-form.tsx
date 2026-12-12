@@ -36,7 +36,9 @@ export function ContactForm({ email, topic, context, demo }: { demo: boolean; em
       {demo && <p className="text-sm text-body">Demo form. Use sample details to try it.</p>}
       {context && (
         <div className="flex flex-wrap items-center justify-between gap-x-3 border-l-2 border-magenta bg-warm px-4 py-2 text-sm">
-          <p>{selectedContext ? <>Brief context: <strong>{selectedContext.label}</strong></> : 'Brief context removed.'}</p>
+          <p className="min-w-0 wrap-anywhere" role="status">{selectedContext
+            ? <>{topic === 'credentials' ? 'Specialism' : 'Brief context'}: <strong>{selectedContext.label}</strong></>
+            : 'Enquiry context removed.'}</p>
           <Button type="button" variant="ghost" className="min-h-11 px-2" onClick={() => setIncludeContext((current) => !current)}>
             {selectedContext ? 'Remove context' : 'Restore context'}
           </Button>

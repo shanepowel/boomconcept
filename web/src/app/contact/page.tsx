@@ -16,11 +16,11 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: page.seoTitle || 'Contact', description: page.seoDescription }
 }
 
-export default async function ContactPage({ searchParams }: { searchParams: Promise<{ topic?: string | string[]; stage?: string; lineup?: string }> }) {
+export default async function ContactPage({ searchParams }: { searchParams: Promise<{ topic?: string | string[]; stage?: string | string[]; lineup?: string | string[]; specialism?: string | string[] }> }) {
   const [page, settings, team, params] = await Promise.all([getPage('contact'), getSettings({ stega: false }), getTeam(), searchParams])
   const contacts = team.filter((person) => person.showOnContact)
   const topic = getContactTopic(params.topic)
-  const context = topic === 'brief' ? await getEnquiryContext(params.stage, params.lineup) : undefined
+  const context = await getEnquiryContext(topic, params)
   const recipient = topic === 'careers' ? settings.careersEmail : settings.enquiriesEmail
 
   return (
@@ -59,12 +59,12 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             <nav aria-labelledby="enquiry-topic-label" className="flex flex-wrap gap-2 border-b border-border pb-5">
               {Object.entries(contactTopics).map(([value, { label }]) => (
                 <Button key={value} asChild variant={value === topic ? 'brand' : 'outline'} className="h-11 rounded-full px-4">
-                  <Link href={`/contact?topic=${value}#form`} aria-current={value === topic ? 'page' : undefined}>{label}</Link>
+                  <Link href={`/contact?topic=${value}${value === topic && context ? `&${context.href}` : ''}#form`} aria-current={value === topic ? 'page' : undefined}>{label}</Link>
                 </Button>
               ))}
             </nav>
             <h2 className="mt-6 mb-5 text-2xl">{contactTopics[topic].heading}</h2>
-            <ContactForm key={topic} topic={topic} email={recipient} context={context} demo={process.env.ENQUIRY_DEMO_MODE === 'true'} />
+            <ContactForm key={`${topic}:${context?.href ?? ''}`} topic={topic} email={recipient} context={context} demo={process.env.ENQUIRY_DEMO_MODE === 'true'} />
           </div>
         </div>
       </section>

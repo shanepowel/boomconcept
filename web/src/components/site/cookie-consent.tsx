@@ -1,18 +1,11 @@
 'use client'
 
 import Link from 'next/link'
+import { Analytics } from '@vercel/analytics/next'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { Button } from '@/components/ui/button'
 
-/**
- * Cookie consent for non-essential (analytics) cookies.
- *
- * The choice is kept in a first-party, strictly necessary cookie so it survives visits.
- * Nothing non-essential runs until the visitor accepts: wrap any future analytics in
- * <WithAnalyticsConsent>, which renders its children only after an "accepted" choice.
- * Accept and Reject are given equal weight, as the ICO expects.
- */
-
+// Keep the visitor's choice in a first-party preference cookie.
 type Choice = 'accepted' | 'rejected'
 const COOKIE = 'boom-consent'
 const OPEN_EVENT = 'boom:consent-open'
@@ -43,14 +36,15 @@ export function useConsent() {
 }
 
 /** Renders analytics (or any non-essential script) only after the visitor accepts. */
-export function WithAnalyticsConsent({ children }: { children: React.ReactNode }) {
-  return useConsent() === 'accepted' ? <>{children}</> : null
+export function ConsentAwareAnalytics() {
+  const choice = useConsent()
+  return choice === 'accepted' ? <Analytics beforeSend={(event) => readChoice() === 'accepted' ? event : null} /> : null
 }
 
 export function CookieSettingsButton({ className }: { className?: string }) {
   return (
     <button type="button" className={className} onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}>
-      Cookie settings
+      Analytics settings
     </button>
   )
 }
@@ -77,17 +71,17 @@ export function CookieBanner() {
   return (
     <section
       role="region"
-      aria-label="Cookie choices"
+      aria-label="Analytics choices"
       className="cookie-banner fixed inset-x-3 bottom-3 z-50 sm:inset-x-auto sm:right-5 sm:bottom-5 sm:max-w-[400px]"
     >
       <span aria-hidden className="cookie-banner__spark" />
-      <h2 className="text-lg font-semibold text-white">Cookies? Only if you say so.</h2>
+      <h2 className="text-lg font-semibold text-white">Help us improve the site?</h2>
       <p className="mt-2 text-[15px] leading-relaxed text-white/80">
-        We’d like to use analytics cookies to see which pages help people most. Nothing like that is set unless you accept. {choice && <>You currently have analytics {choice === 'accepted' ? 'on' : 'off'}.</>}
+        We use Vercel Web Analytics to count visits if you opt in. The analytics service does not set cookies. {choice && <>You currently have analytics {choice === 'accepted' ? 'on' : 'off'}.</>}
       </p>
       <div className="mt-4 grid grid-cols-2 gap-2">
-        <Button type="button" variant="magenta" size="lg" className="h-11" onClick={() => decide('accepted')}>Accept</Button>
-        <Button type="button" variant="outlineBrand" size="lg" className="h-11 border-white/50 text-white hover:bg-white hover:text-ink" onClick={() => decide('rejected')}>Reject</Button>
+        <Button type="button" variant="magenta" size="lg" className="h-11" onClick={() => decide('accepted')}>Allow analytics</Button>
+        <Button type="button" variant="outlineBrand" size="lg" className="h-11 border-white/50 text-white hover:bg-white hover:text-ink" onClick={() => decide('rejected')}>Keep off</Button>
       </div>
       <Link href="/cookies" className="mt-3 inline-block text-sm text-white/80 link-underline hover:text-white">Read the cookie policy</Link>
     </section>

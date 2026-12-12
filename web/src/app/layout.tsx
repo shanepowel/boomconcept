@@ -2,10 +2,10 @@ import type { Metadata } from 'next'
 import { DM_Sans } from 'next/font/google'
 import { draftMode } from 'next/headers'
 import { VisualEditing } from 'next-sanity/visual-editing'
-import { Analytics } from '@vercel/analytics/next'
 import { SiteFooter } from '@/components/site/site-footer'
-import { CookieBanner } from '@/components/site/cookie-consent'
+import { CookieBanner, ConsentAwareAnalytics } from '@/components/site/cookie-consent'
 import { SiteHeader } from '@/components/site/site-header'
+import { webAnalyticsEnabled } from '@/lib/web-analytics'
 import { getSettings } from '@/lib/data'
 import { isSanityConfigured } from '@/sanity/env'
 import { SanityLive } from '@/sanity/live'
@@ -30,6 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const settings = await getSettings({ stega: false })
   const isDraft = (await draftMode()).isEnabled
+  const showAnalytics = webAnalyticsEnabled && !isDraft
   const orgJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -51,11 +52,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <main id="main" className="flex-1">
           {children}
         </main>
-        <SiteFooter settings={settings} />
-        {!isDraft && <CookieBanner />}
+        <SiteFooter settings={settings} showAnalyticsSettings={showAnalytics} />
+        {showAnalytics && <CookieBanner />}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
         {isSanityConfigured ? <SanityLive /> : null}
-        {!isDraft && <Analytics />}
+        {showAnalytics && <ConsentAwareAnalytics />}
         {isSanityConfigured && isDraft ? <VisualEditing /> : null}
       </body>
     </html>
