@@ -8,7 +8,7 @@ import { SiteHeader } from '@/components/site/site-header'
 import { webAnalyticsEnabled } from '@/lib/web-analytics'
 import { getSettings } from '@/lib/data'
 import { isSanityConfigured } from '@/sanity/env'
-import { publishedLiveContentEnabled, SanityLive } from '@/sanity/live'
+import { canStreamPublishedContent, SanityLive } from '@/sanity/live'
 import './globals.css'
 
 const dmSans = DM_Sans({ variable: '--font-dm-sans', subsets: ['latin'], display: 'swap' })
@@ -30,6 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const settings = await getSettings({ stega: false })
   const isDraft = (await draftMode()).isEnabled
+  const showSanityLive = isSanityConfigured && (isDraft || await canStreamPublishedContent())
   const showAnalytics = webAnalyticsEnabled && !isDraft
   const orgJsonLd = {
     '@context': 'https://schema.org',
@@ -55,7 +56,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <SiteFooter settings={settings} showAnalyticsSettings={showAnalytics} />
         {showAnalytics && <CookieBanner />}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
-        {isSanityConfigured && (publishedLiveContentEnabled || isDraft) ? <SanityLive /> : null}
+        {showSanityLive && <SanityLive />}
         {showAnalytics && <ConsentAwareAnalytics />}
         {isSanityConfigured && isDraft ? <VisualEditing /> : null}
       </body>
