@@ -37,7 +37,7 @@ export default async function HomePage() {
         <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,var(--night)_0%,color-mix(in_oklch,var(--night)_80%,transparent)_38%,transparent_70%)] max-lg:bg-[linear-gradient(180deg,transparent_0%,transparent_28%,color-mix(in_oklch,var(--night)_75%,transparent)_52%,var(--night)_78%)]" />
         <div className="wrap flex min-h-[calc(100svh-var(--site-header-height))] flex-col justify-end pt-[clamp(7rem,26svh,16rem)] pb-[clamp(2.5rem,7vw,6rem)] lg:justify-center lg:pt-24">
           <Eyebrow tone="light">{page.eyebrow || 'Independent healthcare communications'}</Eyebrow>
-          <h1 className="editorial-display max-w-[11ch] text-white lg:text-[clamp(3.4rem,7.4vw,7.6rem)]">{page.title}</h1>
+          <h1 className="editorial-display max-w-[15ch] text-white tracking-[-0.045em] lg:max-w-[11ch] lg:text-[clamp(3.4rem,7.4vw,7.6rem)]">{page.title}</h1>
           <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-white/85 sm:text-xl">{page.lede}</p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             <Button asChild variant="magenta" size="xl">
