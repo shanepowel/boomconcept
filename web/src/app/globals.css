@@ -396,6 +396,16 @@
   .reading-index { position: sticky; top: 6.5rem; }
 }
 
+.home-hero-still {
+  height: clamp(13rem, 42svh, 29rem);
+  mask-image: linear-gradient(#000 35%, transparent);
+}
+@media (width < 64rem) {
+  .home-hero-still {
+    background: url('/images/boom-splash.webp') 68% center / cover no-repeat;
+  }
+}
+
 .value-word {
   --splat-a: #e5007d;
   --splat-b: #ff5fae;

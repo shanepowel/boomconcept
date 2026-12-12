@@ -91,6 +91,7 @@ export function Burst({ className, originX = 0.62, originY = 0.48, seed = 18, fo
     }
 
     const draw = (time: number) => {
+      if (!width || !height) return
       const elapsed = (time - start) / 1000
       const size = Math.min(Math.max(width, height) * 0.62, Math.min(width, height) * 1.05)
       // On narrow screens the text sits low, so the burst moves up and out of its way.

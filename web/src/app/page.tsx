@@ -32,7 +32,8 @@ export default async function HomePage() {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-night text-white">
-        <Burst className="absolute inset-0 -z-10 h-full w-full" originX={0.72} originY={0.5} />
+        <div aria-hidden className="home-hero-still absolute inset-x-0 top-0 -z-10 lg:hidden" />
+        <Burst className="absolute inset-0 -z-10 hidden h-full w-full lg:block" originX={0.72} originY={0.5} />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,var(--night)_0%,color-mix(in_oklch,var(--night)_80%,transparent)_38%,transparent_70%)] max-lg:bg-[linear-gradient(180deg,transparent_0%,transparent_28%,color-mix(in_oklch,var(--night)_75%,transparent)_52%,var(--night)_78%)]" />
         <div className="wrap flex min-h-[calc(100svh-var(--site-header-height))] flex-col justify-end pt-[clamp(7rem,26svh,16rem)] pb-[clamp(2.5rem,7vw,6rem)] lg:justify-center lg:pt-24">
           <Eyebrow tone="light">{page.eyebrow || 'Independent healthcare communications'}</Eyebrow>
