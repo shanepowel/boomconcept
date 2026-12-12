@@ -42,6 +42,8 @@ Every heading, body copy and closing call to action is editable under **Page cop
 5. Run the Studio: `npm run dev:studio` (http://localhost:3333). Deploy it with `cd studio && npx sanity deploy`.
 6. For live preview and draft mode, create a Viewer token in sanity.io/manage and set `SANITY_API_READ_TOKEN` in `web/.env.local`. Set `NEXT_PUBLIC_SANITY_STUDIO_URL` to the Studio URL and `SANITY_STUDIO_PREVIEW_ORIGIN` to the frontend origin, then open Presentation in Studio. Use matching hostnames in the preview origin and CORS settings.
 
+For a Vercel PR preview, use the stable Git branch URL in Presentation. Allow that exact origin in Sanity and set `SANITY_LIVE_CONTENT_PREVIEW_HOST` to its hostname in the Vercel Preview environment for that branch. Other preview URLs still read published Sanity content and revalidate it on request after 60 seconds.
+
 ### What editors can change
 
 | In the Studio | Where it shows |

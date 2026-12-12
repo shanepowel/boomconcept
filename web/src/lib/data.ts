@@ -115,8 +115,8 @@ export async function getTeam(): Promise<TeamMember[]> {
   }))
 }
 
-export async function getTherapyAreas(): Promise<TherapyArea[]> {
-  const data = await fromSanity<TherapyArea[]>(THERAPY_AREAS_QUERY)
+export async function getTherapyAreas(opts: { stega?: boolean } = {}): Promise<TherapyArea[]> {
+  const data = await fromSanity<TherapyArea[]>(THERAPY_AREAS_QUERY, {}, opts)
   return hasItems(data) ? data : fallbackTherapyAreas
 }
 

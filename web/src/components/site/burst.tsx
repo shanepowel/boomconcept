@@ -4,13 +4,13 @@ import { useEffect, useRef } from 'react'
 
 /**
  * A colour-powder explosion drawn on canvas, in the colours of the BOOM! fuse spark.
- * Original artwork generated in code: no stock imagery. It bursts once on load, then drifts.
+ * Original artwork generated in code: no stock imagery. It bursts once on load, then settles.
  * With reduced motion it renders the settled cloud as a still image.
  */
 
 const PALETTE = ['#e5007d', '#ff5fae', '#7a2fb5', '#4b2bd1', '#1fa8e0', '#5fd0f5', '#e8333c', '#ff8a3d']
 
-type Speck = { a: number; d: number; r: number; c: string; alpha: number; delay: number; wobble: number; phase: number }
+type Speck = { a: number; d: number; r: number; c: string; alpha: number; delay: number }
 
 function rng(seed: number) {
   return () => {
@@ -39,8 +39,6 @@ function build(count: number, seed = 18) {
       c: rand() < 0.8 ? jet.c : PALETTE[Math.floor(rand() * PALETTE.length)],
       alpha: 0.18 + rand() * 0.32,
       delay: rand() * 0.12,
-      wobble: 0.004 + rand() * 0.01,
-      phase: rand() * Math.PI * 2,
     })
   }
 
@@ -57,8 +55,6 @@ function build(count: number, seed = 18) {
       c: onJet && rand() < 0.8 ? jet.c : PALETTE[Math.floor(rand() * PALETTE.length)],
       alpha: 0.35 + rand() * 0.6,
       delay: rand() * 0.18,
-      wobble: 0.002 + rand() * 0.006,
-      phase: rand() * Math.PI * 2,
     })
   }
   return { clouds, specks }
@@ -77,10 +73,11 @@ export function Burst({ className, originX = 0.62, originY = 0.48, seed = 18, fo
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let width = 0
     let height = 0
-    let scene = build(3400, seed)
+    let scene: ReturnType<typeof build>
     let frame = 0
     let start = 0
     let visible = true
+    const settleAfter = 1.75
 
     const resize = () => {
       const box = canvas.getBoundingClientRect()
@@ -94,6 +91,7 @@ export function Burst({ className, originX = 0.62, originY = 0.48, seed = 18, fo
     }
 
     const draw = (time: number) => {
+      if (!width || !height) return
       const elapsed = (time - start) / 1000
       const size = Math.min(Math.max(width, height) * 0.62, Math.min(width, height) * 1.05)
       // On narrow screens the text sits low, so the burst moves up and out of its way.
@@ -106,9 +104,8 @@ export function Burst({ className, originX = 0.62, originY = 0.48, seed = 18, fo
       for (const cloud of scene.clouds) {
         const p = reduced ? 1 : easeOut((elapsed - cloud.delay) / 1.6)
         if (p <= 0) continue
-        const drift = reduced ? 0 : Math.sin(elapsed * 0.4 + cloud.phase) * cloud.wobble * size
-        const x = ox + Math.cos(cloud.a) * cloud.d * size * p + drift
-        const y = oy + Math.sin(cloud.a) * cloud.d * size * p + drift * 0.6
+        const x = ox + Math.cos(cloud.a) * cloud.d * size * p
+        const y = oy + Math.sin(cloud.a) * cloud.d * size * p
         const r = cloud.r * size * (0.4 + 0.6 * p)
         const g = ctx.createRadialGradient(x, y, 0, x, y, r)
         g.addColorStop(0, cloud.c)
@@ -123,9 +120,8 @@ export function Burst({ className, originX = 0.62, originY = 0.48, seed = 18, fo
       for (const speck of scene.specks) {
         const p = reduced ? 1 : easeOut((elapsed - speck.delay) / 1.25)
         if (p <= 0) continue
-        const drift = reduced ? 0 : Math.sin(elapsed * 0.6 + speck.phase) * speck.wobble * size
-        const x = ox + Math.cos(speck.a) * speck.d * size * p + drift
-        const y = oy + Math.sin(speck.a) * speck.d * size * p + drift
+        const x = ox + Math.cos(speck.a) * speck.d * size * p
+        const y = oy + Math.sin(speck.a) * speck.d * size * p
         ctx.globalAlpha = speck.alpha * (1 - speck.d * 0.45)
         ctx.fillStyle = speck.c
         ctx.beginPath()
@@ -145,20 +141,24 @@ export function Burst({ className, originX = 0.62, originY = 0.48, seed = 18, fo
 
       ctx.globalAlpha = 1
       ctx.globalCompositeOperation = 'source-over'
-      if (!reduced && visible) frame = requestAnimationFrame(draw)
+      if (!reduced && visible && elapsed < settleAfter) frame = requestAnimationFrame(draw)
     }
 
     resize()
     const onResize = () => {
       resize()
-      if (reduced) draw(performance.now())
+      cancelAnimationFrame(frame)
+      draw(performance.now())
     }
     window.addEventListener('resize', onResize)
 
     const observer = new IntersectionObserver(([entry]) => {
       const was = visible
       visible = entry.isIntersecting
-      if (!reduced && visible && !was) frame = requestAnimationFrame(draw)
+      if (!reduced && visible && !was) {
+        cancelAnimationFrame(frame)
+        frame = requestAnimationFrame(draw)
+      }
     })
     observer.observe(canvas)
 
