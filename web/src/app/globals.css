@@ -398,7 +398,7 @@
 
 .home-hero-still {
   height: clamp(13rem, 42svh, 29rem);
-  mask-image: linear-gradient(#000 35%, transparent);
+  mask-image: linear-gradient(#000 28%, transparent 78%);
 }
 @media (width < 64rem) {
   .home-hero-still {
