@@ -18,18 +18,19 @@ export default async function WorkPage() {
   const lists = getEditorialLists('work', page.editorialLists)
   const featured = cases.find((study) => !study.isExample) ?? cases[0]
   const otherCases = cases.filter((study) => study !== featured)
+  const examplesOnly = cases.length > 0 && cases.every((study) => study.isExample)
 
   return (
     <>
       <PageHero copy={page} artwork="echo">
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
           <Button asChild variant="magenta" size="xl"><a href="#approach">See our approach <ArrowDown aria-hidden /></a></Button>
-          {featured && <TextLink href="#case-studies">Browse case studies</TextLink>}
+          {featured && <TextLink href="#case-studies">{examplesOnly ? 'Browse example briefs' : 'Browse case studies'}</TextLink>}
         </div>
       </PageHero>
       {featured && <SubNav items={[
         { id: 'approach', label: 'Our approach' },
-        { id: 'case-studies', label: 'Featured study' },
+        { id: 'case-studies', label: examplesOnly ? 'Example briefs' : 'Featured study' },
         ...(otherCases.length ? [{ id: 'more-work', label: 'More work' }] : []),
       ]} />}
 
@@ -56,7 +57,7 @@ export default async function WorkPage() {
               <h2 id="featured-study" className="type-title text-white">{featured.title}</h2>
               <p className="mt-3 text-sm font-bold text-magenta-soft">{featured.therapyArea}</p>
               <p className="mt-5 max-w-[48ch] text-white/80">{featured.challenge}</p>
-              <div className="mt-6"><TextLink href={`/work/${encodeURIComponent(featured.slug)}`} light>Read the full case study</TextLink></div>
+              <div className="mt-6"><TextLink href={`/work/${encodeURIComponent(featured.slug)}`} light>{featured.isExample ? 'Read the example' : 'Read the full case study'}</TextLink></div>
             </div>
             {featured.image ? (
               <Image src={featured.image.src} alt={featured.image.alt} width={1440} height={900} sizes="(min-width: 1024px) 44vw, 90vw" className="aspect-[8/5] w-full self-start object-cover" />
@@ -83,10 +84,10 @@ export default async function WorkPage() {
             {otherCases.map((study) => (
               <article key={study.slug} className="border-t border-ink pt-5">
                 {study.image && <Image src={study.image.src} alt={study.image.alt} width={1440} height={900} sizes="(min-width: 768px) 44vw, 90vw" className="mb-5 aspect-[8/5] w-full object-cover" />}
-                <Eyebrow>{study.therapyArea || 'Case study'}{study.isExample && ' · Illustrative'}</Eyebrow>
+                <Eyebrow>{study.therapyArea || 'Case study'}{study.isExample && ' · Example brief'}</Eyebrow>
                 <h3 className="text-2xl text-pretty">{study.title}</h3>
                 <p className="mt-3 max-w-[55ch]">{study.challenge}</p>
-                <div className="mt-4"><TextLink href={`/work/${encodeURIComponent(study.slug)}`}>Read the case study<span className="sr-only">, {study.title}</span></TextLink></div>
+                <div className="mt-4"><TextLink href={`/work/${encodeURIComponent(study.slug)}`}>{study.isExample ? 'Read the example' : 'Read the case study'}<span className="sr-only">, {study.title}</span></TextLink></div>
               </article>
             ))}
           </div>

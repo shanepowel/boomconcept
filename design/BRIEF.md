@@ -26,3 +26,13 @@ Use DM Sans for both display and text, matching the published design system. Kee
 These are scoped changes to the existing BOOM! identity. The rest of the site is in the verification sweep. No wider redesign is assumed.
 
 Shane chose **Search first** for the release.
+
+## Final demo pass
+
+Use **The right people for the hard briefs** for the homepage headline in Sanity. Lead with the benefit of bringing the right healthcare specialists together, then let BOOM!’s work, team and approach show the substance behind it.
+
+- [BOOM!’s current website](https://www.boom-cc.com/) anchors the promise to build brands, educate audiences and drive advocacy, with a particular affinity for small or stretched teams.
+- [BOOM!’s LinkedIn](https://uk.linkedin.com/company/boom-healthcare-communications) adds focus and the team’s own description of a culture built around achieving together. Carry this through in the lead copy, the line-up and the careers story.
+- [BOOM!’s working approach](https://www.boom-cc.com/how-we-do-it-22) makes the regulated delivery process tangible through Veeva, quality control and sign-off. Keep that detail visible in Services.
+
+Bring the credentials strip onto the same reading lines as the rest of the homepage. Give the first screen enough space for the headline and actions, then let the proof, portraits and enquiry sections take the height their content needs. The portrait-led founder story and the short closing invitation keep their different rhythms. Use explicit example labels wherever someone might otherwise infer a client engagement.

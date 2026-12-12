@@ -17,13 +17,6 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: { absolute: page.seoTitle || page.title }, description: page.seoDescription }
 }
 
-/** Lights up the word "explosion" in the headline, if the headline uses it. */
-function Headline({ text }: { text: string }) {
-  const match = text.match(/^(.*?)(explosion)(.*)$/i)
-  if (!match) return <>{text}</>
-  return <>{match[1]}<span className="burst-text">{match[2]}</span>{match[3]}</>
-}
-
 export default async function HomePage() {
   const [page, settings, team, cases, insights, servicesPage, { workplace }] = await Promise.all([getPage('home'), getSettings(), getTeam(), getCaseStudies(), getInsights(), getPage('services'), getProof()])
   const disciplines = servicesPage.servicesCopy?.disciplines ?? defaultDisciplines
@@ -41,9 +34,9 @@ export default async function HomePage() {
       <section className="relative isolate overflow-hidden bg-night text-white">
         <Burst className="absolute inset-0 -z-10 h-full w-full" originX={0.72} originY={0.5} />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,var(--night)_0%,color-mix(in_oklch,var(--night)_80%,transparent)_38%,transparent_70%)] max-lg:bg-[linear-gradient(180deg,transparent_0%,transparent_28%,color-mix(in_oklch,var(--night)_75%,transparent)_52%,var(--night)_78%)]" />
-        <div className="wrap flex min-h-[min(86vh,860px)] flex-col justify-end pt-40 pb-[clamp(48px,7vw,96px)] lg:justify-center lg:pt-24">
+        <div className="wrap flex min-h-[calc(100svh-var(--site-header-height))] flex-col justify-end pt-[clamp(7rem,26svh,16rem)] pb-[clamp(2.5rem,7vw,6rem)] lg:justify-center lg:pt-24">
           <Eyebrow tone="light">{page.eyebrow || 'Independent healthcare communications'}</Eyebrow>
-          <h1 className="editorial-display max-w-[11ch] text-white lg:text-[clamp(3.4rem,7.4vw,7.6rem)]"><Headline text={page.title} /></h1>
+          <h1 className="editorial-display max-w-[11ch] text-white lg:text-[clamp(3.4rem,7.4vw,7.6rem)]">{page.title}</h1>
           <p className="mt-6 max-w-[44ch] text-lg leading-relaxed text-white/85 sm:text-xl">{page.lede}</p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             <Button asChild variant="magenta" size="xl">
@@ -55,19 +48,21 @@ export default async function HomePage() {
       </section>
 
       <nav aria-label="BOOM! credentials" className="border-b border-border">
-        <ul className="wrap credentials-grid">
-          {[
-            { href: '/about#band', title: 'Independent & award-winning', detail: `${settings.teamSize} specialists, one team` },
-            { href: '/services#veeva', title: 'Veeva partner', detail: 'Multichannel and Vault Content' },
-            { href: '/careers#culture', title: (workplace.lists[1]?.rank ?? '') + ' in the UK', detail: workplace.lists[1]?.name.replace('™', '') ?? '' },
-            { href: '/about#offices', title: 'Our studios', detail: settings.offices.map(({ city }) => city).join(' · ') },
-          ].map(({ href, title, detail }) => (
-            <li key={href}><Link className="group" href={href}>
-              <span className="block font-bold text-ink group-hover:text-magenta-dark">{title}</span>
-              <span className="mt-1 block text-sm">{detail}</span>
-            </Link></li>
-          ))}
-        </ul>
+        <div className="wrap">
+          <ul className="credentials-grid">
+            {[
+              { href: '/about#band', title: 'Independent & award-winning', detail: `${settings.teamSize} specialists, one team` },
+              { href: '/services#veeva', title: 'Veeva partner', detail: 'Multichannel and Vault Content' },
+              { href: '/careers#culture', title: (workplace.lists[1]?.rank ?? '') + ' in the UK', detail: workplace.lists[1]?.name.replace('™', '') ?? '' },
+              { href: '/about#offices', title: 'Our studios', detail: settings.offices.map(({ city }) => city).join(' · ') },
+            ].map(({ href, title, detail }) => (
+              <li key={href}><Link className="group" href={href}>
+                <span className="block font-bold text-ink group-hover:text-magenta-dark">{title}</span>
+                <span className="mt-1 block text-sm">{detail}</span>
+              </Link></li>
+            ))}
+          </ul>
+        </div>
       </nav>
 
       <section aria-labelledby="values-title" className="wrap section-pad">
@@ -132,7 +127,7 @@ export default async function HomePage() {
           <ul className="grid gap-px bg-ink/15 md:grid-cols-3">
             {disciplines.map((discipline, i) => (
               <li key={discipline.id} className="bg-warm">
-                <Link href={`/services#${discipline.id}`} className="group flex h-full flex-col gap-4 py-6 md:px-6">
+                <Link href={`/services#${discipline.id}`} className="group flex h-full flex-col gap-4 px-4 py-6 md:px-6">
                   <span className={`discipline-dot discipline-dot--${['magenta', 'violet', 'cyan'][i % 3]}`} aria-hidden />
                   <span className="text-2xl font-bold text-ink group-hover:text-magenta-dark">{discipline.name}</span>
                   <ul className="space-y-1.5 text-[15px] leading-snug">

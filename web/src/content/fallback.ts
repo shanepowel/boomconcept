@@ -56,7 +56,7 @@ export const settings: SiteSettings = {
 export const pages: Record<PageKey, PageCopy> = {
   home: {
     eyebrow: 'Independent healthcare communications',
-    title: 'An explosion of experience.',
+    title: 'The right people for the hard briefs',
     image: {
       src: '/images/culture/five-years-lisbon.webp',
       alt: 'BOOM! colleagues together in Lisbon',
@@ -88,8 +88,8 @@ export const pages: Record<PageKey, PageCopy> = {
         caseSlug: 'a-new-lease-of-life',
       },
     ],
-    lede: 'We partner with pharma, biotech and medtech teams to build brands, educate audiences and drive advocacy. Bring us the brief everyone else finds difficult. That’s the one we want.',
-    seoTitle: 'BOOM! Healthcare Communications | An explosion of experience',
+    lede: 'We help pharma, biotech and medtech teams build brands, educate audiences and drive advocacy. When the science is complex or your team is stretched, we bring the specialists to get to the heart of the brief.',
+    seoTitle: 'BOOM! Healthcare Communications | The right people for the hard briefs',
     seoDescription:
       'Independent healthcare communications agency. 300+ brands, 50+ launches and 70+ therapy areas, for pharma, biotech and medtech teams.',
   },

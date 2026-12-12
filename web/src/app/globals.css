@@ -163,6 +163,7 @@
 }
 
 @layer base {
+  :root { --site-header-height: 77px; }
   html { scroll-behavior: smooth; scroll-padding-top: 96px; }
   body { color: var(--color-body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
   h1, h2, h3, h4 { color: var(--color-ink); font-weight: 600; letter-spacing: -0.03em; }
@@ -393,14 +394,6 @@
 @media (min-width: 64rem) {
   .reading-layout { grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); }
   .reading-index { position: sticky; top: 6.5rem; }
-}
-
-/* BOOM! burst accents (home page). Colours follow the spark on the BOOM! logo. */
-.burst-text {
-  background: linear-gradient(100deg, #ff7cbc 0%, #ff2f98 30%, #b766ff 62%, #6fd6ff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 .value-word {

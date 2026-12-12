@@ -43,7 +43,7 @@ export function SiteHeader() {
 
   return (
     <header className={cn('sticky top-0 z-40 border-b bg-white/95 backdrop-blur transition-[box-shadow,border-color] duration-200', scrolled ? 'border-transparent shadow-[0_6px_24px_-12px_rgba(17,17,17,0.25)]' : 'border-border')}>
-      <div className="wrap flex h-[76px] items-center justify-between gap-6">
+      <div className="wrap flex h-[calc(var(--site-header-height)-1px)] items-center justify-between gap-6">
         <Link href="/" className="shrink-0" aria-label="BOOM! Healthcare Communications home">
           <Image src="/images/boom-logo.png" alt="BOOM! Healthcare Communications" width={640} height={338} priority className="h-auto w-[116px] sm:w-[128px]" />
         </Link>
