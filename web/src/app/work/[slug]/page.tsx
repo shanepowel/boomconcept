@@ -22,6 +22,9 @@ export default async function CaseStudyPage({ params }: Props) {
   const study = cases.find((item) => item.slug === slug)
   if (!study) notFound()
 
+  const eyebrow = study.isExample
+    ? ['Example brief', study.therapyArea].filter(Boolean).join(' · ')
+    : study.therapyArea || 'Work'
   const chapters = [
     { id: 'challenge', title: 'The challenge', body: study.challenge },
     { id: 'people', title: 'The people', body: study.audience },
@@ -31,7 +34,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return (
     <>
-      <PageHero artwork="echo" copy={{ eyebrow: study.therapyArea || 'Work', title: study.title, image: study.image }} />
+      <PageHero artwork="echo" copy={{ eyebrow, title: study.title, image: study.image }} />
       <ReadingLayout back={{ href: '/work', label: 'All work' }} chapters={chapters}>
         <div>
           {study.isExample && <p className="mb-8 border-l-2 border-magenta bg-warm px-5 py-4 text-sm"><strong className="block text-ink">Illustrative case study</strong>This scenario shows how BOOM! could approach a brief.</p>}
