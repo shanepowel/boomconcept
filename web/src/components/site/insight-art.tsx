@@ -56,7 +56,6 @@ export function BurstFingerprint({ seed, topic, className, label }: { seed: stri
         </radialGradient>
       </defs>
       <rect width="800" height="500" fill="var(--night)" />
-      <circle cx={cx} cy={cy} r="300" fill={`url(#${id}-haze)`} />
       <g className="fingerprint__rays" style={{ transformOrigin: `${cx}px ${cy}px` }}>
         {rays.map((ray, i) => {
           const cos = Math.cos(ray.angle)

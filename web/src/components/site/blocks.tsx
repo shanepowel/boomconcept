@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import type { PageCopy, Stat } from '@/content/types'
 import type { SectionCopy } from '@/content/page-sections'
 import { cn } from '@/lib/utils'
+import { PageBurst, SparkEdge, type Hue } from './page-burst'
 
 export function Eyebrow({ children, tone = 'magenta', className }: { children: React.ReactNode; tone?: 'magenta' | 'light'; className?: string }) {
   return (
@@ -20,7 +21,7 @@ export function Eyebrow({ children, tone = 'magenta', className }: { children: R
   )
 }
 
-export function PageHero({ copy, children, artwork = 'groove', art }: { copy: PageCopy; children?: React.ReactNode; artwork?: 'groove' | 'echo' | 'press'; art?: React.ReactNode }) {
+export function PageHero({ copy, children, art, map, hue = 'brand' }: { copy: PageCopy; children?: React.ReactNode; art?: React.ReactNode; map?: { id: string; label: string; href?: string }[]; hue?: Hue }) {
   return (
     <section className="page-masthead border-b border-border bg-warm">
       <div className="wrap masthead-grid">
@@ -31,8 +32,7 @@ export function PageHero({ copy, children, artwork = 'groove', art }: { copy: Pa
           {children}
         </div>
         {copy.image ? (
-          <figure className="relative isolate">
-            <span aria-hidden className={`photo-splash photo-splash--${artwork}`} />
+          <figure>
             <div className="relative aspect-[4/3] overflow-hidden masthead-photo bg-night-2">
               <Image src={copy.image.src} alt={copy.image.alt} fill sizes="(min-width: 1024px) 44vw, 90vw" className="object-cover" />
             </div>
@@ -41,7 +41,9 @@ export function PageHero({ copy, children, artwork = 'groove', art }: { copy: Pa
         ) : art ? (
           <div className="overflow-hidden masthead-photo">{art}</div>
         ) : (
-          <div aria-hidden="true" className={`cloud-art cloud-art--${artwork} aspect-[3/2] masthead-photo max-lg:aspect-[5/2]`} />
+          <div className="aspect-[16/11] overflow-hidden masthead-photo bg-night">
+            <PageBurst map={map} hue={hue} seed={copy.title} />
+          </div>
         )}
       </div>
     </section>
@@ -153,10 +155,10 @@ export function Stats({ stats, dark }: { stats: Stat[]; dark?: boolean }) {
   )
 }
 
-export function CtaBand({ title, body, href = '/contact', label = 'Contact us' }: { title: string; body: string; href?: string; label?: string }) {
+export function CtaBand({ title, body, href = '/contact', label = 'Contact us', hue = 'brand' }: { title: string; body: string; href?: string; label?: string; hue?: Hue }) {
   return (
     <section className="relative isolate overflow-hidden bg-night text-white">
-      <div aria-hidden className="cta-cloud" />
+      <SparkEdge hue={hue} seed={title} />
       <div className="wrap grid items-center gap-x-16 gap-y-6 py-[clamp(64px,8vw,112px)] md:grid-cols-[7fr_5fr]">
         <h2 className="type-title text-white">{title}</h2>
         <div>

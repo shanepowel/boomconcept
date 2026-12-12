@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { PageHero } from '@/components/site/blocks'
-import { BurstFingerprint, InsightArt } from '@/components/site/insight-art'
+import { InsightArt } from '@/components/site/insight-art'
 import { insightTopics, readingMinutes } from '@/content/insights'
 import { getInsights, getPage } from '@/lib/data'
 
@@ -20,7 +20,7 @@ export default async function InsightsPage({ searchParams }: { searchParams: Pro
 
   return (
     <>
-      <PageHero copy={copy} art={<BurstFingerprint seed="good-questions" topic="Strategy" className="block aspect-[3/2] w-full max-lg:aspect-[5/2]" />} />
+      <PageHero copy={copy} hue="insights" map={insightTopics.map((t) => ({ id: t.toLowerCase(), label: t, href: `/insights?topic=${t.toLowerCase()}` }))} />
       <div className="wrap pt-8 pb-[clamp(64px,8vw,120px)]">
         <nav aria-label="Filter insights by topic" className="mb-10 flex flex-wrap items-center gap-2 border-b border-border pb-5 text-sm font-bold">
           {['All', ...insightTopics].map((label) => {

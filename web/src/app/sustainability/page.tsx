@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function SustainabilityPage() {
   return (
     <>
-      <PageHero copy={{ eyebrow: 'Sustainability', title: 'Doing the work the right way.', lede: sustainability.intro }}>
+      <PageHero copy={{ eyebrow: 'Sustainability', title: 'Doing the work the right way.', lede: sustainability.intro }} hue="sustainability">
         <div className="mt-8">
           <Button asChild variant="magenta" size="xl">
             <a href={sustainability.reportUrl}>
@@ -116,7 +116,7 @@ export default function SustainabilityPage() {
         </div>
       </section>
 
-      <CtaBand title="Need this for a supplier review?" body="We can share our policies, certifications and reporting with your procurement team." href="/contact?topic=procurement" label="Request our supplier pack" />
+      <CtaBand hue="sustainability" title="Need this for a supplier review?" body="We can share our policies, certifications and reporting with your procurement team." href="/contact?topic=procurement" label="Request our supplier pack" />
     </>
   )
 }

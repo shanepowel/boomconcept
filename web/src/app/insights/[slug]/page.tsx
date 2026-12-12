@@ -85,7 +85,7 @@ export default async function InsightPage({ params }: Props) {
           </div>
         </aside>
       )}
-      <CtaBand title="Have a brief we can help with?" body="Tell us what you need people to understand or do differently." />
+      <CtaBand hue="insights" title="Have a brief we can help with?" body="Tell us what you need people to understand or do differently." />
     </>
   )
 }

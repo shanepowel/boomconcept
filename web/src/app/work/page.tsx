@@ -20,19 +20,21 @@ export default async function WorkPage() {
   const otherCases = cases.filter((study) => study !== featured)
   const examplesOnly = cases.length > 0 && cases.every((study) => study.isExample)
 
+  const sections = [
+    { id: 'approach', label: 'Our approach' },
+    { id: 'case-studies', label: examplesOnly ? 'Example briefs' : 'Featured study' },
+    ...(otherCases.length ? [{ id: 'more-work', label: 'More work' }] : []),
+  ]
+
   return (
     <>
-      <PageHero copy={page} artwork="echo">
+      <PageHero copy={page} map={sections} hue="work">
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
           <Button asChild variant="magenta" size="xl"><a href="#approach">See our approach <ArrowDown aria-hidden /></a></Button>
           {featured && <TextLink href="#case-studies">{examplesOnly ? 'Browse example briefs' : 'Browse case studies'}</TextLink>}
         </div>
       </PageHero>
-      {featured && <SubNav items={[
-        { id: 'approach', label: 'Our approach' },
-        { id: 'case-studies', label: examplesOnly ? 'Example briefs' : 'Featured study' },
-        ...(otherCases.length ? [{ id: 'more-work', label: 'More work' }] : []),
-      ]} />}
+      {featured && <SubNav items={sections} />}
 
       <section id="approach" className="wrap section-pad">
         <EditableSectionHead page={page} id="approach" defaults={pageSections.work.approach} />
@@ -100,7 +102,7 @@ export default async function WorkPage() {
           <TextLink href="/insights">Read more about how we think</TextLink>
         </div>
       </section>
-      <CtaBand title={sectionCopy(page, 'work', 'workCta').title} body={sectionCopy(page, 'work', 'workCta').intro ?? ''} />
+      <CtaBand hue="work" title={sectionCopy(page, 'work', 'workCta').title} body={sectionCopy(page, 'work', 'workCta').intro ?? ''} />
     </>
   )
 }

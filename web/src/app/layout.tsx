@@ -11,7 +11,7 @@ import { isSanityConfigured } from '@/sanity/env'
 import { canStreamPublishedContent, SanityLive } from '@/sanity/live'
 import './globals.css'
 
-const dmSans = DM_Sans({ variable: '--font-dm-sans', subsets: ['latin'], display: 'optional' })
+const dmSans = DM_Sans({ variable: '--font-dm-sans', subsets: ['latin'], display: 'swap' })
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.boom-cc.com'
 

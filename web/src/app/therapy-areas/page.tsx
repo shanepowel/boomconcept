@@ -13,23 +13,24 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function TherapyAreasPage() {
   const [page, specialist, areas, cases] = await Promise.all([getPage('therapyAreas'), getSpecialistAreas(), getTherapyAreas(), getCaseStudies()])
 
+  const sections = [
+    { id: 'therapy-directory', label: 'Directory' },
+    { id: 'experience', label: 'Specialist experience' },
+    { id: 'across', label: 'Across therapy areas' },
+  ]
+
   return (
     <>
-      <PageHero copy={page} artwork="press">
+      <PageHero copy={page} map={sections} hue="therapy">
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
           <TextLink href="#therapy-directory">Search therapy areas</TextLink>
           <TextLink href="/contact?topic=credentials">Request credentials</TextLink>
         </div>
       </PageHero>
-      <SubNav items={[
-        { id: 'therapy-directory', label: 'Directory' },
-        { id: 'experience', label: 'Specialist experience' },
-        { id: 'across', label: 'Across therapy areas' },
-      ]} />
+      <SubNav items={sections} />
 
       {/* Directory */}
       <section id="therapy-directory" className="relative isolate overflow-hidden bg-night text-white">
-        <div aria-hidden className="cta-cloud opacity-60" />
         <div className="wrap section-pad">
           <EditableSectionHead page={page} id="directory" defaults={pageSections.therapyAreas.directory} tone="light" className="mb-0" />
           <TherapyDirectory areas={areas} />
@@ -89,7 +90,7 @@ export default async function TherapyAreasPage() {
         )}
       </section>
 
-      <CtaBand title={sectionCopy(page, 'therapyAreas', 'therapyCta').title} body={sectionCopy(page, 'therapyAreas', 'therapyCta').intro ?? ''} />
+      <CtaBand hue="therapy" title={sectionCopy(page, 'therapyAreas', 'therapyCta').title} body={sectionCopy(page, 'therapyAreas', 'therapyCta').intro ?? ''} />
     </>
   )
 }

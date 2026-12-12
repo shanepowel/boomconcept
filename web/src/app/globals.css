@@ -58,6 +58,7 @@
 }
 
 :root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --background: oklch(1 0 0);
   --foreground: oklch(0.1776 0 0);
   --card: oklch(1 0 0);
@@ -465,56 +466,35 @@ li:hover > .value-word::before { opacity: 0.55; transform: scale(1.05); }
   .value-word::before { transition: none; }
 }
 
-/* A colour burst behind masthead photos, so photo pages share the home page's spark. */
-.photo-splash {
-  position: absolute;
-  inset: -10% -8% -6% -10%;
-  z-index: -1;
-  background:
-    radial-gradient(closest-side at 18% 30%, #ff5fae, transparent),
-    radial-gradient(closest-side at 85% 18%, #5fd0f5, transparent),
-    radial-gradient(closest-side at 78% 85%, #7a2fb5, transparent),
-    radial-gradient(closest-side at 12% 82%, #ff8a3d, transparent 80%);
-  filter: blur(40px);
-  opacity: 0.5;
+/* The burst as a map: each inner page draws its own spark, one labelled ray per section.
+   It draws once on load, then rests. Crisp lines and dots, no blurred glow. */
+.page-burst { display: block; width: 100%; height: 100%; }
+.page-burst__label { fill: #fff; font: 600 19px/1 var(--font-sans); letter-spacing: -0.01em; }
+.page-burst__ray { cursor: pointer; }
+.page-burst__end { transform-box: fill-box; transform-origin: center; }
+@media (max-width: 39.99rem) { .page-burst__label { font-size: 26px; } }
+@media (hover: hover) {
+  .page-burst__ray .page-burst__label, .page-burst__ray .page-burst__end { transition: fill 160ms var(--ease-out), transform 200ms var(--ease-out); }
+  .page-burst__ray:hover .page-burst__label { fill: var(--c); }
+  .page-burst__ray:hover .page-burst__end { transform: scale(1.45); }
 }
-.photo-splash--echo { background:
-    radial-gradient(closest-side at 15% 25%, #7a2fb5, transparent),
-    radial-gradient(closest-side at 88% 30%, #ff5fae, transparent),
-    radial-gradient(closest-side at 70% 88%, #1fa8e0, transparent); }
-.photo-splash--press { background:
-    radial-gradient(closest-side at 20% 20%, #1fa8e0, transparent),
-    radial-gradient(closest-side at 85% 70%, #e8333c, transparent),
-    radial-gradient(closest-side at 20% 85%, #ff5fae, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .page-burst__line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: burst-draw 700ms var(--ease-out) forwards; animation-delay: calc(120ms + var(--i, 0) * 45ms); }
+  .page-burst__ray .page-burst__line { animation-duration: 820ms; animation-delay: calc(260ms + var(--i, 0) * 70ms); }
+  .page-burst__dot, .page-burst__label { opacity: 0; animation: burst-fade 360ms var(--ease-out) forwards; animation-delay: calc(560ms + var(--i, 0) * 70ms); }
+  .page-burst__core { transform-box: fill-box; transform-origin: center; animation: burst-core 600ms var(--ease-out) both; }
+}
+@keyframes burst-draw { to { stroke-dashoffset: 0; } }
+@keyframes burst-fade { to { opacity: 1; } }
+@keyframes burst-core { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
-/* The dust after the bang: a still colour cloud used away from the home page,
-   so the animated burst stays special to the home hero. */
-.cloud-art {
-  position: relative;
-  overflow: hidden;
-  background-color: var(--night);
-  background-image:
-    radial-gradient(circle at 50% 52%, rgba(255, 255, 255, 0.55), transparent 9%),
-    radial-gradient(closest-side at 42% 40%, rgba(255, 95, 174, 0.85), transparent),
-    radial-gradient(closest-side at 63% 58%, rgba(122, 47, 181, 0.9), transparent),
-    radial-gradient(closest-side at 70% 32%, rgba(31, 168, 224, 0.7), transparent),
-    radial-gradient(closest-side at 32% 68%, rgba(232, 51, 60, 0.6), transparent);
-  background-size: 100% 100%, 70% 80%, 75% 85%, 55% 65%, 55% 60%;
-  background-repeat: no-repeat;
-  background-position: center, 20% 20%, 80% 80%, 90% 10%, 10% 90%;
+/* The closing band's echo of the page's spark. Static. */
+.spark-edge {
+  position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0.75;
+  /* The rays fade out before they reach the words. */
+  mask-image: linear-gradient(to left, #000 4%, transparent 26%);
 }
-.cloud-art--echo { background-position: center, 75% 25%, 25% 75%, 15% 15%, 85% 85%; }
-.cloud-art--press { background-position: center, 50% 10%, 50% 90%, 10% 50%, 90% 50%; }
-
-.cta-cloud {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(ellipse 30% 70% at 96% 40%, rgba(255, 95, 174, 0.45), transparent 70%),
-    radial-gradient(ellipse 28% 60% at 88% 85%, rgba(122, 47, 181, 0.55), transparent 70%),
-    radial-gradient(ellipse 22% 45% at 80% 10%, rgba(31, 168, 224, 0.35), transparent 70%);
-}
+@media (max-width: 47.99rem) { .spark-edge { opacity: 0.45; mask-image: linear-gradient(to left, #000 2%, transparent 22%); } }
 
 /* Careers: culture mosaic and the rider */
 .culture-mosaic {

@@ -18,22 +18,22 @@ export default async function ServicesPage() {
 
   const { disciplines = defaultDisciplines, capabilities = defaultCapabilities, processSteps = defaultProcessSteps } = page.servicesCopy ?? {}
 
+  const sections = [
+    ...disciplines.map((d) => ({ id: d.id, label: d.name })),
+    { id: 'moments', label: 'When to call us' },
+    { id: 'how-we-work', label: 'How we work' },
+    { id: 'procurement', label: 'Procurement' },
+  ]
+
   return (
     <>
-      <PageHero copy={page}>
+      <PageHero copy={page} map={sections} hue="services">
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
           <TextLink href="#insights">Explore our services</TextLink>
           <TextLink href="/therapy-areas">Find your therapy area</TextLink>
         </div>
       </PageHero>
-      <SubNav
-        items={[
-          ...disciplines.map((d) => ({ id: d.id, label: d.name })),
-          { id: 'moments', label: 'When to call us' },
-          { id: 'how-we-work', label: 'How we work' },
-          { id: 'procurement', label: 'Procurement' },
-        ]}
-      />
+      <SubNav items={sections} />
 
       {/* Disciplines */}
       {disciplines.map((d, i) => (
@@ -189,7 +189,7 @@ export default async function ServicesPage() {
         </div>
       </section>
 
-      <CtaBand title={sectionCopy(page, 'services', 'servicesCta').title} body={sectionCopy(page, 'services', 'servicesCta').intro ?? ''} />
+      <CtaBand hue="services" title={sectionCopy(page, 'services', 'servicesCta').title} body={sectionCopy(page, 'services', 'servicesCta').intro ?? ''} />
     </>
   )
 }

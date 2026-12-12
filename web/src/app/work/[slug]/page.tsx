@@ -34,7 +34,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return (
     <>
-      <PageHero artwork="echo" copy={{ eyebrow, title: study.title, image: study.image }} />
+      <PageHero copy={{ eyebrow, title: study.title, image: study.image }} hue="work" map={chapters.map(({ id, title }) => ({ id, label: title }))} />
       <ReadingLayout back={{ href: '/work', label: 'All work' }} chapters={chapters}>
         <div>
           {study.isExample && <p className="mb-8 border-l-2 border-magenta bg-warm px-5 py-4 text-sm"><strong className="block text-ink">Illustrative case study</strong>This scenario shows how BOOM! could approach a brief.</p>}
@@ -48,7 +48,7 @@ export default async function CaseStudyPage({ params }: Props) {
           </div>
         </div>
       </ReadingLayout>
-      <CtaBand title="Working on something similar?" body="Tell us about the challenge and where you need support." />
+      <CtaBand hue="work" title="Working on something similar?" body="Tell us about the challenge and where you need support." />
     </>
   )
 }

@@ -42,3 +42,20 @@ Bring the credentials strip onto the same reading lines as the rest of the homep
 Give standalone text actions and footer navigation a 44 px high touch area on smaller screens. Keep the link typography and the content-led heights of the founder, proof and closing sections. Check the first enquiry button at narrow widths and the visibility of keyboard focus against the dark sections.
 
 Keep the Lisbon photograph full bleed. Its mobile image source needs enough pixels for the height of the crop as well as the viewport width.
+
+## Site-wide pass: the burst as a map (December 2026)
+
+An audit against the build standard found that every inner page opened with the same hero (headline left, blurred glow right), and that the same soft glows filled the closing bands. That is the identical rhythm the standard bans and the "repeated glows as substitutes for evidence" this brief already rules out. Shane picked direction B from three options (A: liner-notes credits; B: the burst as a map; C: proof-led heroes).
+
+**Signature idea, extended:** every inner page draws its own BOOM! spark. Each section of the page is a long, labelled ray (a pointer shortcut to that section), the short rays are the spark itself, and the colours come from the spark in the BOOM! logo. The same page always draws the same burst, so each page has its own face while the site stays one system. The therapy directory stays the fullest expression of it.
+
+- Page colours: Work warm (magenta, orange, red); Services magenta and indigo; Therapy areas the full spark; Insights cyan and blue; Sustainability cyan; everything else the brand mix. Violet stays a supporting colour because it is in the BOOM! logo; the brand overrides the Taste Skill rule against violet.
+- Crisp lines and dots only. The blurred glow layers (`cloud-art`, `cta-cloud`, `photo-splash`) are gone.
+- Closing bands carry a quiet echo of the page's spark, leaning in from the right edge and fading out before the words.
+- Motion (Emil's rules): the rays draw once on load with a strong ease-out (`cubic-bezier(0.23, 1, 0.32, 1)`), labels and dots follow, then everything rests. Hover answers in 160 to 200ms. Under reduced motion the burst is shown at rest.
+- Accessibility: the "On this page" text nav stays the control. The drawing is hidden from assistive technology and its links are out of the tab order.
+- Fix in the same pass: the font loads with `swap`, so a first-time visitor no longer sees the whole site in Arial.
+
+Checks: every page at 375, 768 and 1440 in a real browser (Playwright), reduced motion at 768, no console errors, no sideways scroll. Screenshots are in `design/checks/`.
+
+Still open: Taste Skill's own gate and Emil's review-animations and break-ui have not been run (they run in Claude Code on Shane's Mac). Sustainability has no section map yet, so it shows the spark alone.
