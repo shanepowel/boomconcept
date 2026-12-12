@@ -8,7 +8,7 @@ import { SiteHeader } from '@/components/site/site-header'
 import { webAnalyticsEnabled } from '@/lib/web-analytics'
 import { getSettings } from '@/lib/data'
 import { isSanityConfigured } from '@/sanity/env'
-import { SanityLive } from '@/sanity/live'
+import { publishedLiveContentEnabled, SanityLive } from '@/sanity/live'
 import './globals.css'
 
 const dmSans = DM_Sans({ variable: '--font-dm-sans', subsets: ['latin'], display: 'swap' })
@@ -55,7 +55,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <SiteFooter settings={settings} showAnalyticsSettings={showAnalytics} />
         {showAnalytics && <CookieBanner />}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
-        {isSanityConfigured ? <SanityLive /> : null}
+        {isSanityConfigured && (publishedLiveContentEnabled || isDraft) ? <SanityLive /> : null}
         {showAnalytics && <ConsentAwareAnalytics />}
         {isSanityConfigured && isDraft ? <VisualEditing /> : null}
       </body>
