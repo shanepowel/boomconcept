@@ -43,7 +43,7 @@ export default async function HomePage() {
             <Button asChild variant="magenta" size="xl">
               <Link href="/contact">Bring us a brief <ArrowRight aria-hidden /></Link>
             </Button>
-            {Boolean(page.lineups?.length) && <a href="#lineup" className="inline-flex items-center gap-2 font-bold text-white link-underline">Meet the team <ArrowDown className="size-4" aria-hidden /></a>}
+            {Boolean(page.lineups?.length) && <a href="#lineup" className="inline-flex items-center gap-2 font-bold text-white link-underline max-lg:min-h-11">Meet the team <ArrowDown className="size-4" aria-hidden /></a>}
           </div>
         </div>
       </section>
@@ -149,7 +149,7 @@ export default async function HomePage() {
       </section>
 
       <section aria-labelledby="people-title" className="relative isolate overflow-hidden bg-night text-white">
-        {page.image && <Image src={page.image.src} alt={page.image.alt} fill sizes="100vw" className="-z-20 object-cover object-[center_40%] opacity-55" />}
+        {page.image && <Image src={page.image.src} alt={page.image.alt} fill sizes="(max-width: 52rem) 52rem, 100vw" className="-z-20 object-cover object-[center_40%] opacity-55" />}
         <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,var(--night)_8%,color-mix(in_oklch,var(--night)_40%,transparent)_70%)]" />
         <div className="wrap flex min-h-[620px] flex-col justify-end py-[clamp(56px,7vw,96px)]">
           <h2 id="people-title" className="type-title max-w-[22ch] text-pretty text-white">{people.title}</h2>

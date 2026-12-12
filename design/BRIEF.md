@@ -36,3 +36,9 @@ Use **The right people for the hard briefs** for the homepage headline in Sanity
 - [BOOM!’s working approach](https://www.boom-cc.com/how-we-do-it-22) makes the regulated delivery process tangible through Veeva, quality control and sign-off. Keep that detail visible in Services.
 
 Bring the credentials strip onto the same reading lines as the rest of the homepage. Give the first screen enough space for the headline and actions, then let the proof, portraits and enquiry sections take the height their content needs. The portrait-led founder story and the short closing invitation keep their different rhythms. Use explicit example labels wherever someone might otherwise infer a client engagement.
+
+## Touch targets
+
+Give standalone text actions and footer navigation a 44 px high touch area on smaller screens. Keep the link typography and the content-led heights of the founder, proof and closing sections. Check the first enquiry button at narrow widths and the visibility of keyboard focus against the dark sections.
+
+Keep the Lisbon photograph full bleed. Its mobile image source needs enough pixels for the height of the crop as well as the viewport width.
