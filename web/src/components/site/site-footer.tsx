@@ -6,6 +6,8 @@ import type { SiteSettings } from '@/content/types'
 import { footerNav } from './nav'
 import { CookieSettingsButton } from './cookie-consent'
 
+const legalLinkClass = 'inline-flex items-center whitespace-nowrap hover:text-white hover:underline hover:decoration-magenta max-lg:min-h-11'
+
 export function SiteFooter({ settings, showAnalyticsSettings }: { settings: SiteSettings; showAnalyticsSettings: boolean }) {
   return (
     <footer className="bg-night text-[15px] text-[#b9b5bf]">
@@ -24,7 +26,7 @@ export function SiteFooter({ settings, showAnalyticsSettings }: { settings: Site
                 Start a conversation <ArrowRight aria-hidden />
               </Link>
             </Button>
-            <a href={settings.linkedinUrl} className="font-semibold text-white link-underline">
+            <a href={settings.linkedinUrl} className="inline-flex items-center font-semibold text-white link-underline max-lg:min-h-11">
               LinkedIn
             </a>
           </div>
@@ -33,10 +35,10 @@ export function SiteFooter({ settings, showAnalyticsSettings }: { settings: Site
           {footerNav.map((group) => (
             <div key={group.title}>
               <h2 className="mb-3 text-[13px] font-bold uppercase tracking-[0.14em] text-white">{group.title}</h2>
-              <ul className="space-y-2">
+              <ul className="lg:space-y-2">
                 {group.links.map((link) => (
                   <li key={link.href}>
-                    <Link href={link.href} className="hover:text-white hover:underline hover:decoration-magenta">
+                    <Link href={link.href} className="hover:text-white hover:underline hover:decoration-magenta max-lg:flex max-lg:min-h-11 max-lg:items-center">
                       {link.label}
                     </Link>
                   </li>
@@ -60,11 +62,11 @@ export function SiteFooter({ settings, showAnalyticsSettings }: { settings: Site
             <p>Copenhagen, Denmark</p>
           </address>
           <nav aria-label="Legal" className="lg:text-right">
-            <ul className="flex flex-wrap gap-x-5 gap-y-2 lg:flex-col lg:items-end">
+            <ul className="flex flex-wrap gap-x-5 lg:flex-col lg:items-end lg:gap-y-2">
               {settings.legal.map((item) => (
-                <li key={item.href}><a href={item.href} className="whitespace-nowrap hover:text-white hover:underline hover:decoration-magenta">{item.label}</a></li>
+                <li key={item.href}><a href={item.href} className={legalLinkClass}>{item.label}</a></li>
               ))}
-              {showAnalyticsSettings && <li><CookieSettingsButton className="whitespace-nowrap hover:text-white hover:underline hover:decoration-magenta" /></li>}
+              {showAnalyticsSettings && <li><CookieSettingsButton className={legalLinkClass} /></li>}
             </ul>
           </nav>
         </div>

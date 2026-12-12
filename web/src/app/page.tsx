@@ -43,7 +43,7 @@ export default async function HomePage() {
             <Button asChild variant="magenta" size="xl">
               <Link href="/contact">Bring us a brief <ArrowRight aria-hidden /></Link>
             </Button>
-            {Boolean(page.lineups?.length) && <a href="#lineup" className="inline-flex items-center gap-2 font-bold text-white link-underline">Meet the team <ArrowDown className="size-4" aria-hidden /></a>}
+            {Boolean(page.lineups?.length) && <a href="#lineup" className="inline-flex items-center gap-2 font-bold text-white link-underline max-lg:min-h-11">Meet the team <ArrowDown className="size-4" aria-hidden /></a>}
           </div>
         </div>
       </section>

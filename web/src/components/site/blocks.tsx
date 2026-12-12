@@ -117,7 +117,7 @@ export function EditableSectionHead({
 
 export function TextLink({ href, children, light }: { href: string; children: React.ReactNode; light?: boolean }) {
   return (
-    <Link href={href} className={cn('group inline-flex items-center gap-2 font-bold link-underline hover:text-magenta', light ? 'text-white hover:text-magenta-soft' : 'text-ink')}>
+    <Link href={href} className={cn('group inline-flex items-center gap-2 font-bold link-underline hover:text-magenta max-lg:min-h-11', light ? 'text-white hover:text-magenta-soft' : 'text-ink')}>
       {children}
       {/* ↗ signals leaving the site, so keep it for external links only. */}
       {/^https?:\/\//.test(href)
