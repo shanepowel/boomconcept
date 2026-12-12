@@ -40,3 +40,5 @@ Bring the credentials strip onto the same reading lines as the rest of the homep
 ## Touch targets
 
 Give standalone text actions and footer navigation a 44 px high touch area on smaller screens. Keep the link typography and the content-led heights of the founder, proof and closing sections. Check the first enquiry button at narrow widths and the visibility of keyboard focus against the dark sections.
+
+Keep the Lisbon photograph full bleed. Its mobile image source needs enough pixels for the height of the crop as well as the viewport width.
