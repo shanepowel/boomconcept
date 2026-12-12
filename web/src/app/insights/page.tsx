@@ -28,7 +28,7 @@ export default async function InsightsPage({ searchParams }: { searchParams: Pro
             const count = label === 'All' ? articles.length : counts[label]
             return (
               <Link key={label} aria-current={active ? 'page' : undefined} href={label === 'All' ? '/insights' : `/insights?topic=${label.toLowerCase()}`} className={`rounded-full px-4 py-2.5 ${active ? 'bg-ink text-white' : 'bg-warm text-ink hover:bg-magenta-tint'}`}>
-                {label} <span className={active ? 'text-white/60' : 'text-ink/50'}>{count}</span>
+                {label} <span className={active ? 'text-white/75' : 'text-ink/70'}>{count}</span>
               </Link>
             )
           })}
