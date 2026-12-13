@@ -71,14 +71,15 @@ export default async function ServicesPage() {
       {/* Supporting capabilities */}
       <section className="wrap py-[clamp(56px,7vw,96px)]">
         <EditableSectionHead page={page} id="capabilities" defaults={pageSections.services.capabilities} className="mb-10" />
-        <ul className="grid gap-x-8 md:grid-cols-3">
-          {capabilities.map((c) => (
-            <li key={c.title} className="border-t border-ink py-5">
-              <h3 className="text-xl">{c.title}</h3>
-              <p className="mt-2 text-[16px]">{c.body}</p>
+        <ol className="liner-notes">
+          {capabilities.map((c, i) => (
+            <li key={c.title}>
+              <span aria-hidden className="liner-notes__n">{String(i + 1).padStart(2, '0')}</span>
+              <h3 className="liner-notes__title">{c.title}</h3>
+              <p className="liner-notes__body">{c.body}</p>
             </li>
           ))}
-        </ul>
+        </ol>
       </section>
 
       {/* Veeva */}
@@ -114,12 +115,12 @@ export default async function ServicesPage() {
         <div className="wrap section-pad">
           <EditableSectionHead page={page} id="delivery" defaults={pageSections.services.delivery}
           />
-          <ol className="grid gap-6 md:grid-cols-5">
+          <ol className="tracklist tracklist--light">
             {processSteps.map((s, i) => (
-              <li key={s.title} className="flex flex-col gap-3 border-t-2 border-ink pt-5">
-                <span className="text-sm font-bold text-magenta">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="text-xl leading-tight">{s.title}</h3>
-                <p className="text-[16px]">{s.body}</p>
+              <li key={s.title}>
+                <span aria-hidden className="tracklist__n">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="tracklist__title">{s.title}</h3>
+                <p className="tracklist__body">{s.body}</p>
               </li>
             ))}
           </ol>

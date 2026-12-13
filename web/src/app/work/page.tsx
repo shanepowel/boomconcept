@@ -38,13 +38,15 @@ export default async function WorkPage() {
 
       <section id="approach" className="wrap section-pad">
         <EditableSectionHead page={page} id="approach" defaults={pageSections.work.approach} />
-        <ol className="grid gap-x-7 gap-y-7 md:grid-cols-3">
+        <ol className="tracklist tracklist--light">
           {lists.approachSteps.map(({ title, body, output }, index) => (
-            <li key={title} className="flex flex-col border-t border-ink pt-5">
-              <p className="mb-3 text-sm font-bold text-magenta-dark">Step {index + 1}</p>
-              <h3 className="text-2xl text-pretty">{title}</h3>
-              <p className="mt-3 mb-5">{body}</p>
-              <p className="mt-auto border-l-2 border-magenta bg-warm px-4 py-3 text-sm font-semibold text-ink">{output}</p>
+            <li key={title}>
+              <span aria-hidden className="tracklist__n">{String(index + 1).padStart(2, '0')}</span>
+              <h3 className="tracklist__title">{title}</h3>
+              <div className="tracklist__body">
+                <p>{body}</p>
+                <p className="mt-3 font-semibold text-magenta-dark">You get: {output.charAt(0).toLowerCase() + output.slice(1)}</p>
+              </div>
             </li>
           ))}
         </ol>

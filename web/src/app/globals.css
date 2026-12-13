@@ -515,7 +515,7 @@ li:hover > .value-word::before { opacity: 0.55; transform: scale(1.05); }
   .culture-mosaic__item--11 { border-bottom-right-radius: clamp(2rem, 5vw, 4rem); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .culture-mosaic__item img { transition: scale 400ms var(--ease-out); }
+  .culture-mosaic__item img { transition: scale 250ms var(--ease-out); }
   .culture-mosaic__item:hover img { scale: 1.03; }
 }
 
@@ -578,11 +578,11 @@ html, body { overflow-x: clip; }
   opacity: 0.75;
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
-  transition: opacity 0.3s ease, stroke-width 0.3s ease;
+  transition: opacity 200ms var(--ease-out), stroke-width 200ms var(--ease-out);
 }
-.therapy-burst__dot { fill: var(--ray-colour); transition: r 0.3s ease, opacity 0.3s ease; }
+.therapy-burst__dot { fill: var(--ray-colour); transition: r 200ms var(--ease-out), opacity 200ms var(--ease-out); }
 .therapy-burst__dot.is-hit { fill: #fff; filter: drop-shadow(0 0 10px var(--ray-colour)); }
-.therapy-burst__label { fill: rgb(255 255 255 / 0.78); font-size: 24px; font-weight: 600; transition: fill 0.3s ease; }
+.therapy-burst__label { fill: rgb(255 255 255 / 0.78); font-size: 24px; font-weight: 600; transition: fill 200ms var(--ease-out); }
 .therapy-burst__centre { fill: #fff; font-size: 34px; font-weight: 800; letter-spacing: -0.02em; pointer-events: none; }
 .therapy-burst__ray.is-selected .therapy-burst__line { opacity: 1; stroke-width: 7; }
 .therapy-burst__ray.is-selected .therapy-burst__label { fill: #fff; }
@@ -716,10 +716,10 @@ html, body { overflow-x: clip; }
 @media (prefers-reduced-motion: no-preference) {
   .awards-wall__badge, .awards-wall__item { transition: transform 220ms var(--ease-out), opacity 220ms var(--ease-out); }
 }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .awards-wall:has(.awards-wall__link:hover) .awards-wall__item:not(:has(.awards-wall__link:hover)) { opacity: 0.55; }
+  .awards-wall__link:hover .awards-wall__badge { transform: scale(1.22) translateY(-6px); }
 }
-.awards-wall__link:hover .awards-wall__badge,
 .awards-wall__link:focus-visible .awards-wall__badge,
 .awards-wall__item.is-centred .awards-wall__badge { transform: scale(1.22) translateY(-6px); }
 @media (prefers-reduced-motion: reduce) {
@@ -826,46 +826,38 @@ html, body { overflow-x: clip; }
 .work-awards__name { font-size: 1.15rem; font-weight: 600; color: var(--ink); }
 .work-awards__note { font-size: 15px; }
 
-/* Home: the hero as a gig poster */
-.poster { position: relative; isolation: isolate; overflow: hidden; background: var(--warm); color: var(--ink); }
-.poster__inner { position: relative; padding-block: clamp(48px, 7vw, 104px) clamp(48px, 6vw, 88px); }
-.poster-spark { position: absolute; z-index: -1; right: -8vw; top: -13vw; width: clamp(340px, 44vw, 720px); height: auto; }
-.poster__presents { font-size: 13px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--magenta-dark); }
+/* Home: the hero as a gig poster at night, over a live firework show */
+.poster { position: relative; isolation: isolate; overflow: hidden; background: #09080e; color: #d6d2de; }
+@media (min-width: 64rem) { .poster { min-height: calc(100svh - var(--site-header-height, 77px)); display: flex; align-items: center; } .poster__inner { width: 100%; } }
+.poster__sky { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; display: block; }
+.poster__shade { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgb(9 8 14 / 0.88) 0%, rgb(9 8 14 / 0.55) 42%, rgb(9 8 14 / 0) 70%); }
+@media (max-width: 63.99rem) { .poster__shade { background: linear-gradient(180deg, rgb(9 8 14 / 0.2) 0%, rgb(9 8 14 / 0.75) 38%, rgb(9 8 14 / 0.92) 100%); } }
+.poster__inner { position: relative; padding-block: clamp(36px, 4vw, 60px) clamp(32px, 3vw, 48px); }
+@media (max-width: 63.99rem) { .poster__inner { padding-top: 34vh; } }
+.poster__presents { display: block; font-size: 13px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--magenta-soft); }
 .poster__title {
-  margin-top: 1rem; max-width: 12ch; color: var(--ink);
-  font-size: clamp(3.1rem, 8vw, 8.4rem); line-height: 0.84; letter-spacing: -0.07em; font-weight: 900; text-transform: uppercase; text-wrap: balance;
+  display: block; margin-top: 1rem; max-width: 12ch; color: #fff;
+  font-size: clamp(2.9rem, 6vw, 6.4rem); line-height: 0.86; letter-spacing: -0.065em; font-weight: 900; text-transform: uppercase; text-wrap: balance;
 }
-.poster__lit { background: linear-gradient(90deg, #ff5fae, #d90070 35%, #7a2fb5 68%, #1fa8e0); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.poster__lede { margin-top: 1.5rem; max-width: 52ch; font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.55; }
-.poster__bill { margin-top: clamp(28px, 4vw, 48px); border-top: 4px solid var(--ink); padding-top: 1.25rem; display: grid; gap: 0.6rem; }
-.poster__headliners { font-size: clamp(1.55rem, 3.4vw, 3.1rem); line-height: 1; font-weight: 900; letter-spacing: -0.045em; text-transform: uppercase; }
-.poster__headliners a, .poster__support a { color: inherit; text-decoration: none; white-space: nowrap; }
-.poster__headliners a:hover, .poster__support a:hover { color: var(--magenta-dark); }
-.poster__dot { color: var(--magenta); margin-inline: 0.3em; }
-.poster__support { font-size: clamp(1rem, 1.8vw, 1.55rem); font-weight: 700; letter-spacing: -0.02em; text-transform: uppercase; color: var(--ink); }
-.poster__more { font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
-.poster__dates { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; border-top: 1px solid #d3cabd; padding-top: 0.9rem; }
-.poster__dates a { display: inline-flex; min-height: 44px; align-items: center; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
-.poster__dates a.is-strong { color: var(--magenta-dark); }
+.poster__lit { background: linear-gradient(90deg, #ff7cc0, #ff2d95 35%, #b44bff 68%, #4fc3f7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.poster__lede { margin-top: 1.2rem; max-width: 60ch; font-size: clamp(1.05rem, 1.35vw, 1.2rem); line-height: 1.55; color: rgb(255 255 255 / 0.85); }
+.poster__actions { margin-top: 1.6rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+.poster__bill { margin-top: clamp(24px, 3vw, 36px); border-top: 3px solid #fff; padding-top: 1.1rem; display: grid; gap: 0.5rem; max-width: 980px; }
+.poster__headliners { font-size: clamp(1.6rem, 2.8vw, 2.5rem); line-height: 1; font-weight: 900; letter-spacing: -0.045em; text-transform: uppercase; color: #fff; }
+.poster__dot { color: var(--magenta-soft); margin-inline: 0.3em; }
+.poster__support { display: flex; flex-wrap: wrap; gap: 0.1em 0.4em; font-size: clamp(0.95rem, 1.3vw, 1.15rem); font-weight: 700; letter-spacing: -0.01em; text-transform: uppercase; color: #fff; }
+.poster__more { font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: rgb(255 255 255 / 0.75); }
+.poster__dates { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0 1.5rem; border-top: 1px solid rgb(255 255 255 / 0.2); padding-top: 0.25rem; max-width: 1100px; }
+.poster__dates a { display: inline-flex; min-height: 44px; align-items: center; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; text-decoration: none; }
+.poster__dates a.is-strong { color: var(--magenta-soft); }
 .poster__dates a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.poster__actions { margin-top: 1.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
-.poster__faces { display: flex; margin-left: auto; padding-left: 18px; }
-.poster__face { width: 72px; height: 72px; border-radius: 999px; object-fit: cover; object-position: center 25%; border: 4px solid var(--warm); margin-left: -18px; filter: grayscale(1); }
-@media (hover: hover) {
-  .poster__face { transition: filter 200ms var(--ease-out), transform 200ms var(--ease-out); }
-  .poster__faces:hover .poster__face { filter: none; }
-  .poster__faces:hover .poster__face:hover { transform: translateY(-6px); }
-}
-@media (max-width: 63.99rem) {
-  .poster-spark { width: 64vw; right: -24vw; top: -18vw; opacity: 0.9; }
-  .poster__faces { margin-left: 0; }
-}
+.poster a:focus-visible { outline: 3px solid var(--magenta-soft); outline-offset: 3px; border-radius: 4px; }
 @media (prefers-reduced-motion: no-preference) {
-  .poster-spark__ray { stroke-dasharray: 1; stroke-dashoffset: 1; animation: burst-draw 900ms var(--ease-out) forwards; animation-delay: calc(80ms + var(--i, 0) * 40ms); }
-  .poster__title, .poster__bill, .poster__dates, .poster__actions { animation: poster-in 700ms var(--ease-out) both; }
-  .poster__bill { animation-delay: 120ms; }
-  .poster__dates { animation-delay: 200ms; }
-  .poster__actions { animation-delay: 260ms; }
+  .poster__title, .poster__lede, .poster__actions, .poster__bill, .poster__dates { animation: poster-in 500ms var(--ease-out) both; }
+  .poster__lede { animation-delay: 60ms; }
+  .poster__actions { animation-delay: 120ms; }
+  .poster__bill { animation-delay: 180ms; }
+  .poster__dates { animation-delay: 240ms; }
 }
 @keyframes poster-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
@@ -889,12 +881,10 @@ html, body { overflow-x: clip; }
 .tracklist__stats dd { font-size: clamp(1.6rem, 2.6vw, 2.3rem); font-weight: 600; letter-spacing: -0.04em; color: #fff; line-height: 1; }
 .tracklist__stats dt { margin-top: 0.3rem; font-size: 14px; }
 @media (max-width: 39.99rem) { .tracklist__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .tracklist__title { transition: color 200ms var(--ease-out); }
   .tracklist li:hover .tracklist__title { color: var(--magenta-soft); }
 }
-.poster__headliners, .poster__support { display: flex; flex-wrap: wrap; align-items: baseline; row-gap: 0.15em; }
-.poster__support > span { margin-right: 0.35em; }
 
 /* About: the band as album credits. Black and white until you point at someone. */
 .credits { display: grid; gap: clamp(32px, 4vw, 56px) clamp(20px, 2.4vw, 36px); }
@@ -907,8 +897,8 @@ html, body { overflow-x: clip; }
 .credits__part { margin-top: 1.1rem; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--magenta-dark); }
 .credits__name { margin-top: 0.3rem; font-size: clamp(1.6rem, 2.4vw, 2.1rem); line-height: 1; letter-spacing: -0.04em; color: var(--ink); }
 .credits__role { margin-top: 0.35rem; font-size: 15px; font-weight: 600; color: var(--ink); }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .credits__photo img { transition: filter 300ms var(--ease-out), scale 400ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .credits__photo img { transition: filter 250ms var(--ease-out), scale 250ms var(--ease-out); }
   .credits__item:hover .credits__photo img { filter: none; scale: 1.03; }
 }
 @media (hover: hover) and (prefers-reduced-motion: reduce) { .credits__item:hover .credits__photo img { filter: none; } }
@@ -925,3 +915,20 @@ html, body { overflow-x: clip; }
   .tracklist--light .tracklist__body { grid-column: 3; margin-top: 0; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .tracklist--light li:hover .tracklist__title { color: var(--magenta-dark); } }
+
+/* Home: the people band, photo framed beside the words so nothing is blown up or read over a picture */
+.people-band { display: grid; gap: clamp(28px, 4vw, 64px); align-items: center; padding-block: clamp(64px, 8vw, 120px); }
+@media (min-width: 64rem) { .people-band { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); } }
+.people-band__photo { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 8px; border-bottom-right-radius: clamp(2rem, 5vw, 4rem); }
+
+/* Keyboard focus that shows on dark and light grounds */
+[role='tab']:focus-visible, [role='tabpanel']:focus-visible, [role='tabpanel'] a:focus-visible { outline: 3px solid var(--magenta-soft) !important; outline-offset: -3px !important; }
+
+/* About: the band, in photos */
+.people-strip { margin-top: clamp(32px, 4vw, 48px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+@media (min-width: 64rem) { .people-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.people-strip li { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 6px; }
+.people-strip li:first-child { border-bottom-left-radius: clamp(1.5rem, 4vw, 3rem); }
+
+/* About: leaders sit smaller than the band */
+@media (min-width: 64rem) { .credits--leaders { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

@@ -35,8 +35,8 @@ export const pageSections = {
     therapyCta: { title: 'Got a brief in one of these areas?', intro: 'Tell us the challenge. We’ll put the right people around it.' },
   },
   about: {
-    team: { title: 'The senior team, up close.', intro: 'We borrow from the Traveling Wilburys: bring good people together and give them room to do their best work. These are the people who lead the briefs.' },
-    story: { title: 'Ten years inside pharma. Then he switched sides.' },
+    team: { title: 'Leaders who play in the band.', intro: 'Our leaders don’t sit above the work. They’re on the briefs, in the room and quick to pass the credit on, because the best idea wins here, whoever has it.' },
+    story: { title: 'How the BOOM! started.' },
     timeline: { title: 'The story so far' },
     beliefs: { title: 'We believe in achieving TOGETHER.', intro: 'Creativity and chemistry win pitches. It’s the everyday that produces great results and long partnerships, so that’s where our beliefs live.' },
     whyChoose: { title: 'The agency you’d absolutely hate to lose.', intro: 'It’s not one single thing that makes working with us a success. It’s several, and they depend on each other. Our aim is simple: to be the agency our clients would hate to lose, and the place our people would hate to leave.' },

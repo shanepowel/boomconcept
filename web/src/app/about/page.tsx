@@ -17,7 +17,7 @@ export default async function AboutPage() {
   const [page, team, settings, { workplace, glassdoor, teamMix }] = await Promise.all([getPage('about'), getTeam(), getSettings(), getProof()])
   const lists = getEditorialLists('about', page.editorialLists)
   const founder = team.find((m) => m.isFounder) ?? team[0]
-  const leaders = team.filter((m) => m !== founder)
+  const leaders = team
 
   return (
     <>
@@ -29,86 +29,71 @@ export default async function AboutPage() {
           <h1 className="editorial-display max-w-[12ch] text-white lg:text-[clamp(3.4rem,7vw,7rem)]">{page.title}</h1>
           {page.lede && <p className="mt-6 max-w-[50ch] text-lg leading-relaxed text-white/85 sm:text-xl">{page.lede}</p>}
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <a href="#band" className="inline-flex items-center gap-2 font-bold text-white link-underline">Meet the band</a>
+            <a href="#people" className="inline-flex items-center gap-2 font-bold text-white link-underline">Meet the band</a>
             <a href="#story" className="inline-flex items-center gap-2 font-bold text-white link-underline">Our story</a>
           </div>
         </div>
       </section>
       <SubNav
         items={[
-          { id: 'band', label: 'The band' },
-          { id: 'story', label: 'Our story' },
+          { id: 'people', label: 'The band' },
           { id: 'beliefs', label: 'What we believe' },
           { id: 'why', label: 'Why BOOM!' },
+          { id: 'band', label: 'Our leaders' },
+          { id: 'story', label: 'Our story' },
           { id: 'offices', label: 'Where we are' },
         ]}
       />
 
-      {/* The band */}
-      <section id="band" className="wrap section-pad lg:scroll-mt-14">
-        <EditableSectionHead page={page} id="team" defaults={pageSections.about.team}
-        />
-        <ul className="credits">
-          {leaders.map((m) => (
-            <li key={m.slug} id={`person-${m.slug}`} className="credits__item">
-              <div className="credits__photo">
-                <Image src={m.photo.src} alt={m.photo.alt} width={600} height={630} sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 90vw" className="h-full w-full object-cover object-[center_22%]" />
+
+
+
+      <section id="people" className="bg-night text-[#d9d6de] lg:scroll-mt-14">
+        <div className="wrap section-pad">
+          <div className="grid items-end gap-10 md:grid-cols-[7fr_5fr]">
+            <div>
+              <SectionHead
+                tone="light"
+                className="mb-0"
+                title={`${settings.teamSize} specialists. One band.`}
+                intro={`Writers, scientists, strategists, creatives and client services who work as one: no egos, no solo acts, and the credit shared. ${teamMix.where}`}
+              />
+              <div className="mt-8">
+                <TextLink href="/careers" light>
+                  Think you&apos;re a Wilbury?
+                </TextLink>
               </div>
-              <p className="credits__part">{m.discipline}</p>
-              <h3 className="credits__name">{m.fullName}</h3>
-              <p className="credits__role">{m.role}</p>
-              <p className="mt-3 text-[16px]">{m.bio}</p>
-              {m.linkedinUrl ? (
-                <a href={m.linkedinUrl} className="mt-4 inline-flex min-h-11 items-center text-sm font-bold text-ink link-underline">
-                  {m.name} on LinkedIn
-                </a>
-              ) : null}
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Story */}
-      <section id="story" className="wrap section-pad lg:scroll-mt-14">
-        <div className="grid items-center gap-[clamp(40px,6vw,96px)] md:grid-cols-[7fr_5fr]">
-          <div>
-            <h2 className="type-title">{sectionCopy(page, 'about', 'story').title}</h2>
-            <p className="mt-5 text-lg">{founder.bio}</p>
-            {founder.linkedinUrl ? (
-              <a href={founder.linkedinUrl} className="mt-6 inline-block text-[15px] font-bold text-ink link-underline">
-                {founder.name} on LinkedIn
-              </a>
-            ) : null}
-          </div>
-          <figure id={`person-${founder.slug}`} className="mx-auto w-full max-w-[420px]">
-            <div className="relative">
-              <Image src={founder.photo.src} alt={founder.photo.alt} width={750} height={750} className="relative aspect-square w-full object-cover" />
             </div>
-            <figcaption className="mt-8 font-bold text-ink">
-              {founder.fullName}
-              <span className="block text-[15px] font-medium text-[#5e5e5e]">{founder.role}</span>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      {/* Timeline */}
-      <section aria-labelledby="timeline-heading" className="wrap pb-[clamp(64px,8vw,120px)]">
-        <h2 id="timeline-heading" className="text-[13px] font-bold tracking-[0.14em] text-ink uppercase">
-          {sectionCopy(page, 'about', 'timeline').title}
-        </h2>
-        <ol className="fuse mt-8" style={{ '--fuse-count': lists.milestones.length } as React.CSSProperties}>
-          {lists.milestones.map((m, i) => {
-            const last = i === lists.milestones.length - 1
-            return (
-              <li key={m.year} className={`fuse__stop ${last ? 'fuse__stop--now' : ''}`}>
-                <span aria-hidden className="fuse__dot" />
-                <p className="fuse__year">{m.year}</p>
-                <p className="mt-2 text-[15px] leading-relaxed">{m.text}</p>
+            <figure className="relative rounded-2xl border border-[#2e2e2e] bg-night-2 p-8">
+              <span aria-hidden className="absolute -top-6 left-6 text-7xl leading-none font-semibold text-magenta">&ldquo;</span>
+              <blockquote className="text-2xl leading-snug font-medium tracking-tight text-white">{glassdoor.quote}</blockquote>
+              <figcaption className="mt-5 text-sm">
+                {glassdoor.attribution} ·{' '}
+                <a href={glassdoor.url} target="_blank" rel="noreferrer" className="link-underline text-magenta-soft">
+                  {glassdoor.rating} on Glassdoor
+                </a>
+              </figcaption>
+            </figure>
+          </div>
+          <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-[#2e2e2e] bg-[#2e2e2e] sm:grid-cols-2 lg:grid-cols-5">
+            {teamMix.disciplines.map((d) => (
+              <li key={d.label} className="bg-night-2 p-6">
+                <p className="text-4xl font-semibold tracking-tight text-white">{d.count}</p>
+                <p className="mt-2 font-semibold text-white">{d.label}</p>
+                <p className="mt-1 text-[14px]">{d.note}</p>
               </li>
-            )
-          })}
-        </ol>
+            ))}
+          </ul>
+          <p className="mt-8 text-[15px]">
+            <span className="font-semibold text-white">Science runs deep.</span> Between us we&apos;ve studied {teamMix.backgrounds.slice(0, -1).join(', ').toLowerCase()} and{' '}
+            {teamMix.backgrounds[teamMix.backgrounds.length - 1].toLowerCase()}, so the people writing about the data understand it.
+          </p>
+          <ul className="people-strip" aria-label="The band together">
+            {workplace.photos.filter((ph) => ph.src !== page.image?.src).slice(0, 4).map((ph) => (
+              <li key={ph.src}><Image src={ph.src} alt="" width={800} height={600} sizes="(min-width: 64rem) 24vw, 46vw" className="h-full w-full object-cover" /></li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       {/* Beliefs */}
@@ -181,48 +166,77 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-night text-[#d9d6de]">
-        <div className="wrap section-pad">
-          <div className="grid items-end gap-10 md:grid-cols-[7fr_5fr]">
-            <div>
-              <SectionHead
-                tone="light"
-                className="mb-0"
-                title={`${settings.teamSize} specialists in the band.`}
-                intro={`${teamMix.where} Every brief gets the line-up it needs.`}
-              />
-              <div className="mt-8">
-                <TextLink href="/careers" light>
-                  Think you&apos;re a Wilbury?
-                </TextLink>
+
+      {/* The band */}
+      <section id="band" className="wrap section-pad lg:scroll-mt-14">
+        <EditableSectionHead page={page} id="team" defaults={pageSections.about.team}
+        />
+        <ul className="credits credits--leaders">
+          {leaders.map((m) => (
+            <li key={m.slug} id={`person-${m.slug}`} className="credits__item">
+              <div className="credits__photo">
+                <Image src={m.photo.src} alt={m.photo.alt} width={600} height={630} sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 90vw" className="h-full w-full object-cover object-[center_22%]" />
               </div>
-            </div>
-            <figure className="relative rounded-2xl border border-[#2e2e2e] bg-night-2 p-8">
-              <span aria-hidden className="absolute -top-6 left-6 text-7xl leading-none font-semibold text-magenta">&ldquo;</span>
-              <blockquote className="text-2xl leading-snug font-medium tracking-tight text-white">{glassdoor.quote}</blockquote>
-              <figcaption className="mt-5 text-sm">
-                {glassdoor.attribution} ·{' '}
-                <a href={glassdoor.url} target="_blank" rel="noreferrer" className="link-underline text-magenta-soft">
-                  {glassdoor.rating} on Glassdoor
+              <p className="credits__part">{m.discipline}</p>
+              <h3 className="credits__name">{m.fullName}</h3>
+              <p className="credits__role">{m.role}</p>
+              <p className="mt-3 text-[16px]">{m.bio}</p>
+              {m.linkedinUrl ? (
+                <a href={m.linkedinUrl} className="mt-4 inline-flex min-h-11 items-center text-sm font-bold text-ink link-underline">
+                  {m.name} on LinkedIn
                 </a>
-              </figcaption>
-            </figure>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Story */}
+      <section id="story" className="wrap section-pad lg:scroll-mt-14">
+        <div className="grid items-center gap-[clamp(40px,6vw,96px)] md:grid-cols-[7fr_5fr]">
+          <div>
+            <h2 className="type-title">{sectionCopy(page, 'about', 'story').title}</h2>
+            <p className="mt-5 text-lg">{founder.bio}</p>
+            {founder.linkedinUrl ? (
+              <a href={founder.linkedinUrl} className="mt-6 inline-block text-[15px] font-bold text-ink link-underline">
+                {founder.name} on LinkedIn
+              </a>
+            ) : null}
           </div>
-          <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-[#2e2e2e] bg-[#2e2e2e] sm:grid-cols-2 lg:grid-cols-5">
-            {teamMix.disciplines.map((d) => (
-              <li key={d.label} className="bg-night-2 p-6">
-                <p className="text-4xl font-semibold tracking-tight text-white">{d.count}</p>
-                <p className="mt-2 font-semibold text-white">{d.label}</p>
-                <p className="mt-1 text-[14px]">{d.note}</p>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8 text-[15px]">
-            <span className="font-semibold text-white">Science runs deep.</span> Between us we&apos;ve studied {teamMix.backgrounds.slice(0, -1).join(', ').toLowerCase()} and{' '}
-            {teamMix.backgrounds[teamMix.backgrounds.length - 1].toLowerCase()}, so the people writing about the data understand it.
-          </p>
+          <figure id={`person-${founder.slug}`} className="mx-auto w-full max-w-[420px]">
+            <div className="relative">
+              <Image src={founder.photo.src} alt={founder.photo.alt} width={750} height={750} className="relative aspect-square w-full object-cover" />
+            </div>
+            <figcaption className="mt-8 font-bold text-ink">
+              {founder.fullName}
+              <span className="block text-[15px] font-medium text-[#5e5e5e]">{founder.role}</span>
+            </figcaption>
+          </figure>
         </div>
-        <div id="offices" className="wrap lg:scroll-mt-14 pb-[clamp(64px,8vw,120px)]">
+      </section>
+
+      {/* Timeline */}
+      <section aria-labelledby="timeline-heading" className="wrap pb-[clamp(64px,8vw,120px)]">
+        <h2 id="timeline-heading" className="text-[13px] font-bold tracking-[0.14em] text-ink uppercase">
+          {sectionCopy(page, 'about', 'timeline').title}
+        </h2>
+        <ol className="fuse mt-8" style={{ '--fuse-count': lists.milestones.length } as React.CSSProperties}>
+          {lists.milestones.map((m, i) => {
+            const last = i === lists.milestones.length - 1
+            return (
+              <li key={m.year} className={`fuse__stop ${last ? 'fuse__stop--now' : ''}`}>
+                <span aria-hidden className="fuse__dot" />
+                <p className="fuse__year">{m.year}</p>
+                <p className="mt-2 text-[15px] leading-relaxed">{m.text}</p>
+              </li>
+            )
+          })}
+        </ol>
+      </section>
+
+      {/* Where we are */}
+      <section className="bg-night text-[#d9d6de]">
+        <div id="offices" className="wrap lg:scroll-mt-14 py-[clamp(64px,8vw,120px)]">
           <OfficeStrip offices={settings.offices} />
         </div>
       </section>

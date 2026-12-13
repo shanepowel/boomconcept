@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [page, settings, team, cases, insights, servicesPage, { workplace }] = await Promise.all([getPage('home'), getSettings(), getTeam(), getCaseStudies(), getInsights(), getPage('services'), getProof()])
+  const [page, settings, team, cases, insights, servicesPage, { workplace, teamMix }] = await Promise.all([getPage('home'), getSettings(), getTeam(), getCaseStudies(), getInsights(), getPage('services'), getProof()])
   const disciplines = servicesPage.servicesCopy?.disciplines ?? defaultDisciplines
   const latest = insights.find((article) => article.featured) ?? insights[0]
   // Only real, approved work earns a place on the home page. Example stories stay on the Work page.
@@ -31,8 +31,8 @@ export default async function HomePage() {
       <PosterHero
         title={page.title}
         lede={page.lede}
-        team={team}
         teamSize={settings.teamSize}
+        sections={teamMix.disciplines}
         facts={[
           ...settings.offices.map(({ city }) => ({ href: '/about#offices', label: city, strong: true })),
           { href: '/about#story', label: 'Since 2018' },
@@ -114,16 +114,21 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="people-title" className="relative isolate overflow-hidden bg-night text-white">
-        {page.image && <Image src={page.image.src} alt={page.image.alt} fill sizes="(max-width: 52rem) 52rem, 100vw" className="-z-20 object-cover object-[center_40%] opacity-55" />}
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,var(--night)_8%,color-mix(in_oklch,var(--night)_40%,transparent)_70%)]" />
-        <div className="wrap flex min-h-[620px] flex-col justify-end py-[clamp(56px,7vw,96px)]">
-          <h2 id="people-title" className="type-title max-w-[22ch] text-pretty text-white">{people.title}</h2>
-          <p className="mt-5 max-w-[52ch] text-lg text-white/85">{people.intro}</p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-5">
-            <WorkplaceBadges size="sm" />
-            <TextLink href="/careers" light>Life at BOOM!</TextLink>
+      <section aria-labelledby="people-title" className="bg-night text-white">
+        <div className="wrap people-band">
+          <div>
+            <h2 id="people-title" className="type-title max-w-[22ch] text-pretty text-white">{people.title}</h2>
+            <p className="mt-5 max-w-[52ch] text-lg text-white/85">{people.intro}</p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-5">
+              <WorkplaceBadges size="sm" />
+              <TextLink href="/careers" light>Life at BOOM!</TextLink>
+            </div>
           </div>
+          {page.image && (
+            <div className="people-band__photo">
+              <Image src={page.image.src} alt={page.image.alt} width={1000} height={750} sizes="(min-width: 64rem) 46vw, 92vw" className="h-full w-full object-cover" />
+            </div>
+          )}
         </div>
       </section>
 

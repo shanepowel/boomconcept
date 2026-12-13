@@ -127,7 +127,7 @@ export const pages: Record<PageKey, PageCopy> = {
       alt: 'BOOM! colleagues at the five-year company conference',
       caption: 'BOOM! at five years',
     },
-    lede: 'Cory Inglis founded BOOM! in 2018, after a decade at Novartis and years leading agencies on both sides of the Atlantic. We’re independent, and we build the right team around every brief, bringing in specialists whenever they’re needed.',
+    lede: 'BOOM! is 65 healthcare communications specialists who work as one band. Writers, scientists, strategists, creatives and client services who take on hard briefs together, win together and share the credit.',
     seoDescription: "BOOM!'s story, values and leadership team: pharma-side experience, scientific depth and creative leadership.",
   },
   careers: {
