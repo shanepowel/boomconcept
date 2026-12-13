@@ -48,20 +48,19 @@ export default async function AboutPage() {
       <section id="band" className="wrap section-pad lg:scroll-mt-14">
         <EditableSectionHead page={page} id="team" defaults={pageSections.about.team}
         />
-        <ul className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {leaders.map((m, i) => (
-            <li key={m.slug} id={`person-${m.slug}`} className="flex flex-col border-t border-ink pt-6">
-              <div className="relative isolate w-36">
-                <span aria-hidden className={`founder-splash founder-splash--small team-splash--${['magenta', 'violet', 'cyan'][i % 3]}`} />
-                <Image src={m.photo.src} alt={m.photo.alt} width={600} height={630} sizes="144px" className="relative aspect-square w-36 rounded-full bg-warm object-cover object-[center_25%]" />
+        <ul className="credits">
+          {leaders.map((m) => (
+            <li key={m.slug} id={`person-${m.slug}`} className="credits__item">
+              <div className="credits__photo">
+                <Image src={m.photo.src} alt={m.photo.alt} width={600} height={630} sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 90vw" className="h-full w-full object-cover object-[center_22%]" />
               </div>
-              <p className="mt-5 text-xs font-bold tracking-[0.12em] text-magenta uppercase">{m.discipline}</p>
-              <h3 className="mt-1.5 text-2xl">{m.fullName}</h3>
-              <p className="text-[15px] font-semibold text-ink">{m.role}</p>
+              <p className="credits__part">{m.discipline}</p>
+              <h3 className="credits__name">{m.fullName}</h3>
+              <p className="credits__role">{m.role}</p>
               <p className="mt-3 text-[16px]">{m.bio}</p>
               {m.linkedinUrl ? (
-                <a href={m.linkedinUrl} className="mt-4 text-sm font-bold text-ink link-underline">
-                  LinkedIn
+                <a href={m.linkedinUrl} className="mt-4 inline-flex min-h-11 items-center text-sm font-bold text-ink link-underline">
+                  {m.name} on LinkedIn
                 </a>
               ) : null}
             </li>
@@ -115,14 +114,17 @@ export default async function AboutPage() {
       {/* Beliefs */}
       <section id="beliefs" className="lg:scroll-mt-14 bg-warm">
         <div className="wrap section-pad">
-          <SectionHead title={sectionCopy(page, 'about', 'beliefs').title} intro={sectionCopy(page, 'about', 'beliefs').intro} />
-          <ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <p className="side-a__label !text-magenta-dark">Side B · What we believe</p>
+          <SectionHead title={sectionCopy(page, 'about', 'beliefs').title} intro={sectionCopy(page, 'about', 'beliefs').intro} className="mb-0" />
+          <ol className="tracklist tracklist--light">
             {lists.beliefs.map((b, i) => (
-              <li key={b.title} className={i === 0 ? 'flex flex-col rounded-2xl bg-night p-7 text-[#d6d2db] lg:row-span-2' : 'flex flex-col rounded-2xl bg-white p-7'}>
-                <span className={`text-sm font-bold ${i === 0 ? 'text-magenta-soft' : 'text-magenta'}`}>{String(i + 1).padStart(2, '0')}</span>
-                <h3 className={i === 0 ? 'mt-3 text-[clamp(1.6rem,2.6vw,2.2rem)] leading-tight text-white' : 'mt-3 text-xl'}>{b.title}</h3>
-                <p className={i === 0 ? 'mt-2 text-lg font-semibold text-magenta-soft' : 'mt-1 font-semibold text-magenta'}>{b.short}</p>
-                <p className="mt-3 text-[16px]">{b.body}</p>
+              <li key={b.title}>
+                <span aria-hidden className="tracklist__n">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="tracklist__title">{b.title}</h3>
+                <div className="tracklist__body">
+                  <p className="font-semibold text-magenta-dark">{b.short}</p>
+                  <p className="mt-1">{b.body}</p>
+                </div>
               </li>
             ))}
           </ol>

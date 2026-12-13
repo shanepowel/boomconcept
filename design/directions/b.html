@@ -1,0 +1,50 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>B · The Line-up</title><link rel="stylesheet" href="shared.css">
+<style>
+body{background:var(--warm)}
+.poster{position:relative;min-height:100vh;padding:110px 0 60px;color:var(--ink);overflow:hidden}
+.nav{color:var(--ink)}
+.presents{font-size:13px;letter-spacing:.3em;text-transform:uppercase;font-weight:700;color:var(--magenta)}
+.head{margin-top:14px;font-size:clamp(3rem,8.6vw,9.2rem);line-height:.84;letter-spacing:-.07em;font-weight:900;text-transform:uppercase;max-width:12ch}
+.head em{font-style:normal;background:linear-gradient(90deg,#ff5fae,#d90070 40%,#7a2fb5 70%,#1fa8e0);-webkit-background-clip:text;color:transparent}
+.bill{margin-top:44px;border-top:4px solid var(--ink);padding-top:22px;display:grid;gap:10px}
+.bill .top{font-size:clamp(1.6rem,3.4vw,3rem);font-weight:900;letter-spacing:-.04em;line-height:1;text-transform:uppercase;color:var(--ink)}
+.bill .top span{color:var(--magenta)}
+.bill .mid{font-size:clamp(1.05rem,1.8vw,1.6rem);font-weight:700;letter-spacing:-.02em;text-transform:uppercase;color:var(--ink)}
+.bill .low{font-size:15px;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.dates{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px 32px;border-top:1px solid #cfc7bb;padding-top:16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--ink)}
+.dates i{font-style:normal;color:var(--magenta)}
+.spark{position:absolute;right:-6vw;top:8vh;width:min(48vw,640px);opacity:.95}
+.faces{position:absolute;right:clamp(20px,5vw,80px);bottom:70px;display:flex}
+.faces img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:4px solid var(--warm);margin-left:-18px;filter:grayscale(1) contrast(1.05)}
+.tracks{background:var(--ink);color:#fff;padding:100px 0}
+.tracks h2{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--mag-soft)}
+.tracks ol{list-style:none;margin-top:20px}
+.tracks li{display:grid;grid-template-columns:60px 1fr auto;align-items:baseline;border-top:1px solid #333;padding:20px 0}
+.tracks .n{font-weight:700;color:#777}.tracks .t{font-size:clamp(2.4rem,6vw,5.6rem);font-weight:900;letter-spacing:-.06em;line-height:.9}
+.tracks .d{font-size:15px;color:#bbb;text-align:right;max-width:30ch}
+@media(max-width:700px){.faces,.spark{display:none}.tracks li{grid-template-columns:40px 1fr}.tracks .d{grid-column:2;text-align:left;margin-top:8px}}
+</style></head><body>
+<section class="poster"><nav class="nav"><img src="../../web/public/images/boom-logo.png" alt="BOOM!"><ul><li>Work</li><li>Services</li><li>Therapy areas</li><li>About</li><li>Careers</li></ul></nav>
+<svg class="spark" viewBox="0 0 400 400" aria-hidden="true"><g stroke-linecap="round" stroke-width="5">
+<script>/* rays drawn below */</script></g></svg>
+<div class="wrap">
+<p class="presents">BOOM! Healthcare Communications presents</p>
+<h1 class="head">The right people for the <em>hard briefs</em></h1>
+<div class="bill">
+<p class="top">Cory Inglis <span>·</span> Viv Howells <span>·</span> Kim Hughes</p>
+<p class="mid">David Wright · Ali Americanos · Laura Maguire · Amie Smith</p>
+<p class="low">with 58 more specialists in insight, strategy, science and creative</p>
+</div>
+<div class="dates"><span><i>London</i></span><span><i>Bournemouth</i></span><span><i>Copenhagen</i></span><span>Since 2018</span><span>300+ brands</span><span>#23 UK Best Workplaces 2026</span></div>
+<p style="margin-top:28px"><a class="btn">Bring us a brief →</a></p>
+</div>
+<div class="faces"><img src="../../web/public/images/team/cory.webp" alt=""><img src="../../web/public/images/team/viv.webp" alt=""><img src="../../web/public/images/team/kim.webp" alt=""><img src="../../web/public/images/team/david.webp" alt=""><img src="../../web/public/images/team/amie.webp" alt=""></div>
+</section>
+<section class="tracks"><div class="wrap"><h2>Side A · How we succeed</h2><ol>
+<li><span class="n">01</span><span class="t">Experience</span><span class="d">300+ brands, 50+ launches, 70+ therapy areas</span></li>
+<li><span class="n">02</span><span class="t">Skill</span><span class="d">Science, strategy, creative and Veeva, in one band</span></li>
+<li><span class="n">03</span><span class="t">Effort</span><span class="d">Inspiration and perspiration, in the right mix</span></li>
+<li><span class="n">04</span><span class="t">Courage</span><span class="d">To stand up and speak. And to sit down and listen.</span></li>
+</ol></div></section>
+<script>const g=document.querySelector('.spark g');const pal=['#ff5fae','#d90070','#7a2fb5','#1fa8e0','#ff8a3d','#e8333c'];for(let i=0;i<34;i++){const a=i/34*Math.PI*2,r=60+((i*37)%11)/11*130;const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',200+Math.cos(a)*24);l.setAttribute('y1',200+Math.sin(a)*24);l.setAttribute('x2',200+Math.cos(a)*r);l.setAttribute('y2',200+Math.sin(a)*r);l.setAttribute('stroke',pal[i%pal.length]);g.appendChild(l)}</script>
+</body></html>

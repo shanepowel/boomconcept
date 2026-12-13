@@ -1,0 +1,34 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C · People first</title><link rel="stylesheet" href="shared.css">
+<style>
+body{background:#fff}
+.hero{position:relative;min-height:100vh;padding:96px 0 48px;display:grid;align-content:end}
+.nav{color:var(--ink)}
+.wall{position:absolute;inset:80px 0 auto;height:62vh;display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;grid-template-rows:1fr 1fr;gap:8px;padding:0 8px}
+.wall img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.wall img:first-child{grid-row:span 2}.wall img:last-child{grid-row:span 2}
+.card{position:relative;z-index:2;background:#fff;border-radius:0 28px 0 0;padding:34px clamp(20px,4vw,56px) 0 0;max-width:min(880px,92vw);margin-top:calc(62vh - 120px)}
+.card h1{font-size:clamp(2.6rem,6vw,5.8rem);line-height:.92;letter-spacing:-.06em;font-weight:700;color:var(--ink)}
+.card p{margin-top:16px;font-size:18px;max-width:52ch}
+.card .row{margin-top:22px;display:flex;gap:22px;align-items:center}
+.stat{font-weight:700;color:var(--ink)}.stat b{color:var(--magenta);font-size:28px;letter-spacing:-.03em;margin-right:6px}
+.band{background:var(--warm);padding:100px 0}
+.band h2{font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.05em;line-height:1;color:var(--ink)}
+.people{margin-top:36px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.p{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:8px;background:#ddd}
+.p img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .4s var(--ease),scale .4s var(--ease)}
+.p:hover img,.p.on img{filter:none;scale:1.03}
+.p div{position:absolute;inset:auto 0 0;padding:18px;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);color:#fff}
+.p b{display:block;font-size:20px}.p span{font-size:14px;opacity:.85}
+.p q{display:block;margin-top:8px;font-size:14px;color:#fff}
+@media(max-width:700px){.wall{grid-template-columns:1fr 1fr;height:44vh}.wall img:nth-child(n+4){display:none}.card{margin-top:calc(44vh - 60px)}.people{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<section class="hero"><nav class="nav"><img src="../../web/public/images/boom-logo.png" alt="BOOM!"><ul><li>Work</li><li>Services</li><li>Therapy areas</li><li>About</li><li>Careers</li></ul></nav>
+<div class="wall"><img src="../../web/public/images/culture/five-years-lisbon.webp" alt=""><img src="../../web/public/images/culture/pottery-workshop.webp" alt=""><img src="../../web/public/images/culture/team-dinner.webp" alt=""><img src="../../web/public/images/culture/paint-night.webp" alt=""><img src="../../web/public/images/culture/star-wars-day.webp" alt=""><img src="../../web/public/images/culture/summer-social-london.webp" alt=""></div>
+<div class="wrap"><div class="card"><h1>The right people for the hard briefs.</h1><p>65 healthcare communications specialists in London, Bournemouth and Copenhagen. When the science is complex or your team is stretched, we bring the band.</p><div class="row"><a class="btn">Bring us a brief →</a><span class="stat"><b>96%</b>say it’s a great place to work</span></div></div></div>
+</section>
+<section class="band"><div class="wrap"><h2>Meet the people who’ll be in the room.</h2><div class="people">
+<div class="p on"><img src="../../web/public/images/team/cory.webp" alt=""><div><b>Cory Inglis</b><span>Founder and CEO</span><q>Ten years at Novartis. Then BOOM!</q></div></div>
+<div class="p"><img src="../../web/public/images/team/viv.webp" alt=""><div><b>Viv Howells</b><span>Managing Director</span></div></div>
+<div class="p"><img src="../../web/public/images/team/kim.webp" alt=""><div><b>Kim Hughes</b><span>Creative Director</span></div></div>
+<div class="p"><img src="../../web/public/images/team/david.webp" alt=""><div><b>David Wright</b><span>Head of Scientific Communications</span></div></div>
+</div></div></section></body></html>

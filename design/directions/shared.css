@@ -1,0 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..1000&display=swap');
+:root{--ink:#111;--magenta:#D90070;--mag-soft:#FF5AA8;--warm:#F6F3EF;--night:#0E0D12;--night2:#19171F;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',Arial,sans-serif;color:#444;-webkit-font-smoothing:antialiased}
+img{display:block}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(20px,5vw,80px)}
+.nav{position:absolute;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,5vw,80px)}
+.nav img{height:34px}.nav ul{display:flex;gap:28px;list-style:none;font-weight:600;font-size:14px}
+.btn{display:inline-flex;gap:8px;align-items:center;background:var(--magenta);color:#fff;font-weight:700;border-radius:999px;padding:14px 24px;font-size:15px;text-decoration:none}
+@media(max-width:700px){.nav ul{display:none}}

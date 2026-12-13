@@ -72,3 +72,12 @@ Still open: Taste Skill's own gate and Emil's review-animations and break-ui hav
 **Signature idea:** the rider. The benefits are set as BOOM!'s touring rider, a printed sheet with dotted leaders and an "approved" stamp, so the band metaphor becomes something you can read line by line.
 
 **Directions considered:** (1) proof first: the evidence leads straight after the hero; (2) story first: the Wilbury traits lead and proof follows. Chosen: story first with the proof pulled into the hero, so the first screen already carries the numbers and the page then earns them.
+
+## Home and About: the line-up (December 2026)
+
+Shane asked for a "wow" pass on Home and About. Three directions were prototyped in `design/directions/` (A: The Big Bang, sparks assembling into BOOM! on scroll; B: The Line-up, the home page as a gig poster; C: People first, photography-led). Shane chose **B with A's moment**.
+
+- **Home hero as a gig poster:** "BOOM! Healthcare Communications presents", the promise as the headline act with "hard briefs" lit in the spark's colours, the leadership on the bill, "with 58 more specialists" as the supporting line, and the offices and credentials as tour dates. The spark draws once on load. The separate credentials strip is folded into the tour dates.
+- **Side A, the one scroll moment:** "How we succeed" becomes a tracklist (Experience, Skill, Effort, Courage) beside a sticky canvas where sparks in the fuse colours gather into the word BOOM! as you read: many specialists, one band. It follows its own section only, and under reduced motion it shows the finished word.
+- **About:** the senior team set as album credits (large portraits, black and white until pointed at), and "What we believe" as Side B on paper, the same tracklist form as the home page.
+- **Removed duplication:** the founder story now lives only on About; the home services lose their coloured dots.
