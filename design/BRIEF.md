@@ -59,3 +59,16 @@ An audit against the build standard found that every inner page opened with the 
 Checks: every page at 375, 768 and 1440 in a real browser (Playwright), reduced motion at 768, no console errors, no sideways scroll. Screenshots are in `design/checks/`.
 
 Still open: Taste Skill's own gate and Emil's review-animations and break-ui have not been run (they run in Claude Code on Shane's Mac). Sustainability has no section map yet, so it shows the spark alone.
+
+## Careers: proof you can feel (December 2026)
+
+**For:** medical writers, account people, creatives and strategists weighing up a move. **They must leave thinking:** the people here are good, they look after each other, and the evidence says so.
+
+**Brand truths no competitor can claim:** 96% of the band say it's a great place to work (54% at a typical UK company); #23 in the UK's Best Workplaces 2026 (Small) plus four more lists; Certified to November 2027; 4.8 on Glassdoor; no timesheets, your birthday off and Star Wars Day as a company holiday; a five-year conference in Lisbon; the Wilbury test.
+
+**References:** a band's tour rider (the perks as a real backstage document, not cards); album liner notes (the Wilbury traits as credits in large type); a festival line-up poster (the proof set big and bold).
+**Anti-references:** a perks grid of icons in coloured dots; a stock "join our team" page; more blurred glows.
+
+**Signature idea:** the rider. The benefits are set as BOOM!'s touring rider, a printed sheet with dotted leaders and an "approved" stamp, so the band metaphor becomes something you can read line by line.
+
+**Directions considered:** (1) proof first: the evidence leads straight after the hero; (2) story first: the Wilbury traits lead and proof follows. Chosen: story first with the proof pulled into the hero, so the first screen already carries the numbers and the page then earns them.

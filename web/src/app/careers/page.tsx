@@ -4,23 +4,22 @@ import { sectionCopy } from '@/content/page-sections'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Star } from 'lucide-react'
 import { CtaBand, Eyebrow, TextLink } from '@/components/site/blocks'
-import { WorkplaceBadges } from '@/components/site/badges'
+import { AwardsWall } from '@/components/site/awards-wall'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
-import { getCareersRoles, getPage, getPerks, getProof, getSettings } from '@/lib/data'
+import { getCareersRoles, getPage, getPerks, getProof, getSettings, people2025 } from '@/lib/data'
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage('careers', { stega: false })
   return { title: page.seoTitle || 'Careers', description: page.seoDescription }
 }
 
-const tones = ['magenta', 'violet', 'cyan']
 const percent = (value: string) => Math.max(0, Math.min(100, Number.parseFloat(value) || 0))
 
 export default async function CareersPage() {
-  const [page, perks, settings, roles, { workplace }] = await Promise.all([getPage('careers'), getPerks(), getSettings({ stega: false }), getCareersRoles(), getProof()])
+  const [page, perks, settings, roles, { workplace, glassdoor }] = await Promise.all([getPage('careers'), getPerks(), getSettings({ stega: false }), getCareersRoles(), getProof()])
   const lists = getEditorialLists('careers', page.editorialLists)
   const introduction = '/contact?topic=careers#form'
   const copy = (id: Parameters<typeof sectionCopy<'careers'>>[2]) => sectionCopy(page, 'careers', id)
@@ -45,10 +44,16 @@ export default async function CareersPage() {
             <Button asChild variant="magenta" size="xl"><a href="#join">{roles.length ? 'See open roles' : 'Join the band'} <ArrowDown aria-hidden /></a></Button>
             <a href="#rider" className="inline-flex items-center gap-2 font-bold text-white link-underline">The rider <ArrowDown className="size-4" aria-hidden /></a>
           </div>
+          <dl className="careers-proof">
+            <div><dt>say it’s a great place to work</dt><dd>{workplace.headline.boom}</dd></div>
+            <div><dt>in the UK’s Best Workplaces™ 2026 (Small)</dt><dd>{workplace.lists[1]?.rank}</dd></div>
+            <div><dt>on Glassdoor, from people who work here</dt><dd>{glassdoor.rating}</dd></div>
+          </dl>
         </div>
       </section>
       <SubNav items={[
         { id: 'life', label: 'Working life' },
+        { id: 'proof', label: 'What the band says' },
         { id: 'culture', label: 'Culture' },
         { id: 'rider', label: 'The rider' },
         { id: 'join', label: 'Roles' },
@@ -58,16 +63,70 @@ export default async function CareersPage() {
       <section id="life" className="wrap section-pad">
         <h2 className="type-title max-w-[22ch] text-pretty">{workingLife.title}</h2>
         {workingLife.intro && <p className="mt-4 max-w-[60ch] text-lg">{workingLife.intro}</p>}
-        <ol className="mt-10 grid gap-x-10 gap-y-10 md:grid-cols-3">
+        <ol className="liner-notes mt-12">
           {lists.workingLife.map(({ title, body }, i) => (
             <li key={title}>
-              <p aria-hidden className={`value-word value-word--number value-word--${tones[i % tones.length]}`}>{String(i + 1).padStart(2, '0')}</p>
-              <h3 className="mt-4 text-2xl text-pretty">{title}</h3>
-              <p className="mt-2 text-[17px] leading-relaxed">{body}</p>
+              <span aria-hidden className="liner-notes__n">{String(i + 1).padStart(2, '0')}</span>
+              <h3 className="liner-notes__title">{title}</h3>
+              <p className="liner-notes__body">{body}</p>
             </li>
           ))}
         </ol>
         <div className="mt-10"><TextLink href="/about#band">Meet the people you could work with</TextLink></div>
+      </section>
+
+      <section id="proof" aria-labelledby="proof-title" className="proof-section">
+        <div className="wrap section-pad">
+          <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[5fr_7fr] lg:items-end">
+            <div>
+              <h2 id="proof-title" className="type-title">Don’t take our word for it.</h2>
+              <p className="mt-4 max-w-[48ch] text-lg">Every year the whole band answers the Great Place To Work® survey anonymously. Here’s what they said.</p>
+            </div>
+            <figure aria-label={`${workplace.headline.boom} of BOOM! people say it is a great place to work, against ${workplace.headline.typical} at a typical UK company`}>
+              <p className="proof-big"><span>{workplace.headline.boom}</span> say BOOM! is a great place to work</p>
+              <dl className="mt-6 space-y-3">
+                {bars.map((bar) => (
+                  <div key={bar.label}>
+                    <dt className="flex justify-between text-sm font-semibold"><span>{bar.label}</span><span>{bar.value}</span></dt>
+                    <dd className="mt-1.5 h-3 overflow-hidden rounded-full bg-ink/10">
+                      <span className={`proof-bar block h-full rounded-full ${bar.highlight ? 'bg-burst' : 'bg-ink/35'}`} style={{ width: `${percent(bar.value)}%` }} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </figure>
+          </div>
+
+          <dl className="survey-says">
+            {workplace.stats.map((stat) => (
+              <div key={stat.label}><dd>{stat.value}</dd><dt>{stat.label}</dt></div>
+            ))}
+          </dl>
+
+          <div className="grid gap-x-16 gap-y-10 border-t-2 border-ink pt-10 lg:grid-cols-[5fr_7fr]">
+            <blockquote className="glassdoor-quote">
+              <p className="flex items-center gap-1 text-magenta" aria-label={`Rated ${glassdoor.rating} out of 5 on Glassdoor`}>
+                {Array.from({ length: 5 }, (_, i) => <Star key={i} aria-hidden className="size-5 fill-current" />)}
+                <span className="ml-2 text-sm font-bold text-ink">{glassdoor.rating} on Glassdoor</span>
+              </p>
+              <p className="mt-4 text-[clamp(1.5rem,2.4vw,2rem)] leading-snug font-medium tracking-tight text-ink">“{glassdoor.quote}”</p>
+              <footer className="mt-3 text-sm">{glassdoor.attribution} · <a href={glassdoor.url} className="font-semibold text-ink link-underline">Read the reviews</a></footer>
+            </blockquote>
+            <div>
+              <h3 className="text-[13px] font-bold tracking-[0.14em] text-ink uppercase">Growing here, in 2025</h3>
+              <dl className="growing mt-4">
+                {people2025.map((item) => (
+                  <div key={item.label}><dd>{item.value}</dd><dt>{item.label}</dt></div>
+                ))}
+              </dl>
+            </div>
+          </div>
+
+          <div className="mt-[clamp(48px,6vw,88px)]">
+            <h3 className="text-[13px] font-bold tracking-[0.14em] text-ink uppercase">Recognised in 2026</h3>
+            <AwardsWall certification={workplace.certification} badges={workplace.badges} source={workplace.source} />
+          </div>
+        </div>
       </section>
 
       <section id="culture" aria-labelledby="culture-title" className="bg-night text-white">
@@ -77,19 +136,6 @@ export default async function CareersPage() {
               <h2 id="culture-title" className="type-title text-white">{culture.title}</h2>
               {culture.intro && <p className="mt-4 max-w-[52ch] text-lg text-white/80">{culture.intro}</p>}
             </div>
-            <figure aria-label={`${workplace.headline.boom} of BOOM! people say it is a great place to work, against ${workplace.headline.typical} at a typical UK company`}>
-              <dl className="space-y-4">
-                {bars.map((bar) => (
-                  <div key={bar.label}>
-                    <dt className="flex justify-between text-sm font-semibold text-white/80"><span>{bar.label}</span><span className={bar.highlight ? 'text-white' : ''}>{bar.value}</span></dt>
-                    <dd className="mt-1.5 h-3 overflow-hidden rounded-full bg-white/10">
-                      <span className={`block h-full rounded-full ${bar.highlight ? 'bg-burst' : 'bg-white/35'}`} style={{ width: `${percent(bar.value)}%` }} />
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <figcaption className="mt-3 text-sm text-white/65">Say it’s a great place to work. <a href={workplace.source} className="font-semibold text-white link-underline">Great Place To Work® survey</a></figcaption>
-            </figure>
           </div>
 
           <ul className="culture-mosaic mt-12">
@@ -102,10 +148,9 @@ export default async function CareersPage() {
               </li>
             ))}
           </ul>
-          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
-            <WorkplaceBadges size="sm" />
-            <p className="max-w-[40ch] text-white/80">Ranked {workplace.lists[1]?.rank} in the UK’s {workplace.lists[1]?.name}.</p>
-          </div>
+          <ul className="on-tour mt-10" aria-label="Moments from the last year">
+            {workplace.moments.map((moment) => <li key={moment}>{moment}</li>)}
+          </ul>
         </div>
       </section>
 
@@ -113,15 +158,22 @@ export default async function CareersPage() {
         <div className="wrap section-pad">
           <h2 className="type-title">{rider.title}</h2>
           {rider.intro && <p className="mt-3 text-lg">{rider.intro}</p>}
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {perks.map((perk, i) => (
-              <li key={perk.title} className="rider-card">
-                <span aria-hidden className={`discipline-dot discipline-dot--${tones[i % tones.length]}`} />
-                <h3 className="mt-6 text-[clamp(1.4rem,2vw,1.75rem)] leading-tight">{perk.title}</h3>
-                <p className="mt-2 text-[16px]">{perk.body}</p>
-              </li>
-            ))}
-          </ul>
+          <div className="rider-sheet">
+            <div className="rider-sheet__head">
+              <p>BOOM! touring rider</p>
+              <p>Valid for every band member</p>
+            </div>
+            <ul>
+              {perks.map((perk) => (
+                <li key={perk.title}>
+                  <h3>{perk.title}</h3>
+                  <span aria-hidden className="rider-sheet__leader" />
+                  <p>{perk.body}</p>
+                </li>
+              ))}
+            </ul>
+            <p aria-hidden className="rider-sheet__stamp">Approved</p>
+          </div>
         </div>
       </section>
 

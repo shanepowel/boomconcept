@@ -737,3 +737,78 @@ html, body { overflow-x: clip; }
   .awards-wall__item:not(.is-centred) { opacity: 0.6; }
   .awards-wall__badge { height: 132px; }
 }
+
+/* Careers: the proof in the hero */
+.careers-proof { margin-top: clamp(36px, 5vw, 64px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 48px); max-width: 860px; border-top: 1px solid rgb(255 255 255 / 0.3); padding-top: 1.25rem; }
+.careers-proof div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.35rem; }
+.careers-proof dd { font-size: clamp(2.2rem, 5vw, 3.75rem); line-height: 0.95; font-weight: 600; letter-spacing: -0.05em; color: #fff; }
+.careers-proof dt { font-size: 14px; line-height: 1.35; color: rgb(255 255 255 / 0.8); max-width: 22ch; }
+@media (max-width: 39.99rem) { .careers-proof { grid-template-columns: 1fr; gap: 14px; } .careers-proof div { flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: 0.75rem; } .careers-proof dd { min-width: 3.2ch; } }
+
+/* Careers: the Wilbury traits as liner notes */
+.liner-notes { border-top: 2px solid var(--ink); }
+.liner-notes li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); column-gap: 1rem; padding-block: clamp(22px, 3vw, 36px); border-bottom: 1px solid var(--border); }
+.liner-notes__n { font-size: 14px; font-weight: 700; color: var(--magenta); padding-top: 0.6em; }
+.liner-notes__title { font-size: clamp(1.9rem, 4.2vw, 3.4rem); line-height: 1; letter-spacing: -0.04em; color: var(--ink); text-wrap: balance; }
+.liner-notes__body { grid-column: 2; margin-top: 0.85rem; font-size: 17px; line-height: 1.6; max-width: 58ch; }
+@media (min-width: 64rem) {
+  .liner-notes li { grid-template-columns: 3rem minmax(0, 6fr) minmax(0, 5fr); column-gap: 2rem; align-items: baseline; }
+  .liner-notes__body { grid-column: 3; margin-top: 0; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .liner-notes__title { transition: color 200ms var(--ease-out); }
+  .liner-notes li:hover .liner-notes__title { color: var(--magenta-dark); }
+}
+
+/* Careers: what the band says */
+.proof-section { background: #fff; }
+.proof-big { font-size: 1.125rem; color: var(--ink); font-weight: 600; }
+.proof-big span { display: block; font-size: clamp(5rem, 12vw, 9.5rem); line-height: 0.85; letter-spacing: -0.07em; color: var(--magenta); }
+.survey-says { margin-block: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--ink); }
+.survey-says div { display: flex; flex-direction: column; padding: 1.25rem 1.25rem 0 0; }
+.survey-says div + div { border-left: 1px solid var(--border); padding-left: 1.25rem; }
+.survey-says dd { font-size: clamp(2.4rem, 4.4vw, 3.6rem); line-height: 1; font-weight: 600; letter-spacing: -0.05em; color: var(--ink); }
+.survey-says dt { margin-top: 0.6rem; font-size: 15px; line-height: 1.45; }
+@media (max-width: 63.99rem) {
+  .survey-says { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .survey-says div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .survey-says div:nth-child(n + 3) { margin-top: 1.5rem; }
+}
+.growing { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2rem; }
+.growing div { display: flex; flex-direction: column; border-top: 1px solid var(--border); padding-top: 0.9rem; }
+.growing dd { font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1; font-weight: 600; letter-spacing: -0.04em; color: var(--magenta-dark); }
+.growing dt { margin-top: 0.4rem; font-size: 15px; line-height: 1.45; }
+
+/* Careers: the moments, set like a tour list */
+.on-tour { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.on-tour li { border: 1px solid rgb(255 255 255 / 0.25); border-radius: 999px; padding: 0.5rem 1rem; font-size: 14px; font-weight: 600; color: #fff; }
+
+/* Careers: the rider, as a printed touring rider */
+.rider-sheet {
+  position: relative; margin-top: clamp(32px, 4vw, 48px); max-width: 980px;
+  background: #fffdf8; color: var(--ink); border: 1px solid #e6dfd3; border-radius: 6px;
+  padding: clamp(24px, 4vw, 56px); box-shadow: 0 30px 60px -40px rgb(17 17 17 / 0.35);
+  background-image: repeating-linear-gradient(0deg, transparent 0 39px, rgb(17 17 17 / 0.04) 39px 40px);
+}
+.rider-sheet__head { display: flex; flex-wrap: wrap; justify-content: flex-start; padding-right: clamp(120px, 18vw, 220px); gap: 0.5rem 2rem; border-bottom: 3px double var(--ink); padding-bottom: 1rem; margin-bottom: 0.5rem; font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; }
+.rider-sheet__head p:first-child { font-weight: 700; color: var(--magenta-dark); }
+.rider-sheet ul { display: grid; }
+.rider-sheet li { display: grid; grid-template-columns: auto minmax(2rem, 1fr) minmax(0, 1.25fr); align-items: baseline; gap: 0.75rem; padding-block: 1rem; border-bottom: 1px dashed #d8cfc1; }
+.rider-sheet h3 { font-size: clamp(1.2rem, 2vw, 1.6rem); line-height: 1.15; letter-spacing: -0.02em; }
+.rider-sheet__leader { border-bottom: 2px dotted rgb(17 17 17 / 0.3); transform: translateY(-0.3em); }
+.rider-sheet li p { font-size: 15px; line-height: 1.5; }
+.rider-sheet__stamp {
+  position: absolute; right: clamp(16px, 4vw, 48px); top: clamp(-18px, -1.4vw, -12px); background: #fffdf8;
+  border: 3px solid var(--magenta); color: var(--magenta); border-radius: 8px; padding: 0.2rem 0.8rem;
+  font-weight: 800; font-size: clamp(1rem, 2vw, 1.5rem); letter-spacing: 0.14em; text-transform: uppercase;
+  transform: rotate(-8deg); opacity: 0.85; pointer-events: none;
+}
+@media (max-width: 47.99rem) {
+  .rider-sheet li { grid-template-columns: 1fr; gap: 0.3rem; }
+  .rider-sheet__leader { display: none; }
+  .rider-sheet__head { padding-right: 0; padding-top: 0.75rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rider-sheet__stamp { animation: stamp-in 420ms var(--ease-out) both; animation-timeline: view(); animation-range: entry 40% cover 30%; }
+}
+@keyframes stamp-in { from { transform: rotate(-8deg) scale(1.6); opacity: 0; } to { transform: rotate(-8deg) scale(1); opacity: 0.85; } }
