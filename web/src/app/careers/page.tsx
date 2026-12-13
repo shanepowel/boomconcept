@@ -25,7 +25,7 @@ export default async function CareersPage() {
   const copy = (id: Parameters<typeof sectionCopy<'careers'>>[2]) => sectionCopy(page, 'careers', id)
   const [workingLife, culture, roleCopy, rider, applying, cta] = [copy('workingLife'), copy('culture'), copy('roles'), copy('benefits'), copy('applying'), copy('careersCta')]
   // The masthead photo leads the page, so the mosaic uses the others.
-  const photos = workplace.photos.filter((photo) => photo.src !== page.image?.src).slice(0, 5)
+  const photos = workplace.photos.filter((photo) => photo.src !== page.image?.src).slice(0, 11)
   const bars = [
     { label: 'BOOM!', value: workplace.headline.boom, highlight: true },
     { label: 'A typical UK company', value: workplace.headline.typical, highlight: false },

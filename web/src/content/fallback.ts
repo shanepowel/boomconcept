@@ -426,13 +426,21 @@ export const workplace = {
     { src: '/images/badges/development-2026.webp', alt: 'Best Workplaces™ for Development UK 2026, Great Place To Work®', rank: '#53', label: 'Best Workplaces for Development™' },
     { src: '/images/badges/advertising-media-marketing-2026.webp', alt: 'Best Workplaces™ in Advertising, Media & Marketing UK 2026, Great Place To Work®', rank: 'Listed', label: 'Best Workplaces in Advertising, Media & Marketing™' },
   ],
+  // Six of these come from BOOM!'s Great Place To Work® profile (team-day-out, pottery-workshop,
+  // team-dinner, summer-drinks, night-out, paint-night). Confirm BOOM! is happy to reuse them.
   photos: [
     { src: '/images/culture/five-year-conference.webp', caption: 'Walking through the history of BOOM! at our five-year company conference' },
     { src: '/images/culture/five-years-lisbon.webp', caption: 'Celebrating five years of BOOM! in Lisbon' },
     { src: '/images/culture/lisbon-coach.webp', caption: 'Off to explore Lisbon at our 2025 company conference' },
     { src: '/images/culture/summer-social-london.webp', caption: 'Our summer social in London' },
+    { src: '/images/culture/pottery-workshop.webp', caption: 'Getting our hands dirty at a pottery workshop' },
     { src: '/images/culture/star-wars-day.webp', caption: 'Out and about for Star Wars Day' },
+    { src: '/images/culture/team-day-out.webp', caption: 'The whole band, together for a day out' },
+    { src: '/images/culture/team-dinner.webp', caption: 'Round the table at a team dinner' },
     { src: '/images/culture/halloween-social-london.webp', caption: 'Our London BOO(m)! Halloween social' },
+    { src: '/images/culture/summer-drinks.webp', caption: 'Summer drinks, all smiles' },
+    { src: '/images/culture/night-out.webp', caption: 'Dressed up for a night out together' },
+    { src: '/images/culture/paint-night.webp', caption: 'A team paint night, with the results to prove it' },
   ],
 }
 
