@@ -687,3 +687,53 @@ html, body { overflow-x: clip; }
   .fuse__dot { top: -2.25rem; left: 0; }
   .fuse__stop--now .fuse__dot { top: -2.45rem; left: -0.2rem; }
 }
+
+/* About: the Great Place To Work® wall. Badges grow when pointed at or focused; on a phone they
+   sit in a swipeable row and the one in the middle grows. */
+.awards-band {
+  margin-top: clamp(56px, 7vw, 104px);
+  padding-top: clamp(40px, 5vw, 64px);
+  border-top: 2px solid var(--ink);
+  display: grid;
+  gap: clamp(28px, 4vw, 56px);
+}
+@media (min-width: 64rem) { .awards-band { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: center; } }
+.awards-band__stat { margin-top: 1.25rem; font-size: 1.125rem; color: var(--ink); }
+.awards-band__stat span { display: block; font-size: clamp(4rem, 9vw, 7rem); line-height: 0.9; font-weight: 600; letter-spacing: -0.06em; color: var(--magenta); }
+
+.awards-wall { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px); align-items: start; padding-block: 28px 8px; }
+.awards-wall__link { display: flex; flex-direction: column; align-items: center; text-align: center; border-radius: 1rem; outline-offset: 6px; }
+.awards-wall__badge { display: flex; align-items: end; justify-content: center; height: clamp(120px, 11vw, 168px); transform-origin: 50% 100%; }
+.awards-wall__badge img { filter: drop-shadow(0 6px 14px rgb(17 17 17 / 0.12)); }
+.awards-wall__caption { margin-top: 0.9rem; font-size: 13px; line-height: 1.35; color: var(--body, #4a4a4a); max-width: 15ch; }
+.awards-wall__caption strong { display: block; font-size: 1.35rem; line-height: 1.1; color: var(--magenta); letter-spacing: -0.02em; }
+.awards-wall__link:focus-visible { outline: 3px solid var(--magenta); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .awards-wall__badge, .awards-wall__item { transition: transform 220ms var(--ease-out), opacity 220ms var(--ease-out); }
+}
+@media (hover: hover) {
+  .awards-wall:has(.awards-wall__link:hover) .awards-wall__item:not(:has(.awards-wall__link:hover)) { opacity: 0.55; }
+}
+.awards-wall__link:hover .awards-wall__badge,
+.awards-wall__link:focus-visible .awards-wall__badge,
+.awards-wall__item.is-centred .awards-wall__badge { transform: scale(1.22) translateY(-6px); }
+@media (prefers-reduced-motion: reduce) {
+  .awards-wall__link:hover .awards-wall__badge,
+  .awards-wall__link:focus-visible .awards-wall__badge,
+  .awards-wall__item.is-centred .awards-wall__badge { transform: none; }
+}
+
+@media (max-width: 63.99rem) and (min-width: 48rem) {
+  .awards-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; }
+}
+@media (max-width: 47.99rem) {
+  .awards-wall {
+    display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin-inline: calc(clamp(20px, 5vw, 80px) * -1); padding: 36px 30% 12px; scrollbar-width: none;
+  }
+  .awards-wall::-webkit-scrollbar { display: none; }
+  .awards-wall__item { flex: 0 0 40%; scroll-snap-align: center; }
+  .awards-wall__item:not(.is-centred) { opacity: 0.6; }
+  .awards-wall__badge { height: 132px; }
+}

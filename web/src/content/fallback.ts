@@ -418,12 +418,13 @@ export const workplace = {
     { rank: 'Listed', name: 'Best Workplaces in Advertising, Media & Marketing™ 2026' },
   ],
   moments: ['Star Wars Day outings', 'A five-year company conference in Lisbon', 'Summer socials in London', 'A BOO(m)! Halloween social'],
+  certification: { src: '/images/badges/gptw-certified-2026.svg', alt: 'Great Place To Work® Certified, November 2026 to November 2027, UK', rank: 'Certified™', label: 'Nov 2026 to Nov 2027' },
   badges: [
     { src: '/images/badges/best-workplaces-2026.webp', alt: 'Best Workplaces™ UK 2026, Great Place To Work®', rank: '#23', label: 'Best Workplaces™ (Small)' },
-    { src: '/images/badges/women-2026.webp', alt: 'Best Workplaces™ for Women UK 2026, Great Place To Work®', rank: '#18', label: 'for Women' },
-    { src: '/images/badges/wellbeing-2026.webp', alt: 'Best Workplaces™ for Wellbeing UK 2026, Great Place To Work®', rank: '#33', label: 'for Wellbeing' },
-    { src: '/images/badges/development-2026.webp', alt: 'Best Workplaces™ for Development UK 2026, Great Place To Work®', rank: '#53', label: 'for Development' },
-    { src: '/images/badges/advertising-media-marketing-2026.webp', alt: 'Best Workplaces™ in Advertising, Media & Marketing UK 2026, Great Place To Work®', rank: 'Listed', label: 'in Advertising, Media & Marketing' },
+    { src: '/images/badges/women-2026.webp', alt: 'Best Workplaces™ for Women UK 2026, Great Place To Work®', rank: '#18', label: 'Best Workplaces for Women™' },
+    { src: '/images/badges/wellbeing-2026.webp', alt: 'Best Workplaces™ for Wellbeing UK 2026, Great Place To Work®', rank: '#33', label: 'Best Workplaces for Wellbeing™' },
+    { src: '/images/badges/development-2026.webp', alt: 'Best Workplaces™ for Development UK 2026, Great Place To Work®', rank: '#53', label: 'Best Workplaces for Development™' },
+    { src: '/images/badges/advertising-media-marketing-2026.webp', alt: 'Best Workplaces™ in Advertising, Media & Marketing UK 2026, Great Place To Work®', rank: 'Listed', label: 'Best Workplaces in Advertising, Media & Marketing™' },
   ],
   photos: [
     { src: '/images/culture/five-year-conference.webp', caption: 'Walking through the history of BOOM! at our five-year company conference' },

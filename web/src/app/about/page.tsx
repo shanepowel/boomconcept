@@ -3,7 +3,7 @@ import { pageSections, sectionCopy } from '@/content/page-sections'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { CtaBand, EditableSectionHead, Eyebrow, SectionHead, TextLink } from '@/components/site/blocks'
-import { WorkplaceBadges } from '@/components/site/badges'
+import { AwardsWall } from '@/components/site/awards-wall'
 import { OfficeStrip } from '@/components/site/office-strip'
 import { SubNav } from '@/components/site/sub-nav'
 import { getPage, getProof, getSettings, getTeam } from '@/lib/data'
@@ -135,13 +135,6 @@ export default async function AboutPage() {
           <div>
             <h3 className="type-title text-[clamp(1.8rem,3vw,2.5rem)]">{sectionCopy(page, 'about', 'whyChoose').title}</h3>
             <p className="mt-4">{sectionCopy(page, 'about', 'whyChoose').intro}</p>
-            <WorkplaceBadges size="sm" className="mt-8" />
-            <p className="mt-4 rounded-xl bg-magenta-tint px-5 py-4 text-[15px] text-ink">
-              <strong>Proud to be a great place to work.</strong> {workplace.headline.boom} of the team say so, against {workplace.headline.typical} at a typical UK company, and we&apos;re {workplace.lists[1]?.rank} in the UK&apos;s {workplace.lists[1]?.name}.{' '}
-              <a href={workplace.source} className="font-bold link-underline [text-underline-offset:4px]">
-                Great Place To Work®
-              </a>
-            </p>
           </div>
           <div>
             <ol className="border-t-2 border-ink">
@@ -162,6 +155,15 @@ export default async function AboutPage() {
               ))}
             </ul>
           </div>
+        </div>
+              <div className="awards-band">
+          <div className="awards-band__proof">
+            <h3 className="type-title text-[clamp(1.8rem,3vw,2.5rem)]">Proud to be a great place to work.</h3>
+            <p className="awards-band__stat"><span>{workplace.headline.boom}</span> of the band say BOOM! is a great place to work, against {workplace.headline.typical} at a typical UK company.</p>
+            <p className="mt-3">We&apos;re {workplace.lists[1]?.rank} in the UK&apos;s {workplace.lists[1]?.name}, and on four more lists this year.</p>
+            <a href={workplace.source} className="mt-5 inline-flex font-bold link-underline [text-underline-offset:4px]">See our Great Place To Work® profile</a>
+          </div>
+          <AwardsWall certification={workplace.certification} badges={workplace.badges} source={workplace.source} />
         </div>
       </section>
 
