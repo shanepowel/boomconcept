@@ -6,7 +6,7 @@ import { CtaBand, EditableSectionHead, Eyebrow, SectionHead, TextLink } from '@/
 import { AwardsWall } from '@/components/site/awards-wall'
 import { OfficeStrip } from '@/components/site/office-strip'
 import { SubNav } from '@/components/site/sub-nav'
-import { getPage, getProof, getSettings, getTeam } from '@/lib/data'
+import { getPage, getProof, getSettings, getTeam, industryAwards } from '@/lib/data'
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage('about', { stega: false })
@@ -164,6 +164,18 @@ export default async function AboutPage() {
             <a href={workplace.source} className="mt-5 inline-flex font-bold link-underline [text-underline-offset:4px]">See our Great Place To Work® profile</a>
           </div>
           <AwardsWall certification={workplace.certification} badges={workplace.badges} source={workplace.source} />
+        </div>
+        <div className="work-awards">
+          <p className="work-awards__lead">And for the work.</p>
+          <ul>
+            {industryAwards.map((a) => (
+              <li key={a.name + a.year}>
+                <span className="work-awards__result">{a.result}</span>
+                <span className="work-awards__name">{a.name} {a.year}</span>
+                <span className="work-awards__note">{a.note}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

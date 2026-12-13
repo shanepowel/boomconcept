@@ -444,6 +444,11 @@ export const workplace = {
   ],
 }
 
+/** Industry awards for the work (BOOM!'s LinkedIn, 2024). Confirm the category with BOOM!. */
+export const industryAwards = [
+  { year: '2024', result: 'Finalist', name: 'PM Society Awards', note: 'With BeiGene' },
+]
+
 /** From BOOM!'s Sustainability Report 2026 (reporting period 2025). */
 export const people2025 = [
   { value: '30', label: 'hours of training per person, on average' },

@@ -140,7 +140,7 @@ export async function getPerks(): Promise<Perk[]> {
   return hasItems(data) ? data : fallback.perks
 }
 
-export const { audiences, capabilities, processSteps, disciplines, workplace, glassdoor, people2025, sustainability, teamMix } = fallback
+export const { industryAwards, audiences, capabilities, processSteps, disciplines, workplace, glassdoor, people2025, sustainability, teamMix } = fallback
 
 /** Drops empty values so a half-filled Sanity object never blanks a fallback field. */
 function filled<T extends object>(value: T | null | undefined): Partial<T> {

@@ -816,3 +816,12 @@ html, body { overflow-x: clip; }
   .rider-sheet__stamp { animation: stamp-in 420ms var(--ease-out) both; animation-timeline: view(); animation-range: entry 40% cover 30%; }
 }
 @keyframes stamp-in { from { transform: rotate(-8deg) scale(1.6); opacity: 0; } to { transform: rotate(-8deg) scale(1); opacity: 0.85; } }
+
+/* About: industry awards for the work, under the workplace wall */
+.work-awards { margin-top: clamp(32px, 4vw, 56px); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem 2rem; border-top: 1px solid var(--border); padding-top: 1.5rem; }
+.work-awards__lead { font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
+.work-awards ul { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
+.work-awards li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; }
+.work-awards__result { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; color: var(--magenta); }
+.work-awards__name { font-size: 1.15rem; font-weight: 600; color: var(--ink); }
+.work-awards__note { font-size: 15px; }

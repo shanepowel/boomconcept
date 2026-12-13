@@ -73,3 +73,6 @@ Still to confirm:
 - Client quotes and logos.
 - Which leader to name against each specialist therapy area, and whether CAR-T work can be mentioned publicly.
 - Office addresses, whether mobile numbers stay public, and dedicated enquiries and careers email addresses (both currently go to Cory).
+
+- PM Society Awards 2024 finalist (with BeiGene) comes from a BOOM! LinkedIn post. Confirm the category and that BeiGene is happy to be named.
+- The six extra culture photos come from BOOM!'s Great Place To Work profile. Confirm they are happy for them to be reused.
