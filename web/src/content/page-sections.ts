@@ -6,6 +6,8 @@ export type SectionCopy = { eyebrow?: string; title: string; intro?: string }
 // under Page copy → Page sections, so section IDs must be unique across all pages.
 export const pageSections = {
   home: {
+    band: { title: 'specialists. One band.', intro: 'When the science is complex or your team is stretched, we bring the specialists to get to the heart of the brief.' },
+    bandMotto: { title: 'No solo acts. We work together, win together and celebrate together.' },
     values: { title: 'Partnering with you, we succeed through experience, skill, effort and courage.' },
     lineup: { title: 'The right team for your brief.', intro: 'We build each team around the work, bringing in specialists whenever they’re needed. Choose a brief to see where we’d start and who you’d work with.' },
     founder: { title: 'Ten years at Novartis. Then BOOM!', intro: 'Cory Inglis spent the first decade of his career at Novartis, across sales, key accounts, market access, research and marketing. He went on to lead research, digital, medical communications and creative agencies on both sides of the Atlantic, then founded BOOM! in 2018 to bring an explosion of experience to the people who need it.' },
@@ -60,7 +62,9 @@ export const pageSections = {
 export const sectionLabels = {
   values: 'Values introduction',
   lineup: 'Team line-up',
-  founder: 'Founder story',
+  band: 'The band (shown after the team size)',
+  bandMotto: 'The band: closing line',
+  founder: 'Founder story (not shown on the home page)',
   services: 'Services overview',
   lean: 'Lean teams',
   people: 'People and workplace',

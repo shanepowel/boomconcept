@@ -21,7 +21,8 @@ export default async function HomePage() {
   const disciplines = servicesPage.servicesCopy?.disciplines ?? defaultDisciplines
   // The hero carries the first sentence of the intro; the rest introduces the band.
   const [heroLine, ...rest] = (page.lede ?? '').split(/(?<=\.)\s+/)
-  const bandLine = rest.join(' ')
+  const band = sectionCopy(page, 'home', 'band')
+  const bandLine = rest.join(' ') || band.intro
   const latest = insights.find((article) => article.featured) ?? insights[0]
   // Only real, approved work earns a place on the home page. Example stories stay on the Work page.
   const featured = cases.find((study) => !study.isExample)
@@ -46,14 +47,14 @@ export default async function HomePage() {
       <section id="band" aria-labelledby="band-title" className="home-band">
         <div className="wrap home-band__grid">
           <div>
-            <h2 id="band-title" className="home-band__title"><span className="home-band__num">{settings.teamSize}</span> specialists. One band.</h2>
+            <h2 id="band-title" className="home-band__title"><span className="home-band__num">{settings.teamSize}</span> {band.title}</h2>
             {bandLine && <p className="mt-5 max-w-[46ch] text-lg leading-relaxed">{bandLine}</p>}
             <ul className="home-band__crafts">
               {teamMix.disciplines.filter((d) => !/leadership/i.test(d.label)).map((d) => (
                 <li key={d.label}><span>{d.count}</span>{d.label}</li>
               ))}
             </ul>
-            <p className="home-band__motto">No solo acts. We work together, win together and celebrate together.</p>
+            <p className="home-band__motto">{sectionCopy(page, 'home', 'bandMotto').title}</p>
             <div className="mt-6"><TextLink href="/about#people">Meet the band</TextLink></div>
           </div>
           <ul className="home-band__photos" aria-label="The band together">
