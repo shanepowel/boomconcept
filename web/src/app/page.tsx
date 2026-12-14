@@ -5,7 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { WorkplaceBadges } from '@/components/site/badges'
 import { BoomAssembly } from '@/components/site/boom-assembly'
-import { PosterHero } from '@/components/site/poster-hero'
+import { FactsTicker, PosterHero } from '@/components/site/poster-hero'
 import { InsightFeature } from '@/components/site/insight-feature'
 import { BriefLineup } from '@/components/site/brief-lineup'
 import { CtaBand, EditableSectionHead, TextLink } from '@/components/site/blocks'
@@ -19,6 +19,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function HomePage() {
   const [page, settings, team, cases, insights, servicesPage, { workplace, teamMix }] = await Promise.all([getPage('home'), getSettings(), getTeam(), getCaseStudies(), getInsights(), getPage('services'), getProof()])
   const disciplines = servicesPage.servicesCopy?.disciplines ?? defaultDisciplines
+  // The hero carries the first sentence of the intro; the rest introduces the band.
+  const [heroLine, ...rest] = (page.lede ?? '').split(/(?<=\.)\s+/)
+  const bandLine = rest.join(' ')
   const latest = insights.find((article) => article.featured) ?? insights[0]
   // Only real, approved work earns a place on the home page. Example stories stay on the Work page.
   const featured = cases.find((study) => !study.isExample)
@@ -28,19 +31,38 @@ export default async function HomePage() {
 
   return (
     <>
-      <PosterHero
-        title={page.title}
-        lede={page.lede}
-        teamSize={settings.teamSize}
-        sections={teamMix.disciplines}
+      <PosterHero title={page.title} lede={heroLine} />
+      <FactsTicker
         facts={[
-          ...settings.offices.map(({ city }) => ({ href: '/about#offices', label: city, strong: true })),
-          { href: '/about#story', label: 'Since 2018' },
+          ...settings.offices.map(({ city }) => ({ href: '/about#offices', label: city })),
+          { href: '/about#story', label: 'Independent since 2018' },
           ...(settings.stats[0] ? [{ href: '/work', label: `${settings.stats[0].value}+ ${settings.stats[0].label}` }] : []),
+          ...(settings.stats[2] ? [{ href: '/therapy-areas', label: `${settings.stats[2].value}+ ${settings.stats[2].label}` }] : []),
           { href: '/careers#proof', label: `${workplace.lists[1]?.rank ?? ''} UK Best Workplaces 2026` },
           { href: '/services#veeva', label: 'Veeva partner' },
         ]}
       />
+
+      <section id="band" aria-labelledby="band-title" className="home-band">
+        <div className="wrap home-band__grid">
+          <div>
+            <h2 id="band-title" className="home-band__title"><span className="home-band__num">{settings.teamSize}</span> specialists. One band.</h2>
+            {bandLine && <p className="mt-5 max-w-[46ch] text-lg leading-relaxed">{bandLine}</p>}
+            <ul className="home-band__crafts">
+              {teamMix.disciplines.filter((d) => !/leadership/i.test(d.label)).map((d) => (
+                <li key={d.label}><span>{d.count}</span>{d.label}</li>
+              ))}
+            </ul>
+            <p className="home-band__motto">No solo acts. We work together, win together and celebrate together.</p>
+            <div className="mt-6"><TextLink href="/about#people">Meet the band</TextLink></div>
+          </div>
+          <ul className="home-band__photos" aria-label="The band together">
+            {workplace.photos.filter((ph) => ph.src !== page.image?.src).slice(1, 4).map((ph) => (
+              <li key={ph.src}><Image src={ph.src} alt="" width={1000} height={750} sizes="(min-width: 64rem) 30vw, 90vw" className="h-full w-full object-cover" /></li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <section id="side-a" aria-labelledby="values-title" className="side-a">
         <div className="wrap side-a__grid">
