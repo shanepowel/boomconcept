@@ -22,7 +22,8 @@ export const footerNav = [
     title: 'Who we are',
     links: [
       { href: '/about', label: 'About BOOM!' },
-      { href: '/about#band', label: 'The band' },
+      { href: '/about#people', label: 'The band' },
+      { href: '/about#beliefs', label: 'What we believe' },
       { href: '/careers', label: 'Careers' },
       { href: '/sustainability', label: 'Sustainability' },
     ],

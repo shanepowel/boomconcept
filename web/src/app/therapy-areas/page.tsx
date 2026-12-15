@@ -62,7 +62,7 @@ export default async function TherapyAreasPage() {
             ))}
           </div>
           <div className="mt-8">
-            <TextLink href="/about#band">
+            <TextLink href="/about#people">
               Meet the people behind the work
             </TextLink>
           </div>

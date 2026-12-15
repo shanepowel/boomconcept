@@ -91,6 +91,7 @@ export default async function HomePage() {
                 </li>
               ))}
             </ol>
+            <div className="mt-8"><TextLink href="/about#beliefs" light>And what we believe</TextLink></div>
           </div>
         </div>
       </section>

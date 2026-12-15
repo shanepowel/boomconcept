@@ -72,7 +72,7 @@ export default async function CareersPage() {
             </li>
           ))}
         </ol>
-        <div className="mt-10"><TextLink href="/about#band">Meet the people you could work with</TextLink></div>
+        <div className="mt-10"><TextLink href="/about#people">Meet the people you could work with</TextLink></div>
       </section>
 
       <section id="proof" aria-labelledby="proof-title" className="proof-section">
