@@ -1,20 +1,26 @@
 'use client'
 
-import { ChevronDown } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
 type SectionLink = { id: string; label: string; number?: string }
 
+/**
+ * Sticky chapter bar on both mobile and desktop.
+ * On mobile it renders a smooth horizontal swipeable pill strip that auto-scrolls
+ * the active chapter pill into view so users always know where they are on long pages.
+ */
 export function SubNav({ items, label = 'On this page' }: { items: SectionLink[]; label?: string }) {
   const [current, setCurrent] = useState('')
   const nav = useRef<HTMLElement>(null)
-  const disclosure = useRef<HTMLDetailsElement>(null)
+  const scroller = useRef<HTMLUListElement>(null)
 
   useEffect(() => {
     let frame = 0
     function update() {
       frame = 0
-      const threshold = 80 + (window.matchMedia('(min-width: 64rem)').matches ? nav.current?.offsetHeight ?? 0 : 0) + 24
+      const headerHeight = 78
+      const subHeight = nav.current?.offsetHeight ?? 48
+      const threshold = headerHeight + subHeight + 28
       const sections = items.map(({ id }) => document.getElementById(id)).filter((node) => node !== null)
       setCurrent(sections.filter((node) => node.getBoundingClientRect().top <= threshold).at(-1)?.id ?? '')
     }
@@ -38,32 +44,53 @@ export function SubNav({ items, label = 'On this page' }: { items: SectionLink[]
     }
   }, [items])
 
-  const links = items.map(({ id, label: name, number }) => (
-    <li key={id}>
-      <a href={`#${id}`} aria-current={current === id ? 'location' : undefined}
-        onClick={() => {
-          if (disclosure.current?.open) {
-            disclosure.current.open = false
-            const target = document.getElementById(id)
-            target?.setAttribute('tabindex', '-1')
-            target?.focus({ preventScroll: true })
-          }
-        }}
-        className="block border-b-2 border-transparent py-2 hover:text-magenta-dark aria-current:border-magenta aria-current:text-magenta-dark">
-        {number && <span className="mr-1.5">{number}</span>}{name}
-      </a>
-    </li>
-  ))
+  // Keep active pill visible inside horizontal mobile scroller without vertical page scrolling.
+  useEffect(() => {
+    if (!current || !scroller.current) return
+    const activeEl = scroller.current.querySelector<HTMLElement>(`[data-chapter="${CSS.escape(current)}"]`)
+    if (!activeEl) return
+    const container = scroller.current
+    const targetLeft = activeEl.offsetLeft - container.clientWidth / 2 + activeEl.offsetWidth / 2
+    container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' })
+  }, [current])
 
   return (
-    <nav ref={nav} aria-label={label} className="border-b border-border bg-white lg:sticky lg:top-[76px] lg:z-30 lg:bg-white/95 lg:backdrop-blur">
-      <details ref={disclosure} className="group wrap lg:hidden">
-        <summary className="flex cursor-pointer list-none items-center justify-between py-3 text-[15px] font-bold text-ink [&::-webkit-details-marker]:hidden">
-          {label}<ChevronDown aria-hidden className="size-4 group-open:rotate-180" />
-        </summary>
-        <ul className="grid gap-x-6 pb-3 text-[15px] font-semibold text-ink sm:grid-cols-2">{links}</ul>
-      </details>
-      <ul className="wrap hidden flex-wrap gap-x-7 py-1.5 text-[15px] font-semibold text-ink lg:flex">{links}</ul>
+    <nav
+      ref={nav}
+      aria-label={label}
+      className="sticky top-[calc(var(--site-header-height)-1px)] z-30 border-b border-border bg-white/92 backdrop-blur-md"
+    >
+      <ul
+        ref={scroller}
+        className="wrap flex items-center gap-1.5 overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:flex-wrap lg:gap-x-6 lg:py-1"
+      >
+        {items.map(({ id, label: name, number }, idx) => {
+          const code = number ?? String(idx + 1).padStart(2, '0')
+          const isCurrent = current === id
+          return (
+            <li key={id} data-chapter={id} className="shrink-0">
+              <a
+                href={`#${id}`}
+                aria-current={isCurrent ? 'location' : undefined}
+                className={`flex items-baseline gap-1.5 whitespace-nowrap transition-all max-lg:rounded-full max-lg:px-3.5 max-lg:py-1.5 max-lg:text-xs max-lg:font-semibold lg:border-b-2 lg:py-2.5 lg:text-sm lg:font-semibold ${
+                  isCurrent
+                    ? 'max-lg:bg-ink max-lg:text-white lg:border-magenta lg:text-magenta-dark'
+                    : 'max-lg:bg-warm max-lg:text-ink/85 lg:border-transparent lg:text-ink/80 lg:hover:text-magenta-dark'
+                }`}
+              >
+                <span
+                  className={`font-mono text-[10.5px] font-bold tabular-nums ${
+                    isCurrent ? 'max-lg:text-magenta-soft lg:text-magenta' : 'text-magenta/80'
+                  }`}
+                >
+                  {code}
+                </span>
+                <span>{name}</span>
+              </a>
+            </li>
+          )
+        })}
+      </ul>
     </nav>
   )
 }

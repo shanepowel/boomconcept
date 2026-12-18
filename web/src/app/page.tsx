@@ -3,12 +3,16 @@ import { pageSections, sectionCopy } from '@/content/page-sections'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
+import { CatalogueLabel, DisciplineCard } from '@/components/ds'
 import { WorkplaceBadges } from '@/components/site/badges'
 import { BoomAssembly } from '@/components/site/boom-assembly'
 import { FactsTicker, PosterHero } from '@/components/site/poster-hero'
 import { InsightFeature } from '@/components/site/insight-feature'
 import { BriefLineup } from '@/components/site/brief-lineup'
 import { CtaBand, EditableSectionHead, TextLink } from '@/components/site/blocks'
+import { Badge } from '@/components/ui/badge'
+import { Card } from '@/components/ui/card'
 import { disciplines as defaultDisciplines, getCaseStudies, getInsights, getPage, getProof, getSettings, getTeam } from '@/lib/data'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -17,14 +21,20 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [page, settings, team, cases, insights, servicesPage, { workplace, teamMix }] = await Promise.all([getPage('home'), getSettings(), getTeam(), getCaseStudies(), getInsights(), getPage('services'), getProof()])
+  const [page, settings, team, cases, insights, servicesPage, { workplace, teamMix }] = await Promise.all([
+    getPage('home'),
+    getSettings(),
+    getTeam(),
+    getCaseStudies(),
+    getInsights(),
+    getPage('services'),
+    getProof(),
+  ])
   const disciplines = servicesPage.servicesCopy?.disciplines ?? defaultDisciplines
-  // The hero carries the first sentence of the intro; the rest introduces the band.
   const [heroLine, ...rest] = (page.lede ?? '').split(/(?<=\.)\s+/)
   const band = sectionCopy(page, 'home', 'band')
   const bandLine = rest.join(' ') || band.intro
   const latest = insights.find((article) => article.featured) ?? insights[0]
-  // Only real, approved work earns a place on the home page. Example stories stay on the Work page.
   const featured = cases.find((study) => !study.isExample)
   const lists = getEditorialLists('home', page.editorialLists)
   const copy = (id: Parameters<typeof sectionCopy<'home'>>[2]) => sectionCopy(page, 'home', id)
@@ -44,35 +54,70 @@ export default async function HomePage() {
         ]}
       />
 
-      <section id="band" aria-labelledby="band-title" className="home-band">
+      {/* The Band */}
+      <section id="band" aria-labelledby="band-title" data-surface="warm" className="home-band surface-grain">
         <div className="wrap home-band__grid">
           <div>
-            <h2 id="band-title" className="home-band__title"><span className="home-band__num">{settings.teamSize}</span> {band.title}</h2>
+            <CatalogueLabel code="THE BAND">
+              {settings.offices.map((o) => o.city).join(' · ')}
+            </CatalogueLabel>
+            <h2 id="band-title" className="home-band__title">
+              <span className="home-band__num">{settings.teamSize}</span> {band.title}
+            </h2>
             {bandLine && <p className="mt-5 max-w-[46ch] text-lg leading-relaxed">{bandLine}</p>}
             <ul className="home-band__crafts">
-              {teamMix.disciplines.filter((d) => !/leadership/i.test(d.label)).map((d) => (
-                <li key={d.label}><span>{d.count}</span>{d.label}</li>
-              ))}
+              {teamMix.disciplines
+                .filter((d) => !/leadership/i.test(d.label))
+                .map((d) => (
+                  <li key={d.label}>
+                    <span>{d.count}</span>
+                    {d.label}
+                  </li>
+                ))}
             </ul>
             <p className="home-band__motto">{sectionCopy(page, 'home', 'bandMotto').title}</p>
-            <div className="mt-6"><TextLink href="/about#people">Meet the band</TextLink></div>
+            <div className="mt-6">
+              <TextLink href="/about#people">Meet the band</TextLink>
+            </div>
           </div>
           <ul className="home-band__photos" aria-label="The band together">
-            {workplace.photos.filter((ph) => ph.src !== page.image?.src).slice(1, 4).map((ph) => (
-              <li key={ph.src}><Image src={ph.src} alt="" width={1000} height={750} sizes="(min-width: 64rem) 30vw, 90vw" className="h-full w-full object-cover" /></li>
-            ))}
+            {workplace.photos
+              .filter((ph) => ph.src !== page.image?.src)
+              .slice(1, 4)
+              .map((ph) => (
+                <li key={ph.src} className="group">
+                  <Image
+                    src={ph.src}
+                    alt={ph.caption || ''}
+                    width={1000}
+                    height={750}
+                    sizes="(min-width: 64rem) 30vw, 90vw"
+                    className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
+                  />
+                  {ph.caption && (
+                    <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent px-3.5 pt-8 pb-2.5 font-mono text-[11px] font-medium text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                      {ph.caption}
+                    </span>
+                  )}
+                </li>
+              ))}
           </ul>
         </div>
       </section>
 
-      <section id="side-a" aria-labelledby="values-title" className="side-a">
+      {/* Side A: How we succeed */}
+      <section id="side-a" aria-labelledby="values-title" data-surface="night" className="side-a surface-grain">
         <div className="wrap side-a__grid">
           <div className="side-a__stage">
             <BoomAssembly className="side-a__canvas" />
           </div>
           <div className="side-a__list">
-            <p className="side-a__label">Side A · How we succeed</p>
-            <h2 id="values-title" className="type-title max-w-[22ch] text-pretty text-white">{values.title}</h2>
+            <CatalogueLabel code="SIDE A" tone="light">
+              How we succeed
+            </CatalogueLabel>
+            <h2 id="values-title" className="type-title max-w-[22ch] text-pretty text-white">
+              {values.title}
+            </h2>
             <ol className="tracklist">
               {lists.values.map((value, i) => (
                 <li key={value.title}>
@@ -82,7 +127,10 @@ export default async function HomePage() {
                     {i === 0 && (
                       <dl className="tracklist__stats">
                         {settings.stats.map((stat) => (
-                          <div key={stat.label}><dd>{stat.value}+</dd><dt>{stat.label}</dt></div>
+                          <div key={stat.label}>
+                            <dd>{stat.value}+</dd>
+                            <dt>{stat.label}</dt>
+                          </div>
                         ))}
                       </dl>
                     )}
@@ -91,74 +139,155 @@ export default async function HomePage() {
                 </li>
               ))}
             </ol>
-            <div className="mt-8"><TextLink href="/about#beliefs" light>And what we believe</TextLink></div>
+            <div className="mt-8">
+              <TextLink href="/about#beliefs" light>
+                Side B: And what we believe
+              </TextLink>
+            </div>
           </div>
         </div>
       </section>
 
-      <BriefLineup lineups={page.lineups ?? []} team={team} cases={cases} title={lineup.title} intro={lineup.intro} />
+      {/* Interactive Brief Lineup Studio Desk */}
+      <BriefLineup
+        lineups={page.lineups ?? []}
+        team={team}
+        cases={cases}
+        title={lineup.title}
+        intro={lineup.intro}
+      />
 
+      {/* Featured Case Study */}
       {featured && (
-        <section aria-labelledby="featured-work" className="wrap pb-[clamp(56px,7vw,96px)]">
-          <div className="grid gap-8 lg:grid-cols-[1fr_2.2fr] lg:gap-12">
-            <p className="font-semibold text-ink">{featured.therapyArea}</p>
-            <div>
-              <h2 id="featured-work" className="type-title max-w-[22ch] text-pretty">{featured.title}</h2>
-              {featured.image && <Image src={featured.image.src} alt={featured.image.alt} width={1440} height={810} sizes="(min-width: 1024px) 62vw, 90vw" className="mt-5 aspect-video w-full object-cover" />}
-              <p className="mt-4 max-w-[60ch]">{featured.outcome || featured.challenge}</p>
-              <div className="mt-5"><TextLink href={`/work/${encodeURIComponent(featured.slug)}`}>Read the case study</TextLink></div>
-            </div>
-          </div>
+        <section aria-labelledby="featured-work" data-surface="paper" className="wrap section-pad">
+          <Link
+            href={`/work/${encodeURIComponent(featured.slug)}`}
+            className="group block rounded-2xl focus-visible:outline-none"
+          >
+            <Card
+              variant="sleeve"
+              className="grid gap-8 p-6 transition-all duration-300 hover:ring-magenta/45 sm:p-10 lg:grid-cols-[1fr_1.35fr] lg:items-center lg:gap-12"
+            >
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge variant="magenta">Featured Work</Badge>
+                  {featured.therapyArea && <Badge variant="mono">{featured.therapyArea}</Badge>}
+                </div>
+                <h2
+                  id="featured-work"
+                  className="mt-4 type-title max-w-[20ch] text-pretty transition-colors group-hover:text-magenta-dark"
+                >
+                  {featured.title}
+                </h2>
+                <p className="mt-4 max-w-[52ch] text-body">
+                  {featured.outcome || featured.challenge}
+                </p>
+                <span className="mt-6 inline-flex items-center gap-2 font-bold text-ink link-underline group-hover:text-magenta">
+                  Read the case study{' '}
+                  <ArrowRight
+                    className="size-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1"
+                    aria-hidden
+                  />
+                </span>
+              </div>
+              {featured.image && (
+                <div className="overflow-hidden sleeve-cut bg-night-2">
+                  <Image
+                    src={featured.image.src}
+                    alt={featured.image.alt}
+                    width={1440}
+                    height={810}
+                    sizes="(min-width: 1024px) 56vw, 90vw"
+                    className="aspect-video w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
+                  />
+                </div>
+              )}
+            </Card>
+          </Link>
         </section>
       )}
 
-      <section className="bg-warm">
+      {/* Services / Disciplines Trio */}
+      <section data-surface="warm" className="surface-grain bg-warm">
         <div className="wrap section-pad">
-          <EditableSectionHead page={page} id="services" defaults={pageSections.home.services} action={<TextLink href="/services">All services</TextLink>} />
-          <ul className="grid gap-px bg-ink/15 md:grid-cols-3">
+          <EditableSectionHead
+            page={page}
+            id="services"
+            defaults={pageSections.home.services}
+            action={<TextLink href="/services">All services</TextLink>}
+          />
+          <ul className="grid gap-6 md:grid-cols-3">
             {disciplines.map((discipline, i) => (
-              <li key={discipline.id} className="bg-warm">
-                <Link href={`/services#${discipline.id}`} className="group flex h-full flex-col gap-4 px-4 py-6 md:px-6">
-                  <span aria-hidden className="text-sm font-bold text-magenta">{String(i + 1).padStart(2, '0')}</span>
-                  <span className="text-[clamp(1.8rem,3vw,2.6rem)] leading-none font-bold tracking-[-0.04em] text-ink group-hover:text-magenta-dark">{discipline.name}</span>
-                  <ul className="space-y-1.5 text-[15px] leading-snug">
-                    {discipline.services.map((service) => <li key={service}>{service}</li>)}
-                  </ul>
-                </Link>
+              <li key={discipline.id}>
+                <DisciplineCard
+                  index={i}
+                  id={discipline.id}
+                  name={discipline.name}
+                  services={discipline.services}
+                />
               </li>
             ))}
           </ul>
-          <div className="mt-14 grid items-start gap-x-12 gap-y-4 md:grid-cols-[1fr_1.2fr]">
-            <h3 className="text-[clamp(1.6rem,2.6vw,2.2rem)] leading-tight font-semibold text-pretty text-ink">{lean.title}</h3>
+
+          <Card className="mt-12 grid items-center gap-x-12 gap-y-4 p-7 sm:p-9 md:grid-cols-[1fr_1.25fr]">
+            <div>
+              <CatalogueLabel code="AGILE BY DESIGN">No holding-company bloat</CatalogueLabel>
+              <h3 className="font-display text-[clamp(1.65rem,2.6vw,2.25rem)] leading-tight font-bold text-pretty text-ink">
+                {lean.title}
+              </h3>
+            </div>
             <div className="text-lg leading-relaxed">
               <p className="max-w-[54ch]">{lean.intro}</p>
-              <div className="mt-5"><TextLink href="/about#why">Why choose BOOM!</TextLink></div>
+              <div className="mt-5">
+                <TextLink href="/about#why">Why choose BOOM!</TextLink>
+              </div>
             </div>
-          </div>
+          </Card>
         </div>
       </section>
 
-      <section aria-labelledby="people-title" className="bg-night text-white">
+      {/* Workplace / Culture Band */}
+      <section aria-labelledby="people-title" data-surface="night" className="surface-grain bg-night text-white">
         <div className="wrap people-band">
           <div>
-            <h2 id="people-title" className="type-title max-w-[22ch] text-pretty text-white">{people.title}</h2>
+            <CatalogueLabel code="GREAT PLACE TO WORK® 2026" tone="light">
+              Culture & Recognition
+            </CatalogueLabel>
+            <h2 id="people-title" className="type-title max-w-[22ch] text-pretty text-white">
+              {people.title}
+            </h2>
             <p className="mt-5 max-w-[52ch] text-lg text-white/85">{people.intro}</p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-5">
+            <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-5">
               <WorkplaceBadges size="sm" />
-              <TextLink href="/careers" light>Life at BOOM!</TextLink>
+              <TextLink href="/careers" light>
+                Life at BOOM!
+              </TextLink>
             </div>
           </div>
           {page.image && (
-            <div className="people-band__photo">
-              <Image src={page.image.src} alt={page.image.alt} width={1000} height={750} sizes="(min-width: 64rem) 46vw, 92vw" className="h-full w-full object-cover" />
+            <div className="people-band__photo ring-1 ring-white/15 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.8)]">
+              <Image
+                src={page.image.src}
+                alt={page.image.alt}
+                width={1000}
+                height={750}
+                sizes="(min-width: 64rem) 46vw, 92vw"
+                className="h-full w-full object-cover"
+              />
             </div>
           )}
         </div>
       </section>
 
+      {/* Latest Insight */}
       {latest && (
-        <section className="wrap section-pad">
-          <EditableSectionHead page={page} id="insights" defaults={pageSections.home.insights} action={<TextLink href="/insights">All insights</TextLink>} />
+        <section data-surface="paper" className="wrap section-pad">
+          <EditableSectionHead
+            page={page}
+            id="insights"
+            defaults={pageSections.home.insights}
+            action={<TextLink href="/insights">All insights</TextLink>}
+          />
           <InsightFeature article={latest} />
         </section>
       )}
