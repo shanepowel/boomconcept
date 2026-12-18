@@ -53,23 +53,13 @@ export function SiteFooter({ settings, showAnalyticsSettings }: { settings: Site
 
       {/* One strip for the company details, legal links and copyright. */}
       <div className="wrap">
-        <div className="space-y-1 border-t border-white/10 pt-6 pb-4 text-[13px] leading-relaxed">
-          <address className="footer-facts not-italic">
-            <span className="font-semibold text-white">{settings.name} Limited</span>
-            <span>Registered in England and Wales, no. {settings.companyNumber}</span>
-            <span>VAT no. {settings.vatNumber}</span>
-            <span>{settings.registeredOffice}</span>
-          </address>
-          <address className="footer-facts not-italic">
-            <span className="font-semibold text-white">{settings.danishEntity.name}</span>
-            <span>CVR {settings.danishEntity.cvr}</span>
-            <span>Copenhagen, Denmark</span>
-          </address>
-        </div>
-        {/* Copyright on the left margin, legal links straight after it. */}
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-1 pb-6 text-[13px]">
-          <p className="font-mono text-xs text-white/60 max-lg:py-2">
-            © {new Date().getFullYear()} {settings.name}. All rights reserved.
+        {/* One line: copyright and where the companies are registered, then the legal links. Full details live in the terms. */}
+        <div className="flex flex-col gap-y-2 border-t border-white/10 py-5 text-[13px] lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-8">
+          <p className="text-xs leading-relaxed text-white/60">
+            © {new Date().getFullYear()} {settings.name}. Registered in England and Wales and in Denmark.{' '}
+            <Link href="/terms#company-details" className="whitespace-nowrap text-white/80 underline decoration-white/30 underline-offset-2 hover:text-white hover:decoration-magenta">
+              Company details
+            </Link>
           </p>
           <nav aria-label="Legal">
             <ul className="flex flex-wrap gap-x-5">

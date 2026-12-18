@@ -2,7 +2,8 @@ import Link from 'next/link'
 import { Card } from '@/components/ui/card'
 import { Eyebrow } from './blocks'
 
-export type LegalSection = { heading: string; body: React.ReactNode }
+/** `id` gives a section a stable anchor other pages can link to; otherwise it is numbered (s1, s2…). */
+export type LegalSection = { heading: string; body: React.ReactNode; id?: string }
 
 export function LegalPage({
   eyebrow,
@@ -32,7 +33,7 @@ export function LegalPage({
             <ol className="space-y-2 text-[15px]">
               {sections.map((s, i) => (
                 <li key={s.heading}>
-                  <a href={`#s${i + 1}`} className="flex items-baseline gap-2 py-1 font-medium text-ink/85 hover:text-magenta">
+                  <a href={`#${s.id ?? `s${i + 1}`}`} className="flex items-baseline gap-2 py-1 font-medium text-ink/85 hover:text-magenta">
                     <span className="font-mono text-xs text-magenta tabular-nums">
                       {String(i + 1).padStart(2, '0')}
                     </span>
@@ -58,7 +59,7 @@ export function LegalPage({
           <Card className="bg-warm p-6 text-[16px] text-ink">{intro}</Card>
           <ol className="mt-10 space-y-10">
             {sections.map((s, i) => (
-              <li key={s.heading} id={`s${i + 1}`} className="scroll-mt-28 border-t border-border pt-6">
+              <li key={s.heading} id={s.id ?? `s${i + 1}`} className="scroll-mt-28 border-t border-border pt-6">
                 <h2 className="font-display text-2xl font-bold text-ink">
                   <span className="mr-2 font-mono text-base text-magenta tabular-nums">
                     {String(i + 1).padStart(2, '0')}.

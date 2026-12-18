@@ -19,12 +19,23 @@ export default async function TermsPage() {
       sections={[
         {
           heading: 'Who we are',
+          id: 'company-details',
           body: (
             <>
-              <p>
-                This site is run by {s.name} Limited, registered in England and Wales under company number {s.companyNumber}, VAT number {s.vatNumber}. Our registered office is{' '}
-                {s.registeredOffice}.
-              </p>
+              <p>This site is run by {s.name} Limited. BOOM! also trades in Denmark through {s.danishEntity.name}.</p>
+              <dl className="grid gap-4 rounded-lg border border-border p-5 text-[15px] sm:grid-cols-2">
+                <div>
+                  <dt className="font-bold text-ink">{s.name} Limited</dt>
+                  <dd>Registered in England and Wales, company no. {s.companyNumber}</dd>
+                  <dd>VAT no. {s.vatNumber}</dd>
+                  <dd>Registered office: {s.registeredOffice}</dd>
+                </div>
+                <div>
+                  <dt className="font-bold text-ink">{s.danishEntity.name}</dt>
+                  <dd>Registered in Denmark, CVR {s.danishEntity.cvr}</dd>
+                  <dd>Copenhagen, Denmark</dd>
+                </div>
+              </dl>
               <p>We work within the ABPI Code of Practice.</p>
               <p>
                 To contact us about these terms, email <a href="mailto:cory@boom-cc.com" className="font-bold text-ink link-underline">cory@boom-cc.com</a> or{' '}
