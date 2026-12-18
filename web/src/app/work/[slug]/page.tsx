@@ -222,7 +222,6 @@ export default async function CaseStudyPage({ params }: Props) {
       )}
 
       <CtaBand
-        hue="work"
         title="Working on something similar?"
         body="Tell us about the challenge and where you need support."
       />

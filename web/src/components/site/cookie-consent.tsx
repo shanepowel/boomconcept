@@ -72,18 +72,17 @@ export function CookieBanner() {
     <section
       role="region"
       aria-label="Analytics choices"
-      className="cookie-banner fixed inset-x-3 bottom-3 z-50 sm:inset-x-auto sm:right-5 sm:bottom-5 sm:max-w-[400px]"
+      className="cookie-banner fixed inset-x-3 bottom-3 z-50 text-white sm:inset-x-auto sm:right-5 sm:bottom-5 sm:max-w-[340px]"
     >
-      <span aria-hidden className="cookie-banner__spark" />
-      <h2 className="text-lg font-semibold text-white">Help us improve the site?</h2>
-      <p className="mt-2 text-[15px] leading-relaxed text-white/80">
-        We use Vercel Web Analytics to count visits if you opt in. The analytics service does not set cookies. {choice && <>You currently have analytics {choice === 'accepted' ? 'on' : 'off'}.</>}
+      <h2 className="text-[15px] font-semibold text-white">Help us improve the site?</h2>
+      <p className="mt-1 text-sm leading-snug text-white/80">
+        Cookie-free visit counts, only if you opt in. {choice && <>Analytics is {choice === 'accepted' ? 'on' : 'off'}. </>}
+        <Link href="/cookies" className="link-underline whitespace-nowrap text-white hover:text-white">Cookie policy</Link>
       </p>
-      <div className="mt-4 grid grid-cols-2 gap-2">
-        <Button type="button" variant="magenta" size="lg" className="h-11" onClick={() => decide('accepted')}>Allow analytics</Button>
-        <Button type="button" variant="outlineBrand" size="lg" className="h-11 border-white/50 text-white hover:bg-white hover:text-ink" onClick={() => decide('rejected')}>Keep off</Button>
+      <div className="mt-3 flex gap-2">
+        <Button type="button" variant="magenta" size="sm" className="h-10 flex-1" onClick={() => decide('accepted')}>Allow</Button>
+        <Button type="button" variant="outlineBrand" size="sm" className="h-10 flex-1 border-white/50 text-white hover:bg-white hover:text-ink" onClick={() => decide('rejected')}>No thanks</Button>
       </div>
-      <Link href="/cookies" className="mt-3 inline-block text-sm text-white/80 link-underline hover:text-white">Read the cookie policy</Link>
     </section>
   )
 }

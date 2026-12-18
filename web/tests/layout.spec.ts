@@ -38,7 +38,8 @@ for (const route of routes) {
       await page.addStyleTag({
         content: '* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } p { margin-bottom: 2em !important; }',
       })
-      const scroll = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+      // Let the browser lay the page out again with the new spacing before measuring.
+      const scroll = await page.evaluate(() => new Promise<number>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(document.documentElement.scrollWidth - document.documentElement.clientWidth)))))
       expect(scroll, 'Page scrolls sideways once text spacing is increased').toBeLessThanOrEqual(0)
     })
 

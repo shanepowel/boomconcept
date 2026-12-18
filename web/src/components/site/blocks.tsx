@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import type { PageCopy, Stat } from '@/content/types'
 import type { SectionCopy } from '@/content/page-sections'
 import { cn } from '@/lib/utils'
-import { PageBurst, SparkEdge, type Hue } from './page-burst'
+import { PageBurst, type Hue } from './page-burst'
 
 export function Eyebrow({ children, tone = 'magenta', className }: { children: React.ReactNode; tone?: 'magenta' | 'light'; className?: string }) {
   return (
@@ -184,11 +184,10 @@ export function Stats({ stats, dark }: { stats: Stat[]; dark?: boolean }) {
   )
 }
 
-export function CtaBand({ title, body, href = '/contact', label = 'Contact us', hue = 'brand' }: { title: string; body: string; href?: string; label?: string; hue?: Hue }) {
+export function CtaBand({ title, body, href = '/contact', label = 'Contact us' }: { title: string; body: string; href?: string; label?: string }) {
   return (
     <section data-surface="night" className="surface-grain relative isolate overflow-hidden border-t border-white/10 bg-night text-white">
-      <SparkEdge hue={hue} seed={title} />
-      <div className="wrap grid items-center gap-x-16 gap-y-6 py-[clamp(64px,8vw,112px)] md:grid-cols-[7fr_5fr]">
+      <div className="wrap grid items-center gap-x-16 gap-y-6 py-[clamp(48px,6vw,88px)] md:grid-cols-[7fr_5fr]">
         <div>
           <p className="mb-3 font-mono text-xs font-semibold tracking-[0.18em] text-magenta-soft uppercase">
             Ready when you are

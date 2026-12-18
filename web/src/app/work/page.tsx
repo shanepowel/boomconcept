@@ -143,7 +143,6 @@ export default async function WorkPage() {
         </div>
       </section>
       <CtaBand
-        hue="work"
         title={sectionCopy(page, 'work', 'workCta').title}
         body={sectionCopy(page, 'work', 'workCta').intro ?? ''}
       />

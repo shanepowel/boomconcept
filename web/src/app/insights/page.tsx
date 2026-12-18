@@ -297,7 +297,6 @@ export default async function InsightsPage({
       </section>
 
       <CtaBand
-        hue="insights"
         title="Working on a complex scientific or brand story?"
         body="Bring us the draft, the data or the brief—we’ll help you shape a line that holds up in review."
       />

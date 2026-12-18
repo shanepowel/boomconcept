@@ -150,7 +150,6 @@ export default function SustainabilityPage() {
       </section>
 
       <CtaBand
-        hue="sustainability"
         title="Need this for a supplier review?"
         body="We can share our policies, certifications and reporting with your procurement team."
         href="/contact?topic=procurement"

@@ -214,7 +214,6 @@ export default async function TherapyAreasPage({
       </section>
 
       <CtaBand
-        hue="therapy"
         title={sectionCopy(page, 'therapyAreas', 'therapyCta').title}
         body={sectionCopy(page, 'therapyAreas', 'therapyCta').intro ?? ''}
       />

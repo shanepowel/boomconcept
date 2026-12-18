@@ -451,7 +451,6 @@ export default async function ServicesPage() {
       </section>
 
       <CtaBand
-        hue="services"
         title={sectionCopy(page, 'services', 'servicesCta').title}
         body={sectionCopy(page, 'services', 'servicesCta').intro ?? ''}
       />

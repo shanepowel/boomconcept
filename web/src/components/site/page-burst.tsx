@@ -114,35 +114,3 @@ export function PageBurst({ map = [], hue = 'brand', seed, className }: { map?: 
     </svg>
   )
 }
-
-/** A quieter echo of the page's spark for the closing band: rays leaning in from the edge. */
-export function SparkEdge({ hue = 'brand', seed }: { hue?: Hue; seed: string }) {
-  const rand = random(hash(`${seed}-edge`))
-  const colours = HUES[hue]
-  const cx = 1180
-  const cy = 300
-  const rays = Array.from({ length: 22 }, (_, i) => {
-    const angle = Math.PI * 0.5 + (i / 21) * Math.PI + (rand() - 0.5) * 0.08
-    const length = 120 + Math.pow(rand(), 1.3) * 420
-    return { angle, length, colour: colours[i % colours.length], width: 1.5 + rand() * 2, dots: 1 + Math.floor(rand() * 3) }
-  })
-  return (
-    <svg viewBox="0 0 1200 600" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false" className="spark-edge">
-      {rays.map((r, i) => {
-        const cos = Math.cos(r.angle)
-        const sin = Math.sin(r.angle)
-        return (
-          <g key={i}>
-            <line x1={cx + cos * 40} y1={cy + sin * 40} x2={cx + cos * r.length} y2={cy + sin * r.length} stroke={r.colour} strokeWidth={r.width} strokeLinecap="round" />
-            {Array.from({ length: r.dots }, (_, j) => {
-              const d = 60 + ((r.length - 60) * (j + 1)) / (r.dots + 0.4)
-              return <circle key={j} cx={cx + cos * d} cy={cy + sin * d} r={j === r.dots - 1 ? 4 : 2.6} fill={r.colour} />
-            })}
-          </g>
-        )
-      })}
-      <circle cx={cx} cy={cy} r="18" fill={colours[0]} />
-      <circle cx={cx} cy={cy} r="7" fill="#fff" />
-    </svg>
-  )
-}

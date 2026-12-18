@@ -179,7 +179,8 @@
   opacity: 0.038;
   mix-blend-mode: overlay;
 }
-:where(.surface-grain) > :not(.fixed):not(.absolute):not(.sticky) {
+/* Zero specificity, so a component's own position rule always wins. */
+:where(.surface-grain > :not(.fixed, .absolute, .sticky)) {
   position: relative;
   z-index: 1;
 }
@@ -549,11 +550,6 @@ li:hover > .value-word::before { opacity: 0.55; transform: scale(1.05); }
 @keyframes burst-fade { to { opacity: 1; } }
 @keyframes burst-core { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
-.spark-edge {
-  position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0.78;
-  mask-image: linear-gradient(to left, #000 4%, transparent 28%);
-}
-@media (max-width: 47.99rem) { .spark-edge { opacity: 0.45; mask-image: linear-gradient(to left, #000 2%, transparent 22%); } }
 
 /* Careers: culture mosaic and the rider */
 .culture-mosaic {
@@ -602,23 +598,9 @@ li:hover > .value-word::before { opacity: 0.55; transform: scale(1.05); }
   overflow: hidden;
   border-radius: 1rem;
   background: var(--night);
-  padding: 1.25rem 1.25rem 1rem;
-  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(255 255 255 / 0.08);
+  padding: 1rem;
+  box-shadow: 0 16px 40px -16px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(255 255 255 / 0.08);
 }
-.cookie-banner__spark {
-  position: absolute;
-  top: -40px;
-  right: -40px;
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
-  background:
-    radial-gradient(closest-side at 40% 40%, rgba(255, 95, 174, 0.7), transparent),
-    radial-gradient(closest-side at 65% 60%, rgba(95, 208, 245, 0.5), transparent);
-  filter: blur(18px);
-  pointer-events: none;
-}
-.cookie-banner > :not(.cookie-banner__spark) { position: relative; }
 @media (prefers-reduced-motion: no-preference) {
   .cookie-banner { animation: cookie-in 0.45s cubic-bezier(0.2, 0.9, 0.2, 1) both; }
 }
