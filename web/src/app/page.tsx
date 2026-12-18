@@ -216,7 +216,7 @@ export default async function HomePage() {
             defaults={pageSections.home.services}
             action={<TextLink href="/services">All services</TextLink>}
           />
-          <ul className="grid gap-6 md:grid-cols-3">
+          <ul className="grid gap-6 lg:grid-cols-3">
             {disciplines.map((discipline, i) => (
               <li key={discipline.id}>
                 <DisciplineCard

@@ -20,6 +20,7 @@ const nextConfig: NextConfig = {
       { source: '/contact-1', destination: '/contact', permanent: true },
       { source: '/terms-1', destination: '/terms', permanent: true },
       { source: '/privacy-policy-1', destination: '/privacy', permanent: true },
+      { source: '/design-system', destination: '/press', permanent: true },
     ]
   },
   /* config options here */

@@ -145,11 +145,11 @@ export function DisciplineCard({
   const target = href ?? `/services#${id}`
 
   return (
-    <Link href={target} className="group block h-full rounded-2xl focus-visible:outline-none">
+    <Link href={target} className="group block h-full min-w-0 rounded-2xl focus-visible:outline-none">
       <Card
         variant="elevated"
         className={cn(
-          'relative h-full justify-between overflow-hidden p-0 transition-all duration-300 group-focus-visible:ring-3 group-focus-visible:ring-ring',
+          'relative h-full min-w-0 justify-between overflow-hidden p-0 transition-all duration-300 group-focus-visible:ring-3 group-focus-visible:ring-ring',
           theme.borderHover,
         )}
       >
@@ -165,7 +165,7 @@ export function DisciplineCard({
             </Badge>
             <span aria-hidden className={cn(theme.dotClass, 'size-6 transition-transform duration-300 motion-safe:group-hover:scale-110')} />
           </div>
-          <CardTitle className="mt-4 font-display text-[clamp(1.9rem,3vw,2.65rem)] leading-[0.96] font-extrabold tracking-[-0.04em] text-card-foreground transition-colors group-hover:text-magenta-dark in-data-[surface=night]:group-hover:text-magenta-soft">
+          <CardTitle className="mt-4 font-display text-[clamp(1.75rem,2.6vw,2.5rem)] leading-[0.96] [overflow-wrap:anywhere] hyphens-auto font-extrabold tracking-[-0.04em] text-card-foreground transition-colors group-hover:text-magenta-dark in-data-[surface=night]:group-hover:text-magenta-soft">
             {name}
           </CardTitle>
         </CardHeader>
@@ -174,7 +174,7 @@ export function DisciplineCard({
           <ul className="flex flex-wrap gap-1.5 pt-2">
             {services.map((service) => (
               <li key={service}>
-                <Badge variant="outline" className="bg-muted/55 font-medium text-foreground/90">
+                <Badge variant="outline" className="h-auto max-w-full justify-start bg-muted/55 text-left font-medium whitespace-normal text-foreground/90">
                   {service}
                 </Badge>
               </li>
@@ -182,11 +182,11 @@ export function DisciplineCard({
           </ul>
         </CardContent>
 
-        <CardFooter className="justify-between bg-muted/35 px-6 py-4 text-sm font-bold text-card-foreground md:px-7">
+        <CardFooter className="justify-between gap-3 bg-muted/35 px-6 py-4 text-sm font-bold text-card-foreground md:px-7">
           <span>Explore {name.toLowerCase()}</span>
           <ArrowRight
             aria-hidden
-            className="size-4 text-magenta transition-transform duration-200 motion-safe:group-hover:translate-x-1"
+            className="size-4 shrink-0 text-magenta transition-transform duration-200 motion-safe:group-hover:translate-x-1"
           />
         </CardFooter>
       </Card>

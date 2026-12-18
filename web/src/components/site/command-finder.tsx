@@ -41,7 +41,7 @@ const quickRoutes = [
   { label: 'Explore services & Veeva', sublabel: 'Insights, Strategy, Communications & PromoMats', href: '/services', shortcut: 'Services', icon: Layers },
   { label: 'Search 70+ therapy areas', sublabel: 'Interactive condition & specialism starburst', href: '/therapy-areas', shortcut: 'Directory', icon: Stethoscope },
   { label: 'Careers & The Rider', sublabel: '#23 UK Best Workplaces™ 2026', href: '/careers', shortcut: 'Careers', icon: Compass },
-  { label: 'BOOM! Design System', sublabel: 'Tokens, surfaces, typography & shadcn primitives', href: '/design-system', shortcut: 'System', icon: FileText },
+  { label: 'Press', sublabel: 'Boilerplate, key facts, logos, colours and media contact', href: '/press', shortcut: 'Press', icon: FileText },
 ]
 
 export function CommandFinder({
