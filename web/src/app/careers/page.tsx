@@ -59,6 +59,7 @@ export default async function CareersPage() {
             alt={page.image.alt}
             fill
             preload
+            fetchPriority="high"
             sizes="100vw"
             className="-z-20 object-cover object-[center_45%]"
           />

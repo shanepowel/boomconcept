@@ -17,7 +17,7 @@ export function SiteFooter({ settings, showAnalyticsSettings }: { settings: Site
       <div className="wrap grid gap-12 pt-16 pb-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
         <div className="min-w-0">
           <Link href="/" className="inline-block rounded-sm" aria-label="BOOM! Healthcare Communications home">
-            <Image src="/images/boom-logo-reversed.png" alt="" width={640} height={338} className="h-auto w-[138px]" />
+            <Image src="/images/boom-logo-reversed.png" alt="" width={138} height={73} className="h-auto w-[138px]" />
           </Link>
           <p className="mt-5 max-w-sm leading-relaxed text-white/80">
             Independent healthcare communications for pharma, biotech and medtech.

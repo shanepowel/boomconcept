@@ -136,10 +136,11 @@ export default async function PressPage() {
       >
         <div
           aria-hidden
-          className="pointer-events-none absolute -top-40 right-[-10%] size-[min(540px,120vw)] rounded-full opacity-35 blur-3xl"
+          className="pointer-events-none absolute -top-56 right-[-18%] size-[min(760px,150vw)] opacity-35"
           style={{
+            // A soft radial gradient instead of a CSS blur filter: same glow, far cheaper to paint.
             background:
-              'radial-gradient(circle, rgba(255,45,149,0.55) 0%, rgba(122,47,181,0.35) 48%, transparent 72%)',
+              'radial-gradient(circle closest-side, rgba(255,45,149,0.5) 0%, rgba(122,47,181,0.3) 45%, rgba(122,47,181,0.1) 70%, transparent 100%)',
           }}
         />
         <div className="wrap py-[clamp(56px,8vw,108px)]">
@@ -215,7 +216,7 @@ export default async function PressPage() {
           <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
             {awards.map((award) => (
               <li key={award.src} className="flex min-w-0 flex-col items-center gap-3 rounded-2xl bg-card p-4 text-center ring-1 ring-border">
-                <Image src={award.src} alt={award.alt} width={160} height={160} className="h-24 w-auto object-contain" />
+                <Image src={award.src} alt={award.alt} width={96} height={96} className="h-24 w-auto object-contain" />
                 <p className="text-xs leading-snug text-muted-foreground">
                   {award.rank && <strong className="block font-display text-base text-foreground">{award.rank}</strong>}
                   {award.label}
@@ -357,7 +358,7 @@ export default async function PressPage() {
               <li key={logo.file} className="min-w-0">
                 <Card className="h-full p-0">
                   <div data-surface={logo.surface} className={`grid place-items-center border-b border-border px-6 py-12 ${logo.bg}`}>
-                    <Image src={logo.file} alt={`BOOM! Healthcare Communications logo, ${logo.label.toLowerCase()}`} width={640} height={338} className="h-auto w-[min(240px,70%)]" />
+                    <Image src={logo.file} alt={`BOOM! Healthcare Communications logo, ${logo.label.toLowerCase()}`} width={240} height={127} className="h-auto w-[min(240px,70%)]" />
                   </div>
                   <CardContent className="flex flex-wrap items-center justify-between gap-3 p-5">
                     <div>

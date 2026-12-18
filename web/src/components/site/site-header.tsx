@@ -57,16 +57,16 @@ export function SiteHeader({
           <Image
             src="/images/boom-logo.png"
             alt="BOOM! Healthcare Communications"
-            width={640}
-            height={338}
+            width={126}
+            height={67}
             priority
             className="site-header__logo-dark h-auto w-[114px] sm:w-[126px]"
           />
           <Image
             src="/images/boom-logo-reversed.png"
             alt="BOOM! Healthcare Communications"
-            width={640}
-            height={338}
+            width={126}
+            height={67}
             priority
             className="site-header__logo-light h-auto w-[114px] sm:w-[126px]"
           />
@@ -127,8 +127,8 @@ export function SiteHeader({
                 <Image
                   src="/images/boom-logo-reversed.png"
                   alt="BOOM! Healthcare Communications"
-                  width={640}
-                  height={338}
+                  width={116}
+                  height={61}
                   className="h-auto w-[116px]"
                 />
                 <p className="mt-2 font-mono text-[11px] tracking-[0.16em] text-magenta-soft uppercase">

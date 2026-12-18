@@ -54,7 +54,7 @@ export function AwardsWall({ certification, badges, source }: { certification: A
         <li key={award.src} data-index={i} className={cn('awards-wall__item', i === 0 && 'awards-wall__item--cert', centred === i && 'is-centred')}>
           <a href={source} className="awards-wall__link">
             <span className="awards-wall__badge">
-              <Image src={award.src} alt={award.alt} width={i === 0 ? 400 : 554} height={i === 0 ? 682 : 554} sizes="(min-width: 64rem) 180px, 44vw" className="h-full w-auto" />
+              <Image src={award.src} alt={award.alt} width={i === 0 ? 400 : 554} height={i === 0 ? 682 : 554} sizes="(min-width: 64rem) 180px, 44vw" className="h-full w-auto max-w-full object-contain" />
             </span>
             <span className="awards-wall__caption">
               {award.rank && <strong>{award.rank}</strong>}

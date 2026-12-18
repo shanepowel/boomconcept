@@ -165,13 +165,17 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: var(--grain-svg);
-  background-size: 180px 180px;
+  /* Drawn as a mask over a flat fill rather than as a background image, so browsers and
+     Lighthouse never mistake the texture for the page's main image (LCP). */
+  background-color: #000;
+  -webkit-mask: var(--grain-svg) 0 0 / 180px 180px repeat;
+  mask: var(--grain-svg) 0 0 / 180px 180px repeat;
   opacity: 0.026;
   mix-blend-mode: multiply;
 }
 [data-surface="night"].surface-grain::after,
 [data-surface="stage"].surface-grain::after {
+  background-color: #fff;
   opacity: 0.038;
   mix-blend-mode: overlay;
 }
