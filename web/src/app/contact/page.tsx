@@ -26,6 +26,7 @@ export default async function ContactPage({
     stage?: string | string[]
     lineup?: string | string[]
     specialism?: string | string[]
+    service?: string | string[]
   }>
 }) {
   const [page, settings, team, params] = await Promise.all([

@@ -33,7 +33,7 @@ function CommandDialog({
   description = "Search therapy areas, work, services, insights, or people",
   children,
   className,
-  showCloseButton = false,
+  showCloseButton = true,
   ...props
 }: React.ComponentProps<typeof Dialog> & {
   title?: string
@@ -51,7 +51,7 @@ function CommandDialog({
         data-surface="night"
         showCloseButton={showCloseButton}
         className={cn(
-          "top-[14%] translate-y-0 overflow-hidden border-white/15 bg-night-2 p-0 text-white shadow-[0_32px_90px_-20px_rgba(0,0,0,0.8)] sm:max-w-xl",
+          "top-3 translate-y-0 overflow-hidden border-white/15 bg-night-2 p-0 text-white shadow-[0_32px_90px_-20px_rgba(0,0,0,0.85)] sm:top-[12%] sm:max-w-xl",
           className,
         )}
       >
@@ -70,7 +70,7 @@ function CommandInput({
   return (
     <div
       data-slot="command-input-wrapper"
-      className="flex h-13 items-center gap-3 border-b border-border px-4"
+      className="flex h-15 items-center gap-3 border-b border-border pr-14 pl-4"
     >
       <SearchIcon className="size-4 shrink-0 text-magenta-soft opacity-90" />
       <CommandPrimitive.Input
@@ -93,7 +93,7 @@ function CommandList({
     <CommandPrimitive.List
       data-slot="command-list"
       className={cn(
-        "max-h-[min(62vh,420px)] scroll-py-2 overflow-x-hidden overflow-y-auto p-2",
+        "max-h-[min(54dvh,400px)] scroll-py-2 overflow-x-hidden overflow-y-auto p-2",
         className,
       )}
       {...props}

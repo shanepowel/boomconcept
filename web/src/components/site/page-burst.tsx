@@ -52,9 +52,9 @@ export function PageBurst({ map = [], hue = 'brand', seed, className }: { map?: 
     const angle = rays.length > 1 ? -spread / 2 + (spread * i) / (rays.length - 1) : -0.18
     const cos = Math.cos(angle)
     const sin = Math.sin(angle)
-    // Keep every label inside the frame at the largest (phone) label size.
-    const room = (W - 18 - 14 - ray.label.length * 13.6 - CX) / cos
-    const length = Math.max(96, Math.min(168 + rand() * 46 - Math.abs(angle) * 18, room))
+    // Keep every label comfortably inside the 640px frame on both mobile and desktop.
+    const room = (W - 24 - 16 - ray.label.length * 10.2 - CX) / Math.max(0.35, cos)
+    const length = Math.max(82, Math.min(162 + rand() * 38 - Math.abs(angle) * 18, room))
     const x = CX + cos * length
     const y = CY + sin * length
     return { ...ray, cos, sin, length, x, y, colour: colours[i % colours.length] }

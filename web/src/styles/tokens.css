@@ -155,25 +155,18 @@
   --ring: var(--magenta-soft);
 }
 
-/* Ensure headings & body copy automatically respect dark/stage surface scope */
-[data-surface="night"],
-[data-surface="stage"] {
-  background-color: var(--background);
-  color: var(--muted-foreground);
-}
+/* Default surface colors live in @layer base so nearest [data-surface] wins
+   via CSS variable inheritance AND @layer utilities (text-white, bg-night-2, etc.) always win. */
+@layer base {
+  [data-surface="night"],
+  [data-surface="stage"] {
+    background-color: var(--background);
+    color: var(--muted-foreground);
+  }
 
-[data-surface="night"] :is(h1, h2, h3, h4),
-[data-surface="stage"] :is(h1, h2, h3, h4) {
-  color: var(--foreground);
-}
-
-[data-surface="warm"],
-[data-surface="paper"] {
-  background-color: var(--background);
-  color: var(--body);
-}
-
-[data-surface="warm"] :is(h1, h2, h3, h4),
-[data-surface="paper"] :is(h1, h2, h3, h4) {
-  color: var(--ink);
+  [data-surface="warm"],
+  [data-surface="paper"] {
+    background-color: var(--background);
+    color: var(--body);
+  }
 }

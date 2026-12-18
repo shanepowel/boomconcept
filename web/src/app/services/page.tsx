@@ -1,16 +1,55 @@
-import { BrandMoments } from '@/components/site/brand-moments'
-import { pageSections, sectionCopy } from '@/content/page-sections'
+import { stegaClean } from '@sanity/client/stega'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowRight, CheckCircle2 } from 'lucide-react'
+import { ArrowRight, CheckCircle2, FileCheck2, Layers, ShieldCheck, Sparkles } from 'lucide-react'
 import { CatalogueLabel } from '@/components/ds'
-import { CtaBand, Eyebrow, PageHero, EditableSectionHead, SectionHead, TextLink, Tags } from '@/components/site/blocks'
+import { BrandMoments } from '@/components/site/brand-moments'
+import { CtaBand, EditableSectionHead, Eyebrow, PageHero, SectionHead, TextLink } from '@/components/site/blocks'
+import { DisciplineSystemStrip, DisciplineVisual } from '@/components/site/discipline-visuals'
 import { SubNav } from '@/components/site/sub-nav'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { pageSections, sectionCopy } from '@/content/page-sections'
+import {
+  capabilities as defaultCapabilities,
+  disciplines as defaultDisciplines,
+  getBrandMoments,
+  getCaseStudies,
+  getPage,
+  getSettings,
+  processSteps as defaultProcessSteps,
+} from '@/lib/data'
 import { disciplineAccents } from '@/lib/design-tokens'
-import { capabilities as defaultCapabilities, disciplines as defaultDisciplines, getBrandMoments, getCaseStudies, getPage, getSettings, processSteps as defaultProcessSteps } from '@/lib/data'
+import { cn } from '@/lib/utils'
+
+const VEEVA_CHANNELS = [
+  {
+    name: 'PromoMats',
+    code: 'MLR · REVIEW',
+    detail: 'Referenced, annotated packs prepared cleanly for first-pass medical, legal and regulatory sign-off.',
+  },
+  {
+    name: 'CLM',
+    code: 'IN-CALL · IVA',
+    detail: 'Modular interactive visual aids designed for fast field navigation and key-message tracking.',
+  },
+  {
+    name: 'Approved Email',
+    code: 'REP-TRIGGERED',
+    detail: 'Compliant modular email templates and fragments tested across clinical desktop and mobile clients.',
+  },
+  {
+    name: 'Engage Meeting',
+    code: 'REMOTE · HCP',
+    detail: 'Structured remote detailing decks built to hold specialist attention on screen.',
+  },
+  {
+    name: 'Engage for Portals',
+    code: 'SELF-SERVE · HUB',
+    detail: 'Always-on scientific and brand hubs packaged cleanly for Veeva portal publishing.',
+  },
+] as const
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage('services', { stega: false })
@@ -32,7 +71,8 @@ export default async function ServicesPage() {
   } = page.servicesCopy ?? {}
 
   const sections = [
-    ...disciplines.map((d) => ({ id: d.id, label: d.name })),
+    ...disciplines.map((d) => ({ id: stegaClean(d.id), label: d.name })),
+    { id: 'veeva', label: 'Veeva' },
     { id: 'moments', label: 'When to call us' },
     { id: 'how-we-work', label: 'How we work' },
     { id: 'procurement', label: 'Procurement' },
@@ -42,73 +82,167 @@ export default async function ServicesPage() {
     <>
       <PageHero copy={page} map={sections} hue="services">
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
-          <TextLink href="#insights">Explore our services</TextLink>
+          <TextLink href={`#${encodeURIComponent(stegaClean(disciplines[0]?.id ?? 'insights'))}`}>
+            Explore our disciplines
+          </TextLink>
           <TextLink href="/therapy-areas">Find your therapy area</TextLink>
         </div>
       </PageHero>
       <SubNav items={sections} />
 
-      {/* Disciplines */}
+      {/* Connected 3-Discipline Operating System Overview */}
+      <DisciplineSystemStrip disciplines={disciplines} />
+
+      {/* Disciplines Deep-Dive */}
       {disciplines.map((d, i) => {
-        const theme = disciplineAccents[d.id] ?? disciplineAccents.insights
+        const cleanId = stegaClean(d.id)
+        const cleanName = stegaClean(d.name)
+        const fallbackKeys = ['insights', 'strategy', 'communications'] as const
+        const theme =
+          disciplineAccents[cleanId] ??
+          disciplineAccents[fallbackKeys[i % fallbackKeys.length]] ??
+          disciplineAccents.insights
         const warm = i % 2 === 1
+
+        const questionBorder = {
+          magenta: 'border-l-magenta',
+          violet: 'border-l-violet',
+          cyan: 'border-l-cyan-brand',
+        }[theme.accent]
+
         return (
           <section
-            key={d.id}
-            id={d.id}
+            key={cleanId || i}
+            id={cleanId}
             data-surface={warm ? 'warm' : 'paper'}
-            className={`lg:scroll-mt-14 ${warm ? 'surface-grain bg-warm' : ''}`}
+            className={cn('scroll-mt-28 border-b border-border/60 lg:scroll-mt-16', warm && 'surface-grain bg-warm')}
           >
-            <div className="wrap section-pad section-split">
-              <div>
-                <div className="mb-4 flex items-center gap-3">
-                  <span aria-hidden className={theme.dotClass} />
-                  <Badge variant={theme.badgeVariant} className="font-mono uppercase">
-                    {theme.code}
-                  </Badge>
+            <div className="wrap section-pad grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-14">
+              {/* Left Column: Architectural Identity + Schematic */}
+              <div className="lg:sticky lg:top-24">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <span aria-hidden className={theme.dotClass} />
+                    <Badge variant={theme.badgeVariant} className="font-mono uppercase">
+                      {theme.code}
+                    </Badge>
+                  </div>
+                  <span
+                    aria-hidden
+                    className={cn(
+                      'font-display text-4xl leading-none font-extrabold tracking-tighter opacity-25 sm:text-5xl',
+                      theme.numberColor,
+                    )}
+                  >
+                    0{i + 1}
+                  </span>
                 </div>
-                <h2 className="mt-2 font-display text-[clamp(2.5rem,5vw,4.2rem)] leading-none font-extrabold tracking-[-0.045em] text-ink">
+
+                <h2 className="mt-3 font-display text-[clamp(2.35rem,5vw,4.1rem)] leading-[0.96] font-extrabold tracking-[-0.045em] text-ink">
                   {d.name}
                 </h2>
-                <p className="mt-5 text-xl leading-snug font-medium text-ink">{d.heading}</p>
+                <p className="mt-4 text-lg leading-snug font-semibold text-ink sm:text-xl">
+                  {d.heading}
+                </p>
+
+                <DisciplineVisual id={cleanId} index={i} className="mt-6" />
               </div>
-              <div>
-                <p className="text-lg leading-relaxed">{d.body}</p>
-                <h3 className="mt-8 font-mono text-xs font-bold tracking-[0.16em] text-ink uppercase">
-                  The questions we answer
-                </h3>
-                <ul className="mt-3">
-                  {d.questions.map((q) => (
-                    <li
-                      key={q}
-                      className="relative border-b border-border py-3.5 pl-7 text-ink before:absolute before:top-[1.45rem] before:left-0 before:h-0.5 before:w-4 before:bg-magenta"
+
+              {/* Right Column: Narrative, Diagnostic Questions & Deliverables */}
+              <div className="min-w-0">
+                <p className="text-lg leading-relaxed text-body sm:text-xl sm:leading-relaxed">
+                  {d.body}
+                </p>
+
+                {/* Diagnostic Questions */}
+                <div className="mt-9">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-mono text-xs font-bold tracking-[0.16em] text-ink uppercase">
+                      The questions we answer
+                    </h3>
+                    <span className="font-mono text-[11px] text-muted-foreground">
+                      {d.questions.length} diagnostic prompts
+                    </span>
+                  </div>
+
+                  <ol className="mt-3.5 grid gap-2.5">
+                    {d.questions.map((q, qIdx) => (
+                      <li
+                        key={stegaClean(q) || qIdx}
+                        className={cn(
+                          'flex items-start gap-3.5 rounded-xl border border-border/80 border-l-4 bg-background/90 px-4 py-3.5 shadow-2xs',
+                          questionBorder,
+                        )}
+                      >
+                        <span className="mt-0.5 shrink-0 font-mono text-xs font-bold text-muted-foreground">
+                          Q.{String(qIdx + 1).padStart(2, '0')}
+                        </span>
+                        <span className="font-medium text-ink">{q}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+
+                {/* Capabilities & Deliverables Matrix */}
+                <div className="mt-9 rounded-2xl border border-border/80 bg-background/75 p-5 sm:p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="font-mono text-xs font-bold tracking-[0.16em] text-ink uppercase">
+                      Capabilities &amp; deliverables
+                    </h3>
+                    <span className="font-mono text-[11px] text-muted-foreground">
+                      {d.services.length} specialist outputs
+                    </span>
+                  </div>
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {d.services.map((service) => (
+                      <li key={stegaClean(service)}>
+                        <Badge
+                          variant="outline"
+                          className="rounded-full border-border bg-background px-3.5 py-1.5 text-xs font-semibold text-ink shadow-2xs"
+                        >
+                          {service}
+                        </Badge>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-4">
+                    <span className="text-xs text-muted-foreground">
+                      Senior-led from day one, with medical &amp; creative craft under one roof.
+                    </span>
+                    <Link
+                      href={`/contact?service=${encodeURIComponent(cleanName)}#form`}
+                      className="inline-flex items-center gap-1.5 text-sm font-bold text-magenta-dark transition-colors hover:text-magenta"
                     >
-                      {q}
-                    </li>
-                  ))}
-                </ul>
-                <h3 className="mt-8 font-mono text-xs font-bold tracking-[0.16em] text-ink uppercase">
-                  Capabilities & Deliverables
-                </h3>
-                <Tags items={d.services} />
+                      Discuss a {cleanName.toLowerCase()} brief
+                      <ArrowRight className="size-4" aria-hidden />
+                    </Link>
+                  </div>
+                </div>
               </div>
             </div>
           </section>
         )
       })}
 
+      {/* Lineup Cross-Link Band */}
       <section className="border-y border-magenta/15 bg-magenta-tint">
-        <div className="wrap grid items-center gap-x-12 gap-y-4 py-10 md:grid-cols-[1.1fr_1fr]">
-          <h2 className="font-display text-3xl font-bold text-pretty text-ink">
-            What would this look like on your brief?
-          </h2>
+        <div className="wrap grid items-center gap-x-12 gap-y-4 py-9 md:grid-cols-[1.15fr_1fr]">
           <div>
+            <p className="font-mono text-xs font-semibold tracking-[0.15em] text-magenta-dark uppercase">
+              SENIOR LINEUP · NO B-TEAM HANDOFF
+            </p>
+            <h2 className="mt-1.5 font-display text-2xl font-bold text-pretty text-ink sm:text-3xl">
+              What would this look like on your brief?
+            </h2>
+          </div>
+          <div className="md:justify-self-end">
             <TextLink href="/#lineup">See how we’d put a team together</TextLink>
           </div>
         </div>
       </section>
 
-      {/* Supporting capabilities */}
+      {/* Supporting Capabilities Bento */}
       <section data-surface="paper" className="wrap py-[clamp(56px,7vw,96px)]">
         <CatalogueLabel code="FULL STACK">Specialist Delivery</CatalogueLabel>
         <EditableSectionHead
@@ -117,47 +251,104 @@ export default async function ServicesPage() {
           defaults={pageSections.services.capabilities}
           className="mb-10"
         />
-        <ol className="liner-notes">
+        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {capabilities.map((c, i) => (
-            <li key={c.title}>
-              <span aria-hidden className="liner-notes__n">{String(i + 1).padStart(2, '0')}</span>
-              <h3 className="liner-notes__title">{c.title}</h3>
-              <p className="liner-notes__body">{c.body}</p>
+            <li key={stegaClean(c.title) || i} className="flex">
+              <Card
+                variant="elevated"
+                className="flex w-full flex-col justify-between gap-3 p-6 transition-colors hover:border-magenta/40"
+              >
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs font-bold tracking-[0.14em] text-magenta-dark">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <Layers className="size-4 text-muted-foreground/60" aria-hidden />
+                  </div>
+                  <h3 className="mt-3 font-display text-xl leading-snug font-bold text-ink">
+                    {c.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-body">{c.body}</p>
+                </div>
+              </Card>
             </li>
           ))}
         </ol>
       </section>
 
-      {/* Veeva */}
-      <section id="veeva" data-surface="night" className="surface-grain bg-night">
-        <div className="wrap section-pad grid items-center gap-10 md:grid-cols-[7fr_5fr]">
-          <div>
-            <CatalogueLabel code="CERTIFIED PARTNER" tone="light">
-              Veeva Ecosystem
-            </CatalogueLabel>
-            <SectionHead
-              tone="light"
-              className="mb-0"
-              title={sectionCopy(page, 'services', 'veeva').title}
-              intro={sectionCopy(page, 'services', 'veeva').intro}
-            />
+      {/* Veeva Certified Ecosystem Showcase */}
+      <section id="veeva" data-surface="night" className="surface-grain scroll-mt-28 bg-night lg:scroll-mt-16">
+        <div className="wrap section-pad">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-12">
+            <div>
+              <CatalogueLabel code="CERTIFIED PARTNER" tone="light">
+                Veeva Ecosystem
+              </CatalogueLabel>
+              <SectionHead
+                tone="light"
+                className="mb-6"
+                title={sectionCopy(page, 'services', 'veeva').title}
+                intro={sectionCopy(page, 'services', 'veeva').intro}
+              />
+
+              {/* Pipeline Flow Pill Strip */}
+              <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-5">
+                <p className="font-mono text-[11px] font-semibold tracking-[0.15em] text-magenta-soft uppercase">
+                  End-to-end certified workflow
+                </p>
+                <ol className="mt-4 grid gap-3 sm:grid-cols-3">
+                  {[
+                    { icon: Sparkles, step: '01', label: 'Modular Story & UX' },
+                    { icon: FileCheck2, step: '02', label: 'PromoMats MLR Pack' },
+                    { icon: ShieldCheck, step: '03', label: 'Vault Zip & QA Deploy' },
+                  ].map(({ icon: Icon, step, label }) => (
+                    <li
+                      key={step}
+                      className="rounded-xl border border-white/10 bg-night/70 p-3.5"
+                    >
+                      <div className="flex items-center justify-between text-magenta-soft">
+                        <span className="font-mono text-xs font-bold">{step}</span>
+                        <Icon className="size-4" aria-hidden />
+                      </div>
+                      <p className="mt-2 text-xs leading-snug font-semibold text-white">{label}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {VEEVA_CHANNELS.map((channel, idx) => (
+                <li
+                  key={channel.name}
+                  className={cn(
+                    'flex flex-col justify-between rounded-2xl border border-white/14 bg-white/[0.04] p-5 transition-colors hover:border-magenta-soft/45 hover:bg-white/[0.06]',
+                    idx === 0 && 'sm:col-span-2 border-magenta-soft/35 bg-magenta/10',
+                  )}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-magenta-soft uppercase">
+                        {channel.code}
+                      </span>
+                      <CheckCircle2 className="size-4 shrink-0 text-magenta-soft" aria-hidden />
+                    </div>
+                    <h3 className="mt-2 font-display text-xl font-bold text-white">
+                      Veeva {channel.name}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-white/75">
+                      {channel.detail}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="grid grid-cols-2 gap-3">
-            {['CLM', 'Approved Email', 'PromoMats', 'Engage Meeting', 'Engage for Portals'].map((c) => (
-              <li
-                key={c}
-                className="flex items-center gap-2.5 rounded-xl border border-white/14 bg-white/[0.04] px-4 py-3.5 font-semibold text-white"
-              >
-                <CheckCircle2 className="size-4 shrink-0 text-magenta-soft" aria-hidden />
-                <span>{c}</span>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
-      {/* Brand moments */}
-      <section id="moments" data-surface="paper" className="wrap section-pad lg:scroll-mt-14">
+      {/* Brand Moments Lifecycle Player */}
+      <section id="moments" data-surface="paper" className="wrap section-pad scroll-mt-28 lg:scroll-mt-16">
         <CatalogueLabel code="LIFECYCLE">Brand Moments</CatalogueLabel>
         <SectionHead
           title={sectionCopy(page, 'services', 'moments').title}
@@ -166,14 +357,14 @@ export default async function ServicesPage() {
         <BrandMoments moments={moments} cases={cases} />
       </section>
 
-      {/* How we work */}
-      <section id="how-we-work" data-surface="warm" className="surface-grain bg-warm lg:scroll-mt-14">
+      {/* How We Work */}
+      <section id="how-we-work" data-surface="warm" className="surface-grain scroll-mt-28 bg-warm lg:scroll-mt-16">
         <div className="wrap section-pad">
-          <CatalogueLabel code="DELIVERY">Rhythm & Review</CatalogueLabel>
+          <CatalogueLabel code="DELIVERY">Rhythm &amp; Review</CatalogueLabel>
           <EditableSectionHead page={page} id="delivery" defaults={pageSections.services.delivery} />
           <ol className="tracklist tracklist--light">
             {processSteps.map((s, i) => (
-              <li key={s.title}>
+              <li key={stegaClean(s.title) || i}>
                 <span aria-hidden className="tracklist__n">{String(i + 1).padStart(2, '0')}</span>
                 <h3 className="tracklist__title">{s.title}</h3>
                 <p className="tracklist__body">{s.body}</p>
@@ -190,7 +381,7 @@ export default async function ServicesPage() {
       </section>
 
       {/* Procurement */}
-      <section id="procurement" data-surface="night" className="surface-grain bg-night lg:scroll-mt-14">
+      <section id="procurement" data-surface="night" className="surface-grain scroll-mt-28 bg-night lg:scroll-mt-16">
         <div className="wrap section-pad grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center">
           <div>
             <Eyebrow tone="light">For procurement teams</Eyebrow>
@@ -240,7 +431,7 @@ export default async function ServicesPage() {
                       : 'grid gap-1 sm:grid-cols-[2fr_3fr] sm:gap-4'
                   }
                 >
-                  <dt className="font-mono text-xs text-white/65 uppercase pt-0.5">{k}</dt>
+                  <dt className="pt-0.5 font-mono text-xs text-white/65 uppercase">{k}</dt>
                   <dd className="min-w-0 font-semibold break-words text-white sm:text-right">{v}</dd>
                 </div>
               ))}

@@ -120,7 +120,7 @@ export function SiteHeader({
             <SheetContent
               side="right"
               data-surface="night"
-              className="surface-grain w-[min(90vw,390px)] overflow-y-auto overscroll-contain border-l border-white/12 bg-night p-0 text-white"
+              className="w-[min(90vw,390px)] overflow-y-auto overscroll-contain border-l border-white/15 bg-night p-0 text-white"
             >
               <SheetHeader className="border-b border-white/10 px-6 pt-6 pb-5">
                 <SheetTitle className="sr-only">Navigation</SheetTitle>

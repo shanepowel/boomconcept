@@ -42,7 +42,7 @@ export function PageHero({ copy, children, art, map, hue = 'brand' }: { copy: Pa
         ) : art ? (
           <div className="overflow-hidden masthead-photo shadow-[0_20px_50px_-28px_rgba(17,17,17,0.35)]">{art}</div>
         ) : (
-          <div className="aspect-[16/11] overflow-hidden masthead-photo bg-night shadow-[0_24px_56px_-28px_rgba(8,7,13,0.65)] ring-1 ring-white/10">
+          <div className="aspect-[16/10] max-lg:max-h-60 overflow-hidden masthead-photo bg-night shadow-[0_24px_56px_-28px_rgba(8,7,13,0.65)] ring-1 ring-white/10 lg:aspect-[16/11]">
             <PageBurst map={map} hue={hue} seed={copy.title} />
           </div>
         )}
@@ -58,21 +58,43 @@ export function ReadingLayout({ back, chapters, children }: {
 }) {
   return (
     <article className="wrap section-pad reading-layout">
-      <aside className="reading-index">
+      <aside className="reading-index min-w-0">
         <TextLink href={back.href}>{back.label}</TextLink>
         {chapters.length > 0 && (
-          <nav aria-label="Article sections" className="mt-5 border-t-2 border-ink">
-            <ul className="divide-y divide-border">
-              {chapters.map(({ id, title }, idx) => (
-                <li key={id}>
-                  <a href={`#${id}`} className="group flex items-baseline gap-2.5 py-2.5 text-sm font-semibold text-ink transition-colors hover:text-magenta-dark">
-                    <span className="font-mono text-[11px] text-magenta tabular-nums">{String(idx + 1).padStart(2, '0')}</span>
-                    <span>{title}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <>
+            {/* Mobile / Tablet: Compact horizontal scrollable chapter pills */}
+            <nav aria-label="Article sections" className="mt-4 lg:hidden">
+              <ul className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+                {chapters.map(({ id, title }, idx) => (
+                  <li key={id} className="shrink-0">
+                    <a
+                      href={`#${id}`}
+                      className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border bg-warm px-3.5 py-1.5 text-xs font-bold text-ink transition-colors hover:border-magenta/45 hover:bg-magenta-tint"
+                    >
+                      <span className="font-mono text-[11px] text-magenta-dark tabular-nums">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span>{title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            {/* Desktop: Sticky architectural chapter rail */}
+            <nav aria-label="Article sections" className="mt-5 hidden border-t-2 border-ink lg:block">
+              <ul className="divide-y divide-border">
+                {chapters.map(({ id, title }, idx) => (
+                  <li key={id}>
+                    <a href={`#${id}`} className="group flex items-baseline gap-2.5 py-2.5 text-sm font-semibold text-ink transition-colors hover:text-magenta-dark">
+                      <span className="font-mono text-[11px] text-magenta tabular-nums">{String(idx + 1).padStart(2, '0')}</span>
+                      <span>{title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </>
         )}
       </aside>
       <div className="min-w-0">{children}</div>
