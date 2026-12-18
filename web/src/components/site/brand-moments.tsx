@@ -33,7 +33,7 @@ export function BrandMoments({
     const wrapped = (next + moments.length) % moments.length
     setActiveIndex(wrapped)
     const btn = mobilePillRefs.current[wrapped]
-    btn?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
+    btn?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', inline: 'center', block: 'nearest' })
   }
 
   const cleanStage = stegaClean(active.stage)
@@ -76,7 +76,7 @@ export function BrandMoments({
                 <span
                   className={cn(
                     'font-mono text-xs',
-                    selected ? 'text-white/85' : 'text-muted-foreground',
+                    selected ? 'text-white' : 'text-muted-foreground',
                   )}
                 >
                   0{index + 1}

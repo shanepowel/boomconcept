@@ -259,7 +259,7 @@ export default async function CareersPage() {
                 <figure className="relative h-full">
                   <Image
                     src={photo.src}
-                    alt={photo.caption || ''}
+                    alt=""
                     fill
                     sizes="(min-width: 1024px) 40vw, 90vw"
                     className="object-cover"

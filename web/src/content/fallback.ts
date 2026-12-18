@@ -9,6 +9,7 @@ import type {
   PageCopy,
   PageKey,
   Perk,
+  PressKit,
   SiteSettings,
   SpecialistArea,
   TeamMember,
@@ -510,4 +511,11 @@ export const teamMix = {
   ],
   backgrounds: ['Biology', 'Biomedical science', 'Chemistry', 'Pharmacology', 'Psychology', 'Graphic design'],
   where: 'Most of the band are based in the UK, around London, Bournemouth and Manchester, with colleagues in Copenhagen.',
+}
+
+/** Press page. No releases or coverage until BOOM! supplies real ones (see content-workshop.md). */
+export const pressKit: PressKit = {
+  spokespeople: ['cory', 'viv', 'kim'],
+  releases: [],
+  coverage: [],
 }

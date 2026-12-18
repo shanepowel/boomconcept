@@ -133,6 +133,13 @@ insights.forEach(({ slug, image, sections, ...article }) => docs.push({
   sections: sections.map((section, i) => ({ _key: `section-${i + 1}`, _type: 'insightSection', ...section })),
 }))
 content.brandMoments.forEach(({caseSlug, ...moment}, i) => docs.push({ _id: `brand-moment-${i + 1}`, _type: 'brandMoment', orderRank: rank(i), ...moment, caseStudy: caseSlug && reference(`case-${caseSlug}`) }))
+docs.push({
+  _id: 'pressKit',
+  _type: 'pressKit',
+  spokespeople: content.pressKit.spokespeople.map((slug) => ({ _key: key(), ...reference(`team-${slug}`) })),
+  releases: [],
+  coverage: [],
+})
 content.specialistAreas.forEach((a, i) => docs.push({ _type: 'specialistArea', orderRank: rank(i), ...a }))
 content.perks.forEach((p, i) => docs.push({ _type: 'perk', orderRank: rank(i), ...p }))
 therapyAreas.forEach((t) => docs.push({ _type: 'therapyArea', ...t }))

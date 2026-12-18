@@ -101,3 +101,20 @@ export type CareersRole = {
   summary: string
   applicationUrl: string
 }
+
+export type PressRelease = { title: string; date: string; summary?: string; href?: string }
+export type PressCoverage = { outlet: string; headline: string; date: string; url: string }
+export type PressKit = {
+  /** Empty means: build it from Site settings. */
+  boilerplate?: string
+  /** Team member slugs, in order. */
+  spokespeople: string[]
+  contactName?: string
+  contactRole?: string
+  contactEmail?: string
+  contactPhone?: string
+  releases: PressRelease[]
+  coverage: PressCoverage[]
+  /** When the press document was last edited in Sanity. */
+  updatedAt?: string
+}

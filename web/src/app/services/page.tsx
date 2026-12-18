@@ -127,15 +127,15 @@ export default async function ServicesPage() {
                       {theme.code}
                     </Badge>
                   </div>
+                  {/* Decorative index, drawn with CSS content so it isn't read out or treated as text. */}
                   <span
                     aria-hidden
+                    data-index={`0${i + 1}`}
                     className={cn(
-                      'font-display text-4xl leading-none font-extrabold tracking-tighter opacity-25 sm:text-5xl',
+                      'font-display text-4xl leading-none font-extrabold tracking-tighter opacity-25 before:content-[attr(data-index)] sm:text-5xl',
                       theme.numberColor,
                     )}
-                  >
-                    0{i + 1}
-                  </span>
+                  />
                 </div>
 
                 <h2 className="mt-3 font-display text-[clamp(2.35rem,5vw,4.1rem)] leading-[0.96] font-extrabold tracking-[-0.045em] text-ink">

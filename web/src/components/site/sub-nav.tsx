@@ -51,7 +51,8 @@ export function SubNav({ items, label = 'On this page' }: { items: SectionLink[]
     if (!activeEl) return
     const container = scroller.current
     const targetLeft = activeEl.offsetLeft - container.clientWidth / 2 + activeEl.offsetWidth / 2
-    container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' })
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    container.scrollTo({ left: Math.max(0, targetLeft), behavior: still ? 'auto' : 'smooth' })
   }, [current])
 
   return (
@@ -80,7 +81,7 @@ export function SubNav({ items, label = 'On this page' }: { items: SectionLink[]
               >
                 <span
                   className={`font-mono text-[10.5px] font-bold tabular-nums ${
-                    isCurrent ? 'max-lg:text-magenta-soft lg:text-magenta' : 'text-magenta/80'
+                    isCurrent ? 'max-lg:text-magenta-soft lg:text-magenta-dark' : 'text-magenta-dark'
                   }`}
                 >
                   {code}

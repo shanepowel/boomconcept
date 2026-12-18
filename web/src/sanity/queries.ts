@@ -50,3 +50,10 @@ export const INSIGHTS_QUERY = defineQuery(`*[_type == "insight" && defined(slug.
 export const CAREERS_ROLES_QUERY = defineQuery(`*[_type == "careersRole" && open == true && defined(applicationUrl)] | order(_createdAt desc){
   "id": _id, title, location, workingPattern, summary, applicationUrl
 }`)
+
+export const PRESS_KIT_QUERY = defineQuery(`*[_id == "pressKit"][0]{
+  "updatedAt": _updatedAt, boilerplate, contactName, contactRole, contactEmail, contactPhone,
+  "spokespeople": spokespeople[]->slug.current,
+  "releases": releases[] | order(date desc){ title, date, summary, "href": coalesce(file.asset->url, url) },
+  "coverage": coverage[] | order(date desc){ outlet, headline, date, url }
+}`)

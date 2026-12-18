@@ -95,7 +95,7 @@ export default async function HomePage() {
                     className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
                   />
                   {ph.caption && (
-                    <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent px-3.5 pt-8 pb-2.5 font-mono text-[11px] font-medium text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                    <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent px-3.5 pt-8 pb-2.5 font-mono text-[11px] font-medium text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                       {ph.caption}
                     </span>
                   )}

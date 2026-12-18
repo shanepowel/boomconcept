@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ArrowDown, ArrowRight, Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Fireworks } from './fireworks'
+import { TickerToggle } from './ticker-toggle'
 
 /**
  * The home hero: full-bleed concert sky behind the chameleon header, one fearless promise,
@@ -73,6 +74,7 @@ export function FactsTicker({ facts }: { facts: { href: string; label: string }[
         {row()}
         {row(true)}
       </div>
+      <TickerToggle />
     </nav>
   )
 }

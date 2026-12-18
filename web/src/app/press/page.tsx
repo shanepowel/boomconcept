@@ -1,14 +1,16 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { ArrowRight, Download, Mail } from 'lucide-react'
+import { ArrowRight, Download, ExternalLink, FileText, Mail, Phone } from 'lucide-react'
 import { CatalogueLabel, DisciplineCard, MetricCard, Surface } from '@/components/ds'
 import { BrandInUse } from '@/components/ds/brand-in-use'
+import { CopyButton } from '@/components/site/copy-button'
 import { SubNav } from '@/components/site/sub-nav'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { boomColors } from '@/lib/design-tokens'
-import { disciplines, getSettings } from '@/lib/data'
+import { disciplines, getPressKit, getProof, getSettings, getTeam } from '@/lib/data'
+import { boilerplateFor, pressEmail } from '@/lib/press'
 
 export const metadata: Metadata = {
   title: 'Press',
@@ -16,15 +18,9 @@ export const metadata: Metadata = {
     'Press information for BOOM! Healthcare Communications: company boilerplate, key facts, logos, brand colours, typefaces and a media contact.',
 }
 
-const sections = [
-  { id: 'about', label: 'About BOOM!' },
-  { id: 'facts', label: 'Key facts' },
-  { id: 'logos', label: 'Logos' },
-  { id: 'colours', label: 'Colours' },
-  { id: 'type', label: 'Typefaces' },
-  { id: 'in-use', label: 'In use' },
-  { id: 'contact', label: 'Media contact' },
-]
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.boom-cc.com'
+const longDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' })
+const formatDate = (iso: string) => longDate.format(new Date(iso))
 
 const swatches = [
   { name: 'BOOM! Magenta', hex: boomColors.magenta, use: 'The logo colour. Primary actions and highlights.' },
@@ -83,8 +79,45 @@ const typefaces = [
 ]
 
 export default async function PressPage() {
-  const settings = await getSettings()
-  const email = settings.enquiriesEmail
+  const [settings, press, team, proof] = await Promise.all([getSettings(), getPressKit(), getTeam(), getProof()])
+  const email = pressEmail(press, settings)
+  const boilerplate = boilerplateFor(press, settings)
+  const spokespeople = press.spokespeople.map((slug) => team.find((member) => member.slug === slug)).filter((member) => member !== undefined)
+  const hasNews = press.releases.length > 0 || press.coverage.length > 0
+  const awards = [proof.workplace.certification, ...proof.workplace.badges]
+
+  const sections = [
+    { id: 'about', label: 'About BOOM!' },
+    { id: 'facts', label: 'Key facts' },
+    ...(spokespeople.length ? [{ id: 'people', label: 'Spokespeople' }] : []),
+    ...(hasNews ? [{ id: 'news', label: 'News' }] : []),
+    { id: 'logos', label: 'Logos' },
+    { id: 'colours', label: 'Colours' },
+    { id: 'type', label: 'Typefaces' },
+    { id: 'in-use', label: 'In use' },
+    { id: 'contact', label: 'Media contact' },
+  ]
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: `Press | ${settings.name}`,
+    url: `${siteUrl}/press`,
+    ...(press.updatedAt && { dateModified: press.updatedAt }),
+    about: {
+      '@type': 'Organization',
+      name: settings.name,
+      url: siteUrl,
+      logo: `${siteUrl}/images/boom-logo.png`,
+      description: boilerplate,
+      sameAs: [settings.linkedinUrl],
+      contactPoint: { '@type': 'ContactPoint', contactType: 'media relations', email, ...(press.contactPhone && { telephone: press.contactPhone }) },
+      employee: spokespeople.map((person) => ({ '@type': 'Person', name: person.fullName, jobTitle: person.role })),
+    },
+    ...(press.coverage.length > 0 && {
+      mentions: press.coverage.map((item) => ({ '@type': 'NewsArticle', headline: item.headline, datePublished: item.date, url: item.url, publisher: { '@type': 'Organization', name: item.outlet } })),
+    }),
+  }
   const facts: { value: string; label: string; detail?: string; accent: 'magenta' | 'violet' | 'cyan' }[] = [
     ...settings.stats.slice(0, 3).map((stat, i) => ({
       value: `${stat.value}+`,
@@ -124,11 +157,16 @@ export default async function PressPage() {
               </a>
             </Button>
             <Button asChild variant="glass" size="lg">
-              <a href="#logos">
-                <Download aria-hidden /> Get the logo
+              <a href="/press/press-kit.zip" download>
+                <Download aria-hidden /> Download the press kit <span className="font-mono text-xs opacity-80">(ZIP)</span>
               </a>
             </Button>
           </div>
+          {press.updatedAt && (
+            <p className="mt-6 font-mono text-xs tracking-[0.08em] text-white/70">
+              Last updated <time dateTime={press.updatedAt}>{formatDate(press.updatedAt)}</time>
+            </p>
+          )}
         </div>
       </section>
 
@@ -140,15 +178,15 @@ export default async function PressPage() {
           <div className="min-w-0">
             <CatalogueLabel>About BOOM!</CatalogueLabel>
             <h2 className="type-title max-w-[22ch]">The short version</h2>
-            <blockquote className="mt-6 border-l-4 border-magenta pl-5 text-lg leading-relaxed text-foreground">
-              <p>{settings.description}</p>
-              <p className="mt-4">
-                BOOM! has a team of around {settings.teamSize} people across {settings.offices.map((o) => o.city).join(', ').replace(/, ([^,]*)$/, ' and $1')}.
-              </p>
+            <blockquote className="mt-6 border-l-4 border-magenta pl-5 text-lg leading-relaxed whitespace-pre-line text-foreground">
+              <p>{boilerplate}</p>
             </blockquote>
-            <p className="mt-4 text-sm text-muted-foreground">
-              Please use this text as written. Our name is styled <strong className="text-foreground">BOOM!</strong>, in capitals with an exclamation mark.
-            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <CopyButton text={boilerplate} label="Copy this text" />
+              <p className="text-sm text-muted-foreground">
+                Our name is styled <strong className="text-foreground">BOOM!</strong>, in capitals with an exclamation mark.
+              </p>
+            </div>
           </div>
           <div className="min-w-0">
             <h3 className="font-display text-xl font-bold tracking-tight text-foreground">At a glance</h3>
@@ -173,6 +211,25 @@ export default async function PressPage() {
               </li>
             ))}
           </ul>
+          <h3 className="mt-14 font-display text-xl font-bold tracking-tight text-foreground">Recognition</h3>
+          <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            {awards.map((award) => (
+              <li key={award.src} className="flex min-w-0 flex-col items-center gap-3 rounded-2xl bg-card p-4 text-center ring-1 ring-border">
+                <Image src={award.src} alt={award.alt} width={160} height={160} className="h-24 w-auto object-contain" />
+                <p className="text-xs leading-snug text-muted-foreground">
+                  {award.rank && <strong className="block font-display text-base text-foreground">{award.rank}</strong>}
+                  {award.label}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-sm text-muted-foreground">
+            Great Place To Work® UK, 2026.{' '}
+            <a href={proof.workplace.source} target="_blank" rel="noopener noreferrer" className="link-underline font-semibold text-foreground">
+              See the certification<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </p>
+
           <h3 className="mt-14 font-display text-xl font-bold tracking-tight text-foreground">What we do</h3>
           <ul className="mt-6 grid gap-6 lg:grid-cols-3">
             {disciplines.map((d, i) => (
@@ -184,6 +241,103 @@ export default async function PressPage() {
         </div>
       </Surface>
 
+      {spokespeople.length > 0 && (
+        <Surface id="people" surface="paper" className="scroll-mt-32">
+          <div className="wrap">
+            <CatalogueLabel>Spokespeople</CatalogueLabel>
+            <h2 className="type-title max-w-[22ch]">Who you can talk to</h2>
+            <p className="mt-3 max-w-[60ch] text-muted-foreground">
+              Available for interviews and comment. Download a headshot to use alongside your coverage.
+            </p>
+            <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {spokespeople.map((person) => (
+                <li key={person.slug} className="min-w-0">
+                  <Card className="h-full p-0">
+                    <Image
+                      src={person.photo.src}
+                      alt={person.photo.alt || `${person.fullName}, ${person.role}`}
+                      width={600}
+                      height={600}
+                      sizes="(min-width: 64rem) 30vw, (min-width: 48rem) 45vw, 90vw"
+                      className="aspect-square w-full object-cover object-[center_25%]"
+                    />
+                    <CardHeader>
+                      <CardTitle className="text-xl">
+                        <h3>{person.fullName}</h3>
+                      </CardTitle>
+                      <p className="text-sm font-semibold text-magenta-dark">{person.role}</p>
+                    </CardHeader>
+                    <CardContent className="flex flex-1 flex-col gap-4 pb-5">
+                      {person.bio && <p className="line-clamp-5 text-sm leading-relaxed text-muted-foreground">{person.bio}</p>}
+                      <Button asChild variant="outlineBrand" size="sm" className="mt-auto w-fit">
+                        <a href={person.photo.src} download>
+                          <Download aria-hidden /> Headshot<span className="sr-only"> of {person.fullName}</span>
+                        </a>
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Surface>
+      )}
+
+      {hasNews && (
+        <Surface id="news" surface="warm" grain className="scroll-mt-32">
+          <div className="wrap grid gap-12 lg:grid-cols-2">
+            {press.releases.length > 0 && (
+              <div className="min-w-0">
+                <CatalogueLabel>News</CatalogueLabel>
+                <h2 className="type-title">Press releases</h2>
+                <ul className="mt-8 divide-y divide-border border-y border-border">
+                  {press.releases.map((release) => (
+                    <li key={`${release.date}-${release.title}`} className="py-5">
+                      <time dateTime={release.date} className="font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase">
+                        {formatDate(release.date)}
+                      </time>
+                      <h3 className="mt-1 font-display text-lg leading-snug font-bold text-foreground">
+                        {release.href ? (
+                          <a href={release.href} className="link-underline">
+                            {release.title}
+                            {release.href.endsWith('.pdf') && <span className="ml-2 font-mono text-xs font-normal text-muted-foreground">PDF</span>}
+                          </a>
+                        ) : (
+                          release.title
+                        )}
+                      </h3>
+                      {release.summary && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{release.summary}</p>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {press.coverage.length > 0 && (
+              <div className="min-w-0">
+                <CatalogueLabel>In the press</CatalogueLabel>
+                <h2 className="type-title">Coverage</h2>
+                <ul className="mt-8 divide-y divide-border border-y border-border">
+                  {press.coverage.map((item) => (
+                    <li key={item.url} className="py-5">
+                      <p className="font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase">
+                        {item.outlet} · <time dateTime={item.date}>{formatDate(item.date)}</time>
+                      </p>
+                      <h3 className="mt-1 font-display text-lg leading-snug font-bold text-foreground">
+                        <a href={item.url} target="_blank" rel="noopener noreferrer" className="link-underline">
+                          {item.headline}
+                          <ExternalLink aria-hidden className="ml-1.5 inline size-4 align-[-2px]" />
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      </h3>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </Surface>
+      )}
+
       {/* Logos */}
       <Surface id="logos" surface="paper" className="scroll-mt-32">
         <div className="wrap">
@@ -191,6 +345,9 @@ export default async function PressPage() {
           <h2 className="type-title max-w-[22ch]">Our logo</h2>
           <p className="mt-3 max-w-[60ch] text-muted-foreground">
             Use the full-colour logo on light backgrounds and the reversed logo on dark ones. Leave space around it at least the height of the “B”, and please don’t recolour, stretch or add effects.
+          </p>
+          <p className="mt-3 max-w-[60ch] text-muted-foreground">
+            Need a vector (SVG or EPS) or print-resolution file? <a href={`mailto:${email}?subject=Logo%20request`} className="link-underline font-semibold text-foreground">Ask us</a> and we’ll send one.
           </p>
           <ul className="mt-10 grid gap-6 md:grid-cols-2">
             {[
@@ -309,11 +466,25 @@ export default async function PressPage() {
             </p>
           </div>
           <div className="flex min-w-0 flex-col gap-4">
+            {press.contactName && (
+              <p className="text-white">
+                <strong className="block font-display text-xl">{press.contactName}</strong>
+                {press.contactRole && <span className="text-white/75">{press.contactRole}</span>}
+              </p>
+            )}
             <Button asChild variant="magenta" size="xl" className="w-full sm:w-fit">
               <a href={`mailto:${email}?subject=Press%20enquiry`}>
                 <Mail aria-hidden /> <span className="truncate">{email}</span>
               </a>
             </Button>
+            {press.contactPhone && (
+              <a href={`tel:${press.contactPhone.replace(/[^\d+]/g, '')}`} className="inline-flex min-h-11 w-fit items-center gap-2 font-semibold text-white link-underline">
+                <Phone aria-hidden className="size-4" /> {press.contactPhone}
+              </a>
+            )}
+            <a href="/press/press-kit.zip" download className="inline-flex min-h-11 w-fit items-center gap-2 font-semibold text-white link-underline">
+              <FileText aria-hidden className="size-4" /> Download the press kit (ZIP)
+            </a>
             <a
               href={settings.linkedinUrl}
               target="_blank"
@@ -326,6 +497,7 @@ export default async function PressPage() {
           </div>
         </div>
       </Surface>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
     </>
   )
 }

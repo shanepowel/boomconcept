@@ -172,3 +172,82 @@ export const pageCopy = defineType({
   ],
   preview: { select: { title: 'title', subtitle: 'eyebrow' } },
 })
+
+export const pressKit = defineType({
+  name: 'pressKit',
+  title: 'Press',
+  type: 'document',
+  groups: [
+    { name: 'about', title: 'About', default: true },
+    { name: 'contact', title: 'Media contact' },
+    { name: 'news', title: 'Releases and coverage' },
+  ],
+  fields: [
+    defineField({
+      name: 'boilerplate',
+      title: 'Boilerplate',
+      type: 'text',
+      rows: 5,
+      group: 'about',
+      description: 'The "About BOOM!" paragraph journalists can quote. Leave empty to use the site description and team size from Site settings.',
+    }),
+    defineField({
+      name: 'spokespeople',
+      title: 'Spokespeople',
+      type: 'array',
+      group: 'about',
+      description: 'Team members journalists can interview. Their photo, role and bio come from the Team list.',
+      of: [defineArrayMember({ type: 'reference', to: [{ type: 'teamMember' }] })],
+      validation: (rule) => rule.unique().max(4),
+    }),
+    defineField({ name: 'contactName', title: 'Contact name', type: 'string', group: 'contact' }),
+    defineField({ name: 'contactRole', title: 'Contact role', type: 'string', group: 'contact' }),
+    defineField({
+      name: 'contactEmail',
+      title: 'Press email',
+      type: 'string',
+      group: 'contact',
+      description: 'Leave empty to use the enquiries email from Site settings.',
+      validation: (rule) => rule.email(),
+    }),
+    defineField({ name: 'contactPhone', title: 'Press phone', type: 'string', group: 'contact' }),
+    defineField({
+      name: 'releases',
+      title: 'Press releases',
+      type: 'array',
+      group: 'news',
+      description: 'Newest first. The section is hidden until there is at least one.',
+      of: [defineArrayMember({
+        name: 'pressRelease',
+        type: 'object',
+        fields: [
+          defineField({ name: 'title', type: 'string', validation: (rule) => rule.required().max(120) }),
+          defineField({ name: 'date', type: 'date', validation: (rule) => rule.required() }),
+          defineField({ name: 'summary', type: 'text', rows: 3, validation: (rule) => rule.max(280) }),
+          defineField({ name: 'file', title: 'Release (PDF)', type: 'file', options: { accept: 'application/pdf' } }),
+          defineField({ name: 'url', title: 'Or a link to the release', type: 'url', validation: (rule) => rule.uri({ scheme: ['https'] }) }),
+        ],
+        preview: { select: { title: 'title', subtitle: 'date' } },
+      })],
+    }),
+    defineField({
+      name: 'coverage',
+      title: 'Coverage',
+      type: 'array',
+      group: 'news',
+      description: 'Articles and interviews about BOOM!. Newest first. Hidden until there is at least one.',
+      of: [defineArrayMember({
+        name: 'coverageItem',
+        type: 'object',
+        fields: [
+          defineField({ name: 'outlet', title: 'Publication', type: 'string', validation: (rule) => rule.required() }),
+          defineField({ name: 'headline', type: 'string', validation: (rule) => rule.required() }),
+          defineField({ name: 'date', type: 'date', validation: (rule) => rule.required() }),
+          defineField({ name: 'url', type: 'url', validation: (rule) => rule.required().uri({ scheme: ['https'] }) }),
+        ],
+        preview: { select: { title: 'headline', subtitle: 'outlet' } },
+      })],
+    }),
+  ],
+  preview: { prepare: () => ({ title: 'Press' }) },
+})

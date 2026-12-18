@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import {
   ArrowRight,
@@ -55,9 +55,12 @@ export function CommandFinder({
 }) {
   const [open, setOpen] = useState(false)
   const router = useRouter()
+  const trigger = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
+      // The header renders a compact and a full finder; only the one on screen answers the shortcut.
+      if (!trigger.current?.checkVisibility()) return
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault()
         setOpen((prev) => !prev)
@@ -81,6 +84,7 @@ export function CommandFinder({
     <>
       {compact ? (
         <button
+          ref={trigger}
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Search therapy areas, work, and people"
@@ -93,9 +97,10 @@ export function CommandFinder({
         </button>
       ) : (
         <button
+          ref={trigger}
           type="button"
           onClick={() => setOpen(true)}
-          aria-label="Open Quick Finder (Command K)"
+          aria-keyshortcuts="Meta+K Control+K"
           className={cn(
             'site-header__finder inline-flex h-10 items-center gap-2.5 rounded-full border border-border bg-muted/65 pr-2.5 pl-3.5 text-xs font-medium text-muted-foreground transition-all hover:border-magenta/40 hover:bg-muted hover:text-foreground',
             className,
@@ -104,11 +109,21 @@ export function CommandFinder({
           <SearchIcon className="size-3.5 shrink-0 opacity-80" aria-hidden />
           <span className="hidden xl:inline">Search therapy areas, work…</span>
           <span className="xl:hidden">Search</span>
-          <Kbd className="ml-0.5">⌘K</Kbd>
+          <Kbd className="ml-0.5" aria-hidden>⌘K</Kbd>
         </button>
       )}
 
-      <CommandDialog open={open} onOpenChange={setOpen}>
+      <CommandDialog
+        open={open}
+        onOpenChange={setOpen}
+        onCloseAutoFocus={(event) => {
+          // Return focus to the button that opened the finder (it isn't a Radix trigger).
+          if (trigger.current?.checkVisibility()) {
+            event.preventDefault()
+            trigger.current.focus()
+          }
+        }}
+      >
         <CommandInput placeholder="Try oncology, AML, migraine, launch, Veeva, or a name…" />
         <CommandList>
           <CommandEmpty>

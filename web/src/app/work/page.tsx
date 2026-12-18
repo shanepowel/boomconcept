@@ -59,7 +59,7 @@ export default async function WorkPage() {
               <div className="tracklist__body">
                 <p>{body}</p>
                 <div className="mt-3 inline-flex items-center gap-2 rounded-lg bg-warm px-3 py-1.5 text-sm font-semibold text-magenta-dark">
-                  <span className="font-mono text-xs uppercase opacity-75">Deliverable:</span>
+                  <span className="font-mono text-xs uppercase">Deliverable:</span>
                   <span>{output.charAt(0).toLowerCase() + output.slice(1)}</span>
                 </div>
               </div>

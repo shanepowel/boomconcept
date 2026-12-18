@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The press kit zip reads the logo and headshot files at request time.
+  outputFileTracingIncludes: {
+    '/press/press-kit.zip': ['./public/images/boom-logo.png', './public/images/boom-logo-reversed.png', './public/images/team/**'],
+  },
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'cdn.sanity.io', pathname: '/images/**' },

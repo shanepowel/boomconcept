@@ -11,6 +11,7 @@ import type {
   PageCopy,
   PageKey,
   Perk,
+  PressKit,
   SiteSettings,
   SpecialistArea,
   TeamMember,
@@ -26,6 +27,7 @@ import {
   INSIGHTS_QUERY,
   PAGE_QUERY,
   PERKS_QUERY,
+  PRESS_KIT_QUERY,
   PROOF_QUERY,
   SETTINGS_QUERY,
   SPECIALIST_AREAS_QUERY,
@@ -182,4 +184,16 @@ export async function getCareersRoles(): Promise<CareersRole[]> {
     const parsed = URL.parse(applicationUrl)
     return parsed?.protocol === 'https:' ? [{ ...role, applicationUrl: parsed.href }] : []
   })
+}
+
+export async function getPressKit(): Promise<PressKit> {
+  const data = await fromSanity<Partial<PressKit> | null>(PRESS_KIT_QUERY)
+  if (!data) return fallback.pressKit
+  return {
+    ...fallback.pressKit,
+    ...Object.fromEntries(Object.entries(data).filter(([, value]) => value !== null && value !== '')),
+    spokespeople: hasItems(data.spokespeople) ? data.spokespeople.filter(Boolean) : fallback.pressKit.spokespeople,
+    releases: (data.releases ?? []).filter((release) => release?.title && release.date),
+    coverage: (data.coverage ?? []).filter((item) => item?.url && item.headline),
+  }
 }

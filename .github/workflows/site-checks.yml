@@ -1,0 +1,101 @@
+name: Site checks
+
+on:
+  pull_request:
+    paths: ['web/**', '.github/workflows/site-checks.yml']
+  push:
+    branches: [main]
+    paths: ['web/**', '.github/workflows/site-checks.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: site-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: web
+
+jobs:
+  checks:
+    name: Accessibility, layout and keyboard
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npx playwright install --with-deps chromium
+      - name: Build, start and check every page at six screen sizes
+        run: npm run test:e2e
+        env:
+          CI: 'true'
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: checks-report
+          path: web/playwright-report
+          retention-days: 14
+
+  visual:
+    name: Visual changes against main
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            web/package-lock.json
+            base/web/package-lock.json
+      - name: Install and build main
+        working-directory: base/web
+        run: npm ci && npm run build
+      - name: Install and build this pull request
+        run: npm ci && npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Record screenshots of main
+        run: |
+          (cd ../base/web && npx next start -p 3200 &) 
+          npx wait-on -t 120000 http://localhost:3200/sitemap.xml
+          BASE_URL=http://localhost:3200 npm run test:visual:baseline
+        env:
+          CI: 'true'
+          ENQUIRY_DEMO_MODE: 'true'
+      - name: Compare this pull request with main
+        id: compare
+        continue-on-error: true
+        run: |
+          (npx next start -p 3100 &)
+          npx wait-on -t 120000 http://localhost:3100/sitemap.xml
+          BASE_URL=http://localhost:3100 npm run test:visual
+        env:
+          CI: 'true'
+          ENQUIRY_DEMO_MODE: 'true'
+      - uses: actions/upload-artifact@v4
+        if: steps.compare.outcome == 'failure'
+        with:
+          name: visual-changes
+          path: web/playwright-report
+          retention-days: 14
+      - name: Summarise
+        run: |
+          if [ "${{ steps.compare.outcome }}" = "failure" ]; then
+            echo "### Visual changes found" >> "$GITHUB_STEP_SUMMARY"
+            echo "Some pages look different from main. Download the **visual-changes** artifact and open index.html to see each before/after/diff, then confirm the changes are intended." >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning title=Visual changes::Pages look different from main. Check the visual-changes report."
+          else
+            echo "### No visual changes against main" >> "$GITHUB_STEP_SUMMARY"
+          fi

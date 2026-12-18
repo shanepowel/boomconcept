@@ -51,6 +51,7 @@ For a Vercel PR preview, use the stable Git branch URL in Presentation. Allow th
 | Site settings | Stats, offices, emails, company details and legal links |
 | Page copy (one per page) | Each page's eyebrow, headline, intro, hero photograph and SEO metadata. Pages: Home, Work, Services, Therapy areas, Insights, About, Careers, Contact |
 | Team | About page (the band), home page line-up, contact people (drag to reorder) |
+| Press | /press: boilerplate, spokespeople (linked team members), media contact, press releases (PDF or link) and coverage. Releases and coverage stay hidden until there is at least one |
 | Page copy → Page sections | Edit section labels, headings and introductions on the main pages. Layout and missing-field defaults live in code |
 | Home page copy → Example briefs | Line-up choices, approach, disciplines, linked team members and case study |
 | Insights | Topic, author, featured placement, article sections and optional first draft/revision example |
@@ -100,3 +101,22 @@ npx sanity exec migrations/seed-editorial-lists.mjs --with-user-token -- --apply
 ```
 
 The first command is a dry run. The second fills missing fields on existing documents and drafts without replacing previously edited content. Deploy the updated Studio schema so editors can see the fields.
+
+## Checks
+
+`web/tests` holds Playwright checks that run on every pull request (`.github/workflows/site-checks.yml`):
+
+- **Accessibility:** axe (WCAG 2.2 AA and best practice) on every page at phone and desktop sizes.
+- **Layout:** nothing may spill off the side of the screen at 320, 375, 812 (phone landscape), 768, 1280 or 1920px wide, with WCAG 1.4.12 text spacing, or with text at 200%.
+- **Keyboard and motion:** skip link, the Quick Finder and mobile menu (focus, Escape, focus return), the ticker's pause button, and no endless animation under reduced motion.
+- **Visual changes:** CI builds `main` and the pull request, screenshots every page at phone, tablet and desktop sizes, and attaches a before/after/diff report when anything looks different. This check warns rather than blocks.
+
+Run them locally from `web/`:
+
+```bash
+npm run test:e2e                # builds, starts on port 3100 and runs every check except screenshots
+npm run test:visual:baseline    # on main: record screenshots
+npm run test:visual             # on your branch: compare with them
+```
+
+Set `BASE_URL` to check a running site, such as a Vercel preview, instead of building locally. New top-level pages must be added to `web/tests/routes.ts`; a check fails until they are.

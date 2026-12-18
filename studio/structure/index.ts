@@ -1,7 +1,7 @@
 import type { StructureResolver } from 'sanity/structure'
 import { orderableDocumentListDeskItem } from '@sanity/orderable-document-list'
 
-export const SINGLETON_TYPES = new Set(['siteSettings', 'pageCopy'])
+export const SINGLETON_TYPES = new Set(['siteSettings', 'pageCopy', 'pressKit'])
 
 export const PAGE_KEYS = [
   { key: 'home', title: 'Home' },
@@ -42,6 +42,9 @@ export const structure: StructureResolver = (S, context) =>
               ),
             ),
         ),
+      S.listItem()
+        .title('Press')
+        .child(S.document().schemaType('pressKit').documentId('pressKit').title('Press')),
       S.divider(),
       orderableDocumentListDeskItem({ type: 'teamMember', title: 'Team', S, context }),
       orderableDocumentListDeskItem({ type: 'caseStudy', title: 'Case studies', S, context }),

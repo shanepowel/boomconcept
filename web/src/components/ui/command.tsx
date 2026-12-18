@@ -34,27 +34,30 @@ function CommandDialog({
   children,
   className,
   showCloseButton = true,
+  onCloseAutoFocus,
   ...props
 }: React.ComponentProps<typeof Dialog> & {
   title?: string
   description?: string
   className?: string
   showCloseButton?: boolean
+  onCloseAutoFocus?: React.ComponentProps<typeof DialogContent>["onCloseAutoFocus"]
 }) {
   return (
     <Dialog {...props}>
-      <DialogHeader className="sr-only">
-        <DialogTitle>{title}</DialogTitle>
-        <DialogDescription>{description}</DialogDescription>
-      </DialogHeader>
       <DialogContent
         data-surface="night"
         showCloseButton={showCloseButton}
+        onCloseAutoFocus={onCloseAutoFocus}
         className={cn(
           "top-3 translate-y-0 overflow-hidden border-white/15 bg-night-2 p-0 text-white shadow-[0_32px_90px_-20px_rgba(0,0,0,0.85)] sm:top-[12%] sm:max-w-xl",
           className,
         )}
       >
+        <DialogHeader className="sr-only">
+          <DialogTitle>{title}</DialogTitle>
+          <DialogDescription>{description}</DialogDescription>
+        </DialogHeader>
         <Command className="bg-transparent text-white [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-2 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:tracking-[0.16em] [&_[cmdk-group-heading]]:text-magenta-soft [&_[cmdk-group-heading]]:uppercase">
           {children}
         </Command>

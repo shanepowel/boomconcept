@@ -76,3 +76,11 @@ Still to confirm:
 
 - PM Society Awards 2024 finalist (with BeiGene) comes from a BOOM! LinkedIn post. Confirm the category and that BeiGene is happy to be named.
 - The six extra culture photos come from BOOM!'s Great Place To Work profile. Confirm they are happy for them to be reused.
+
+## Press page (/press)
+
+- Media contact: the page uses the enquiries email (currently Cory) until a press contact name, email and phone are added in Studio under **Press**.
+- Spokespeople default to Cory, Viv and Kim. Confirm they're happy to be listed and that their headshots can be used by journalists.
+- Logo: only 640 × 338 px PNGs are available. Ask for SVG/EPS and a print-resolution PNG to add to the press kit download.
+- Press releases and coverage: add real ones in Studio under **Press**. Both sections stay hidden until there is at least one entry.
+- Great Place To Work® badges are shown (not offered for download). Check GPTW's badge usage rules if they should be downloadable.
