@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import type { PageCopy, Stat } from '@/content/types'
 import type { SectionCopy } from '@/content/page-sections'
@@ -11,7 +12,7 @@ export function Eyebrow({ children, tone = 'magenta', className }: { children: R
   return (
     <p
       className={cn(
-        'mb-4 inline-flex items-center gap-2.5 text-[13px] font-bold uppercase tracking-[0.14em] before:h-0.5 before:w-5 before:bg-current',
+        'mb-4 inline-flex items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-[0.16em] before:h-0.5 before:w-5 before:bg-current',
         tone === 'magenta' ? 'text-magenta-dark' : 'text-magenta-soft',
         className,
       )}
@@ -23,7 +24,7 @@ export function Eyebrow({ children, tone = 'magenta', className }: { children: R
 
 export function PageHero({ copy, children, art, map, hue = 'brand' }: { copy: PageCopy; children?: React.ReactNode; art?: React.ReactNode; map?: { id: string; label: string; href?: string }[]; hue?: Hue }) {
   return (
-    <section className="page-masthead border-b border-border bg-warm">
+    <section data-surface="warm" className="page-masthead surface-grain border-b border-border bg-warm">
       <div className="wrap masthead-grid">
         <div>
           {copy.eyebrow && <Eyebrow>{copy.eyebrow}</Eyebrow>}
@@ -33,15 +34,15 @@ export function PageHero({ copy, children, art, map, hue = 'brand' }: { copy: Pa
         </div>
         {copy.image ? (
           <figure>
-            <div className="relative aspect-[4/3] overflow-hidden masthead-photo bg-night-2">
+            <div className="relative aspect-[4/3] overflow-hidden masthead-photo bg-night-2 shadow-[0_20px_50px_-28px_rgba(17,17,17,0.4)]">
               <Image src={copy.image.src} alt={copy.image.alt} fill sizes="(min-width: 1024px) 44vw, 90vw" className="object-cover" />
             </div>
-            {(copy.image.caption || copy.image.credit) && <figcaption className="mt-2 text-sm">{[copy.image.caption, copy.image.credit].filter(Boolean).join(' · ')}</figcaption>}
+            {(copy.image.caption || copy.image.credit) && <figcaption className="mt-2.5 font-mono text-xs text-muted-foreground">{[copy.image.caption, copy.image.credit].filter(Boolean).join(' · ')}</figcaption>}
           </figure>
         ) : art ? (
-          <div className="overflow-hidden masthead-photo">{art}</div>
+          <div className="overflow-hidden masthead-photo shadow-[0_20px_50px_-28px_rgba(17,17,17,0.35)]">{art}</div>
         ) : (
-          <div className="aspect-[16/11] overflow-hidden masthead-photo bg-night">
+          <div className="aspect-[16/11] overflow-hidden masthead-photo bg-night shadow-[0_24px_56px_-28px_rgba(8,7,13,0.65)] ring-1 ring-white/10">
             <PageBurst map={map} hue={hue} seed={copy.title} />
           </div>
         )}
@@ -60,10 +61,15 @@ export function ReadingLayout({ back, chapters, children }: {
       <aside className="reading-index">
         <TextLink href={back.href}>{back.label}</TextLink>
         {chapters.length > 0 && (
-          <nav aria-label="Article sections" className="mt-5 border-t border-ink">
+          <nav aria-label="Article sections" className="mt-5 border-t-2 border-ink">
             <ul className="divide-y divide-border">
-              {chapters.map(({ id, title }) => (
-                <li key={id}><a href={`#${id}`} className="block py-2.5 text-sm font-semibold hover:text-magenta-dark">{title}</a></li>
+              {chapters.map(({ id, title }, idx) => (
+                <li key={id}>
+                  <a href={`#${id}`} className="group flex items-baseline gap-2.5 py-2.5 text-sm font-semibold text-ink transition-colors hover:text-magenta-dark">
+                    <span className="font-mono text-[11px] text-magenta tabular-nums">{String(idx + 1).padStart(2, '0')}</span>
+                    <span>{title}</span>
+                  </a>
+                </li>
               ))}
             </ul>
           </nav>
@@ -75,6 +81,7 @@ export function ReadingLayout({ back, chapters, children }: {
 }
 
 export function SectionHead({
+  eyebrow,
   title,
   intro,
   action,
@@ -91,8 +98,9 @@ export function SectionHead({
   return (
     <div className={cn('mb-[clamp(36px,4vw,56px)] flex flex-wrap items-end justify-between gap-x-10 gap-y-5', className)}>
       <div className="max-w-[720px]">
+        {eyebrow ? <Eyebrow tone={tone}>{eyebrow}</Eyebrow> : null}
         <h2 className={cn('type-title', tone === 'light' && 'text-white')}>{title}</h2>
-        {intro ? <p className={cn('mt-4 max-w-[600px]', tone === 'light' && 'text-[#d0ccd6]')}>{intro}</p> : null}
+        {intro ? <p className={cn('mt-4 max-w-[600px] text-lg', tone === 'light' && 'text-muted-foreground')}>{intro}</p> : null}
       </div>
       {action}
     </div>
@@ -121,7 +129,6 @@ export function TextLink({ href, children, light }: { href: string; children: Re
   return (
     <Link href={href} className={cn('group inline-flex items-center gap-2 font-bold link-underline hover:text-magenta max-lg:min-h-11', light ? 'text-white hover:text-magenta-soft' : 'text-ink')}>
       {children}
-      {/* ↗ signals leaving the site, so keep it for external links only. */}
       {/^https?:\/\//.test(href)
         ? <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
         : <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />}
@@ -140,12 +147,12 @@ export function Stats({ stats, dark }: { stats: Stat[]; dark?: boolean }) {
             dark ? 'border-white' : 'border-ink',
             i % 2 === 1 && 'border-l pl-4 lg:pl-6',
             i >= 2 && 'lg:border-l lg:pl-6',
-            dark ? 'border-l-[#2e2e2e]' : 'border-l-border',
+            dark ? 'border-l-white/12' : 'border-l-border',
           )}
         >
           <div className="flex flex-col-reverse">
             <dt className="mt-2 text-[15px]">{stat.label}</dt>
-            <dd className={cn('text-[clamp(2rem,3.4vw,3rem)] leading-none font-semibold tracking-[-0.04em]', dark ? 'text-white' : 'text-ink')}>
+            <dd className={cn('font-display text-[clamp(2rem,3.4vw,3rem)] leading-none font-extrabold tracking-[-0.04em] tabular-nums', dark ? 'text-white' : 'text-ink')}>
               {stat.value}+
             </dd>
           </div>
@@ -157,10 +164,15 @@ export function Stats({ stats, dark }: { stats: Stat[]; dark?: boolean }) {
 
 export function CtaBand({ title, body, href = '/contact', label = 'Contact us', hue = 'brand' }: { title: string; body: string; href?: string; label?: string; hue?: Hue }) {
   return (
-    <section className="relative isolate overflow-hidden bg-night text-white">
+    <section data-surface="night" className="surface-grain relative isolate overflow-hidden border-t border-white/10 bg-night text-white">
       <SparkEdge hue={hue} seed={title} />
       <div className="wrap grid items-center gap-x-16 gap-y-6 py-[clamp(64px,8vw,112px)] md:grid-cols-[7fr_5fr]">
-        <h2 className="type-title text-white">{title}</h2>
+        <div>
+          <p className="mb-3 font-mono text-xs font-semibold tracking-[0.18em] text-magenta-soft uppercase">
+            Ready when you are
+          </p>
+          <h2 className="type-title text-white">{title}</h2>
+        </div>
         <div>
           <p className="text-lg text-white/85">{body}</p>
           <Button asChild variant="magenta" size="xl" className="mt-6">
@@ -178,8 +190,15 @@ export function Tags({ items, dark }: { items: string[]; dark?: boolean }) {
   return (
     <ul className="mt-4 flex flex-wrap gap-2">
       {items.map((t) => (
-        <li key={t} className={cn('rounded-full border px-3 py-1 text-[13px] font-semibold', dark ? 'border-[#3c3944] text-white' : 'border-border bg-white text-ink')}>
-          {t}
+        <li key={t}>
+          <Badge
+            variant="pill"
+            className={cn(
+              dark && 'border-white/15 bg-white/[0.06] text-white',
+            )}
+          >
+            {t}
+          </Badge>
         </li>
       ))}
     </ul>

@@ -1,0 +1,179 @@
+/* ==========================================================================
+   BOOM! Healthcare Communications — Design System Tokens & Surface Themes
+   Three-layer token architecture built on OKLCH + Tailwind v4 + shadcn.
+   ========================================================================== */
+
+:root {
+  /* Motion curves */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.12);
+
+  /* Layout & rhythm */
+  --site-header-height: 78px;
+  --radius: 0.625rem;
+  --control-height-xl: 3.125rem;
+
+  /* Layer 1: Brand Primitives (OKLCH) */
+  --ink: oklch(0.165 0.008 290);
+  --body: oklch(0.345 0.01 290);
+  --muted-ink: oklch(0.47 0.012 290);
+
+  --magenta: oklch(0.5726 0.2316 0.995);
+  --magenta-dark: oklch(0.4898 0.1982 0.833);
+  --magenta-soft: oklch(0.715 0.208 354.7);
+  --magenta-tint: oklch(0.952 0.025 345);
+
+  --violet: oklch(0.455 0.185 305);
+  --violet-soft: oklch(0.71 0.175 302);
+  --violet-tint: oklch(0.952 0.026 302);
+
+  --cyan-brand: oklch(0.675 0.138 228);
+  --cyan-soft: oklch(0.815 0.112 222);
+  --cyan-tint: oklch(0.955 0.025 222);
+
+  --amber-brand: oklch(0.74 0.165 52);
+
+  --warm: oklch(0.966 0.007 75.4);
+  --warm-2: oklch(0.938 0.011 75.4);
+  --warm-border: oklch(0.885 0.012 75.4);
+
+  --night: oklch(0.155 0.014 294);
+  --night-2: oklch(0.202 0.018 295);
+  --night-3: oklch(0.255 0.022 295);
+  --stage: oklch(0.122 0.014 292);
+
+  /* Subtle tactile SVG noise data URI (zero external network request) */
+  --grain-svg: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+
+  /* Layer 2: Default Semantic Surface ("paper") */
+  --background: oklch(1 0 0);
+  --foreground: var(--ink);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--ink);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: var(--warm);
+  --secondary-foreground: var(--ink);
+  --muted: var(--warm);
+  --muted-foreground: var(--muted-ink);
+  --accent: var(--magenta-tint);
+  --accent-foreground: var(--ink);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.905 0.008 75.4);
+  --input: oklch(0.825 0.01 74);
+  --ring: var(--magenta);
+
+  --chart-1: var(--magenta);
+  --chart-2: var(--violet);
+  --chart-3: var(--cyan-brand);
+  --chart-4: var(--amber-brand);
+  --chart-5: var(--ink);
+
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: var(--warm);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: oklch(0.905 0.008 75.4);
+  --sidebar-ring: var(--magenta);
+}
+
+/* Surface: Warm Editorial Paper Stock */
+[data-surface="warm"] {
+  --background: var(--warm);
+  --foreground: var(--ink);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--ink);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: var(--warm-2);
+  --secondary-foreground: var(--ink);
+  --muted: var(--warm-2);
+  --muted-foreground: oklch(0.44 0.012 75);
+  --accent: var(--magenta-tint);
+  --accent-foreground: var(--ink);
+  --border: var(--warm-border);
+  --input: oklch(0.81 0.014 75);
+  --ring: var(--magenta);
+}
+
+/* Surface: Concert Night (also powers .dark for shadcn portals/sheets) */
+[data-surface="night"],
+.dark {
+  --background: var(--night);
+  --foreground: oklch(0.975 0.005 295);
+  --card: var(--night-2);
+  --card-foreground: oklch(0.975 0.005 295);
+  --popover: var(--night-2);
+  --popover-foreground: oklch(0.975 0.005 295);
+  --primary: oklch(0.98 0 0);
+  --primary-foreground: var(--ink);
+  --secondary: var(--night-3);
+  --secondary-foreground: oklch(0.965 0.006 295);
+  --muted: var(--night-3);
+  --muted-foreground: oklch(0.765 0.015 295);
+  --accent: oklch(0.265 0.045 340);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: var(--magenta-soft);
+
+  --sidebar: var(--night-2);
+  --sidebar-foreground: oklch(0.975 0.005 295);
+  --sidebar-primary: var(--magenta);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: var(--night-3);
+  --sidebar-accent-foreground: oklch(0.975 0.005 295);
+  --sidebar-border: oklch(1 0 0 / 12%);
+  --sidebar-ring: var(--magenta-soft);
+}
+
+/* Surface: Deep Obsidian Theatre Stage (Heroes & Showcases) */
+[data-surface="stage"] {
+  --background: var(--stage);
+  --foreground: oklch(0.985 0.004 295);
+  --card: oklch(0.18 0.018 295 / 78%);
+  --card-foreground: oklch(0.985 0.004 295);
+  --popover: var(--night-2);
+  --popover-foreground: oklch(0.985 0.004 295);
+  --primary: var(--magenta);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(1 0 0 / 8%);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(1 0 0 / 8%);
+  --muted-foreground: oklch(0.79 0.014 295);
+  --accent: oklch(1 0 0 / 12%);
+  --accent-foreground: oklch(1 0 0);
+  --border: oklch(1 0 0 / 14%);
+  --input: oklch(1 0 0 / 20%);
+  --ring: var(--magenta-soft);
+}
+
+/* Ensure headings & body copy automatically respect dark/stage surface scope */
+[data-surface="night"],
+[data-surface="stage"] {
+  background-color: var(--background);
+  color: var(--muted-foreground);
+}
+
+[data-surface="night"] :is(h1, h2, h3, h4),
+[data-surface="stage"] :is(h1, h2, h3, h4) {
+  color: var(--foreground);
+}
+
+[data-surface="warm"],
+[data-surface="paper"] {
+  background-color: var(--background);
+  color: var(--body);
+}
+
+[data-surface="warm"] :is(h1, h2, h3, h4),
+[data-surface="paper"] :is(h1, h2, h3, h4) {
+  color: var(--ink);
+}

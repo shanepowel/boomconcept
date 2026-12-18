@@ -97,8 +97,8 @@ type SanityTeamMember = Omit<TeamMember, 'photo'> & {
   photo?: { asset?: unknown; alt?: string; dimensions?: { width: number; height: number } }
 }
 
-export async function getTeam(): Promise<TeamMember[]> {
-  const data = await fromSanity<SanityTeamMember[]>(TEAM_QUERY)
+export async function getTeam(opts: { stega?: boolean } = {}): Promise<TeamMember[]> {
+  const data = await fromSanity<SanityTeamMember[]>(TEAM_QUERY, {}, opts)
   if (!hasItems(data)) return fallback.team
   return data.map((member) => ({
     ...member,

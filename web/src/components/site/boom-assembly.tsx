@@ -1,15 +1,13 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { fuseSpectrum } from '@/lib/design-tokens'
 
 /**
- * The home page's one scroll moment. A burst of sparks in the colours of the BOOM! fuse pulls
+ * The home page's scroll moment. A burst of sparks in the colours of the BOOM! fuse pulls
  * together into the word BOOM! as you read down "how we succeed": many specialists, one band.
- * It follows the scroll position of its own section only, settles when assembled, and draws the
- * finished word straight away under reduced motion.
+ * Also illuminates the active track in the adjacent tracklist (`data-playing="true"`) in sync.
  */
-
-const PALETTE = ['#e5007d', '#ff5fae', '#7a2fb5', '#4b2bd1', '#1fa8e0', '#5fd0f5', '#e8333c', '#ff8a3d']
 
 type Spark = { sx: number; sy: number; tx: number; ty: number; c: string; s: number; d: number }
 
@@ -24,6 +22,7 @@ function rng(seed: number) {
 
 export function BoomAssembly({ className }: { className?: string }) {
   const canvas = useRef<HTMLCanvasElement>(null)
+  const [percent, setPercent] = useState(100)
 
   useEffect(() => {
     const el = canvas.current
@@ -46,12 +45,13 @@ export function BoomAssembly({ className }: { className?: string }) {
       el!.height = Math.round(h * dpr)
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-      // Sample the word from an offscreen canvas set in the site's own typeface.
       const off = document.createElement('canvas')
       off.width = w
       off.height = h
       const o = off.getContext('2d')!
-      const family = getComputedStyle(document.body).fontFamily
+      const rootStyle = getComputedStyle(document.documentElement)
+      const displayFont = rootStyle.getPropertyValue('--font-display').trim()
+      const family = displayFont || getComputedStyle(document.body).fontFamily
       let size = Math.min(w * 0.3, h * 0.62)
       o.font = `800 ${size}px ${family}`
       const measured = o.measureText('BOOM!').width
@@ -72,14 +72,21 @@ export function BoomAssembly({ className }: { className?: string }) {
         const jet = Math.floor(rand() * jets)
         const a = (jet / jets) * Math.PI * 2 + (rand() - 0.5) * 0.14
         const r = Math.pow(rand(), 1.4) * Math.max(w, h) * 0.62
-        return { sx: w / 2 + Math.cos(a) * r, sy: h / 2 + Math.sin(a) * r, tx, ty, c: PALETTE[i % PALETTE.length], s: 1.4 + rand() * 1.6, d: rand() * 0.25 }
+        return {
+          sx: w / 2 + Math.cos(a) * r,
+          sy: h / 2 + Math.sin(a) * r,
+          tx,
+          ty,
+          c: fuseSpectrum[i % fuseSpectrum.length],
+          s: 1.4 + rand() * 1.6,
+          d: rand() * 0.25,
+        }
       })
     }
 
     function draw(p: number) {
       ctx!.clearRect(0, 0, w, h)
       for (const s of sparks) {
-        // Each spark leaves a little later than the last, so the word gathers rather than snaps.
         const local = Math.min(1, Math.max(0, (p - s.d) / (1 - s.d)))
         const e = 1 - Math.pow(1 - local, 3)
         ctx!.globalAlpha = 0.5 + 0.5 * e
@@ -87,6 +94,16 @@ export function BoomAssembly({ className }: { className?: string }) {
         ctx!.fillRect(s.sx + (s.tx - s.sx) * e, s.sy + (s.ty - s.sy) * e, s.s, s.s)
       }
       ctx!.globalAlpha = 1
+    }
+
+    function syncTracklist(p: number) {
+      const tracks = section.querySelectorAll<HTMLLIElement>('.tracklist > li')
+      if (!tracks.length) return
+      const activeIdx = still ? -1 : Math.min(tracks.length - 1, Math.floor(p * tracks.length))
+      tracks.forEach((li, idx) => {
+        if (p > 0.02 && idx === activeIdx) li.setAttribute('data-playing', 'true')
+        else li.removeAttribute('data-playing')
+      })
     }
 
     function progress() {
@@ -101,6 +118,8 @@ export function BoomAssembly({ className }: { className?: string }) {
       if (p !== last) {
         last = p
         draw(p)
+        syncTracklist(p)
+        setPercent(Math.round(p * 100))
       }
     }
     function schedule() {
@@ -128,5 +147,16 @@ export function BoomAssembly({ className }: { className?: string }) {
     }
   }, [])
 
-  return <canvas ref={canvas} aria-hidden="true" className={className} />
+  return (
+    <div className="relative flex h-full w-full flex-col">
+      <canvas ref={canvas} aria-hidden="true" className={className} />
+      <div
+        aria-hidden="true"
+        className="mt-3 hidden items-center justify-between border-t border-white/10 pt-3 font-mono text-[11px] tracking-[0.16em] text-white/55 uppercase lg:flex"
+      >
+        <span>{percent >= 98 ? 'SIDE A · LOCKED IN' : 'SIDE A · ASSEMBLING THE BAND'}</span>
+        <span className="text-magenta-soft tabular-nums">{String(percent).padStart(3, '0')}%</span>
+      </div>
+    </div>
+  )
 }

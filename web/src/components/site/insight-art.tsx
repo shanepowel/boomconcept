@@ -1,16 +1,13 @@
 import Image from 'next/image'
 import type { Insight } from '@/content/insights'
+import { insightTopicPalettes } from '@/lib/design-tokens'
 
 /**
  * A burst "fingerprint": every insight gets its own spark, drawn from its title, in its topic's
  * colours. The same title always draws the same burst, so each article has a recognisable cover.
  */
 
-const PALETTES: Record<string, string[]> = {
-  Science: ['#ff5fae', '#e5007d', '#ff9fcf', '#b36bff'],
-  Strategy: ['#b36bff', '#7f8bff', '#ff5fae', '#d5b6ff'],
-  Technology: ['#5fd0f5', '#7f8bff', '#b9ecff', '#ff5fae'],
-}
+const PALETTES = insightTopicPalettes
 
 function hash(text: string) {
   let h = 2166136261

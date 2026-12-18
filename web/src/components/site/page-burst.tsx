@@ -8,17 +8,12 @@
  * links are out of the tab order. It draws once on load and rests; reduced motion shows it at rest.
  */
 
-export type Hue = 'work' | 'services' | 'therapy' | 'insights' | 'sustainability' | 'brand'
+import { huePalettes, type BrandHue } from '@/lib/design-tokens'
 
-/** Taken from the colours of the spark in the BOOM! logo. */
-export const HUES: Record<Hue, string[]> = {
-  work: ['#ff5fae', '#e5007d', '#ff8a3d', '#e8333c'],
-  services: ['#ff5fae', '#4b2bd1', '#7a2fb5', '#e5007d'],
-  therapy: ['#ff5fae', '#1fa8e0', '#ff8a3d', '#7a2fb5', '#5fd0f5', '#e8333c'],
-  insights: ['#5fd0f5', '#1fa8e0', '#4b2bd1', '#ff5fae'],
-  sustainability: ['#5fd0f5', '#1fa8e0', '#ff5fae', '#4b2bd1'],
-  brand: ['#ff5fae', '#e5007d', '#7a2fb5', '#1fa8e0', '#ff8a3d'],
-}
+export type Hue = BrandHue
+
+/** Taken from the canonical BOOM! design system token palette. */
+export const HUES = huePalettes
 
 type Ray = { id: string; label: string; href?: string }
 

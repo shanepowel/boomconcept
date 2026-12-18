@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { fireworkGold, fireworkSpectrum } from '@/lib/design-tokens'
 
 /**
  * A firework show for the home hero, drawn on canvas with simple physics: rockets climb with a
@@ -11,8 +12,8 @@ import { useEffect, useRef } from 'react'
  * motion it draws one still frame of a few bursts and does nothing else.
  */
 
-const BRAND = ['#ff2d95', '#ff5fae', '#b44bff', '#6d4dff', '#29b6f6', '#7fe3ff', '#ff4a4a', '#ff9a3d']
-const GOLD = ['#ffd27a', '#ffe7b0', '#ffb347']
+const BRAND = [...fireworkSpectrum]
+const GOLD = [...fireworkGold]
 
 type Spark = { x: number; y: number; vx: number; vy: number; life: number; max: number; c: string; size: number; drag: number; g: number; flicker: boolean; crackle: boolean; trail: boolean; split?: boolean }
 type Rocket = { x: number; y: number; vx: number; vy: number; c: string; burst: Kind; tx: number }
